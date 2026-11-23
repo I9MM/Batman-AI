@@ -11,14 +11,12 @@ import csv
 import time
 from typing import List, Dict, Any
 
-# Ensure parent directory is on sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import src.backtracking as backtracking
 import src.ga as ga
 import src.ma as ma
 from src.board import is_valid_tour
-
 
 def run_benchmark(
     board_sizes: List[int] = [5, 6, 8, 10, 12, 16],
@@ -34,7 +32,6 @@ def run_benchmark(
     print("=" * 65)
 
     for n in board_sizes:
-        # 1. Backtracking with Warnsdorff heuristic
         for trial in range(trials):
             res = backtracking.solve(n=n, start=(0, 0), mode="warnsdorff", timeout=10.0)
             valid = is_valid_tour(res.path, n) if res.success else False
@@ -51,7 +48,6 @@ def run_benchmark(
             records.append(rec)
             print(f"{rec['algorithm']:<28} | {n:<4} | {str(rec['success']):<8} | {rec['time_taken']:<10.5f} | {rec['iterations']:<8}")
 
-        # 2. Plain Backtracking (only up to n=6 due to exponential runtime)
         if n <= 6:
             for trial in range(trials):
                 res = backtracking.solve(n=n, start=(0, 0), mode="plain", timeout=5.0)
@@ -69,7 +65,6 @@ def run_benchmark(
                 records.append(rec)
                 print(f"{rec['algorithm']:<28} | {n:<4} | {str(rec['success']):<8} | {rec['time_taken']:<10.5f} | {rec['iterations']:<8}")
 
-        # 3. Genetic Algorithm (GA) - on smaller sizes
         if n <= 8:
             res_ga = ga.solve(n=n, start=(0, 0), generations=300, population_size=80)
             rec_ga = {
@@ -85,7 +80,6 @@ def run_benchmark(
             records.append(rec_ga)
             print(f"{rec_ga['algorithm']:<28} | {n:<4} | {str(rec_ga['success']):<8} | {rec_ga['time_taken']:<10.5f} | {rec_ga['iterations']:<8}")
 
-        # 4. Memetic Algorithm (MA) - on smaller sizes
         if n <= 8:
             res_ma = ma.solve(n=n, start=(0, 0), generations=200, population_size=60)
             rec_ma = {
@@ -103,7 +97,6 @@ def run_benchmark(
 
     print("=" * 65)
 
-    # Save to CSV
     csv_path = os.path.join(output_dir, "benchmark_results.csv")
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=["algorithm", "n", "trial", "success", "time_taken", "iterations", "visited", "coverage"])
@@ -112,11 +105,9 @@ def run_benchmark(
 
     print(f"Results saved to {csv_path}")
 
-    # Generate plot if matplotlib is available
     try:
         import matplotlib.pyplot as plt
 
-        # Aggregate average time per algorithm per board size
         data_by_algo: Dict[str, Dict[int, List[float]]] = {}
         for r in records:
             algo = r["algorithm"]
@@ -144,7 +135,6 @@ def run_benchmark(
         print(f"Plot generation skipped: {e}")
 
     return records
-
 
 if __name__ == "__main__":
     run_benchmark()

@@ -17,7 +17,6 @@ import src.backtracking as backtracking
 import src.ga as ga
 import src.ma as ma
 
-
 class KnightsTourApp(tk.Tk):
     """Main application window for Knight's Tour visualisation."""
 
@@ -27,19 +26,16 @@ class KnightsTourApp(tk.Tk):
         self.geometry("980x720")
         self.minsize(800, 600)
 
-        # Internal state
         self.current_n = 8
         self.current_path: List[Tuple[int, int]] = []
         self.animating = False
         self.stop_animation = False
         self.solving_thread: Optional[threading.Thread] = None
 
-        # Build UI layout
         self._setup_style()
         self._build_sidebar()
         self._build_board_canvas()
 
-        # Initial render
         self.after(100, self._draw_empty_board)
 
     def _setup_style(self) -> None:
@@ -53,7 +49,6 @@ class KnightsTourApp(tk.Tk):
 
         ttk.Label(sidebar, text="Configuration", font=("Segoe UI", 12, "bold")).pack(anchor=tk.W, pady=(0, 10))
 
-        # Board size input
         ttk.Label(sidebar, text="Board Size (n x n):").pack(anchor=tk.W)
         self.size_spin = ttk.Spinbox(sidebar, from_=1, to=30, width=8)
         self.size_spin.set(8)
@@ -61,7 +56,6 @@ class KnightsTourApp(tk.Tk):
         self.size_spin.bind("<FocusOut>", lambda e: self._on_size_change())
         self.size_spin.bind("<Return>", lambda e: self._on_size_change())
 
-        # Start coordinates
         ttk.Label(sidebar, text="Start Position (Row, Col):").pack(anchor=tk.W)
         coord_frame = ttk.Frame(sidebar)
         coord_frame.pack(anchor=tk.W, pady=(0, 8))
@@ -72,7 +66,6 @@ class KnightsTourApp(tk.Tk):
         self.start_col_spin.set(0)
         self.start_col_spin.pack(side=tk.LEFT)
 
-        # Algorithm selection
         ttk.Label(sidebar, text="Algorithm:").pack(anchor=tk.W)
         self.algo_var = tk.StringVar(value="Backtracking (Warnsdorff)")
         self.algo_combo = ttk.Combobox(
@@ -89,18 +82,15 @@ class KnightsTourApp(tk.Tk):
         )
         self.algo_combo.pack(anchor=tk.W, pady=(0, 8))
 
-        # Closed tour option
         self.closed_var = tk.BooleanVar(value=False)
         self.closed_check = ttk.Checkbutton(sidebar, text="Closed Tour Mode", variable=self.closed_var)
         self.closed_check.pack(anchor=tk.W, pady=(0, 10))
 
-        # Speed slider
         ttk.Label(sidebar, text="Animation Delay (ms):").pack(anchor=tk.W)
         self.speed_slider = ttk.Scale(sidebar, from_=5, to=300, orient=tk.HORIZONTAL)
         self.speed_slider.set(40)
         self.speed_slider.pack(fill=tk.X, pady=(0, 12))
 
-        # Action buttons
         btn_frame = ttk.Frame(sidebar)
         btn_frame.pack(fill=tk.X, pady=(0, 12))
         self.solve_btn = ttk.Button(btn_frame, text="Solve", command=self._start_solve)
@@ -110,7 +100,6 @@ class KnightsTourApp(tk.Tk):
 
         ttk.Separator(sidebar, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=10)
 
-        # Results and metrics panel
         ttk.Label(sidebar, text="Run Metrics", font=("Segoe UI", 11, "bold")).pack(anchor=tk.W, pady=(0, 6))
 
         self.status_lbl = ttk.Label(sidebar, text="Status: Ready", wraplength=200)
@@ -194,7 +183,6 @@ class KnightsTourApp(tk.Tk):
         light_color = "#f0d9b5"
         dark_color = "#b58863"
 
-        # Draw grid
         for r in range(n):
             for c in range(n):
                 color = light_color if (r + c) % 2 == 0 else dark_color
@@ -204,7 +192,6 @@ class KnightsTourApp(tk.Tk):
                 y2 = y1 + cell_px
                 self.canvas.create_rectangle(x1, y1, x2, y2, fill=color, outline="#888888")
 
-        # Highlight start square
         try:
             sr = int(self.start_row_spin.get())
             sc = int(self.start_col_spin.get())
@@ -306,14 +293,12 @@ class KnightsTourApp(tk.Tk):
             cx = offset_x + curr_c * cell_px + cell_px / 2
             cy = offset_y + curr_r * cell_px + cell_px / 2
 
-            # Connect line with previous square
             if idx > 0:
                 prev_r, prev_c = path[idx - 1]
                 px = offset_x + prev_c * cell_px + cell_px / 2
                 py = offset_y + prev_r * cell_px + cell_px / 2
                 self.canvas.create_line(px, py, cx, cy, fill="#2563eb", width=2)
 
-            # Draw move step badge
             radius = max(min(cell_px * 0.35, 14), 6)
             self.canvas.create_oval(cx - radius, cy - radius, cx + radius, cy + radius, fill="#1d4ed8", outline="#ffffff")
             font_size = max(int(radius * 0.9), 7)
@@ -323,11 +308,9 @@ class KnightsTourApp(tk.Tk):
 
         step(0)
 
-
 def main() -> None:
     app = KnightsTourApp()
     app.mainloop()
-
 
 if __name__ == "__main__":
     main()

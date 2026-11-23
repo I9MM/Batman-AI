@@ -6,7 +6,6 @@ and full validation of open and closed knight's tours.
 
 from typing import List, Tuple, Optional
 
-# Standard 8 knight moves in (row_offset, col_offset) format
 KNIGHT_MOVES: List[Tuple[int, int]] = [
     (-2, -1), (-2, 1),
     (-1, -2), (-1, 2),
@@ -14,18 +13,15 @@ KNIGHT_MOVES: List[Tuple[int, int]] = [
     (2, -1),  (2, 1),
 ]
 
-
 def is_valid_position(row: int, col: int, n: int) -> bool:
     """Check if (row, col) is within the bounds of an n x n board."""
     return 0 <= row < n and 0 <= col < n
-
 
 def is_knight_move(r1: int, c1: int, r2: int, c2: int) -> bool:
     """Check if the transition from (r1, c1) to (r2, c2) is a valid L-shaped knight move."""
     dr = abs(r1 - r2)
     dc = abs(c1 - c2)
     return (dr == 1 and dc == 2) or (dr == 2 and dc == 1)
-
 
 def get_legal_moves(row: int, col: int, n: int) -> List[Tuple[int, int]]:
     """Return all valid on-board knight moves from (row, col)."""
@@ -35,7 +31,6 @@ def get_legal_moves(row: int, col: int, n: int) -> List[Tuple[int, int]]:
         if 0 <= nr < n and 0 <= nc < n:
             moves.append((nr, nc))
     return moves
-
 
 def check_tour_feasibility(n: int, start: Optional[Tuple[int, int]] = None, closed: bool = False) -> Tuple[bool, str]:
     """Verify mathematical feasibility of a knight's tour on an n x n board.
@@ -61,17 +56,14 @@ def check_tour_feasibility(n: int, start: Optional[Tuple[int, int]] = None, clos
             return False, f"Closed knight's tour is impossible for odd board size n={n} (bipartite parity constraint)."
         return True, f"Closed tour is feasible for even size n={n}."
 
-    # Open tour checks
     if n == 5 and start is not None:
         r, c = start
         if not is_valid_position(r, c, n):
             return False, f"Start square ({r}, {c}) is out of bounds for {n}x{n} board."
-        # For 5x5, open tour is possible only from squares with corner parity ((r + c) % 2 == 0)
         if (r + c) % 2 != 0:
             return False, f"For 5x5 board, open tour is impossible from square ({r}, {c}) due to color parity."
 
     return True, f"Tour is feasible for board size n={n}."
-
 
 def validate_tour(path: List[Tuple[int, int]], n: int, closed: bool = False) -> Tuple[bool, str]:
     """Perform comprehensive validation of a knight's tour path.
@@ -95,14 +87,12 @@ def validate_tour(path: List[Tuple[int, int]], n: int, closed: bool = False) -> 
     if len(path) != total_cells:
         return False, f"Incomplete tour: path covers {len(path)} of {total_cells} squares."
 
-    # Check start square
     sr, sc = path[0]
     if not is_valid_position(sr, sc, n):
         return False, f"Start position ({sr}, {sc}) is out of bounds."
 
     visited = {(sr, sc)}
 
-    # Validate each consecutive transition
     for idx in range(1, total_cells):
         curr_r, curr_c = path[idx]
 
@@ -118,7 +108,6 @@ def validate_tour(path: List[Tuple[int, int]], n: int, closed: bool = False) -> 
 
         visited.add((curr_r, curr_c))
 
-    # Closed tour check (move from last square back to first)
     if closed:
         last_r, last_c = path[-1]
         if not is_knight_move(last_r, last_c, sr, sc):
@@ -126,12 +115,10 @@ def validate_tour(path: List[Tuple[int, int]], n: int, closed: bool = False) -> 
 
     return True, "Valid complete tour."
 
-
 def is_valid_tour(path: List[Tuple[int, int]], n: int, closed: bool = False) -> bool:
     """Boolean wrapper for tour validation."""
     valid, _ = validate_tour(path, n, closed=closed)
     return valid
-
 
 def format_board(n: int, path: List[Tuple[int, int]]) -> str:
     """Return an ASCII grid representation showing the order of visited squares."""
@@ -157,7 +144,6 @@ def format_board(n: int, path: List[Tuple[int, int]]) -> str:
         lines.append(separator)
 
     return "\n".join(lines)
-
 
 class Board:
     """Stateful board representation for tracking knight movements."""

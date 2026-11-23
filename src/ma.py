@@ -12,7 +12,6 @@ from src.board import KNIGHT_MOVES, is_valid_position, check_tour_feasibility
 from src.result import Result
 from src.local_search import repair_chromosome
 
-
 class MemeticAlgorithmSolver:
     """Hybrid evolutionary algorithm combining GA exploration with local heuristic refinement."""
 
@@ -114,7 +113,6 @@ class MemeticAlgorithmSolver:
             for _ in range(self.population_size)
         ]
 
-        # Initial repair pass
         for i in range(len(population)):
             if random.random() < self.local_search_rate:
                 population[i] = repair_chromosome(population[i], n, start, budget=self.local_search_budget)
@@ -159,7 +157,6 @@ class MemeticAlgorithmSolver:
                 self._mutate(c1)
                 self._mutate(c2)
 
-                # Local search / repair on offspring (individual learning)
                 if random.random() < self.local_search_rate:
                     c1 = repair_chromosome(c1, n, start, budget=self.local_search_budget)
                 if random.random() < self.local_search_rate:
@@ -186,7 +183,6 @@ class MemeticAlgorithmSolver:
             start_square=start,
             message=msg,
         )
-
 
 def solve(n: int, start: Tuple[int, int] = (0, 0), **kwargs) -> Result:
     """Functional interface for MA solver."""

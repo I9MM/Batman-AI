@@ -7,7 +7,6 @@ Provides heuristic repair and hill climbing to refine individual candidate tours
 from typing import List, Tuple
 from src.board import KNIGHT_MOVES, is_valid_position
 
-
 def warnsdorff_degree(r: int, c: int, n: int, visited: set) -> int:
     """Calculate unvisited legal moves from (r, c)."""
     deg = 0
@@ -16,7 +15,6 @@ def warnsdorff_degree(r: int, c: int, n: int, visited: set) -> int:
         if 0 <= nr < n and 0 <= nc < n and (nr, nc) not in visited:
             deg += 1
     return deg
-
 
 def repair_chromosome(
     chromosome: List[int],
@@ -39,16 +37,13 @@ def repair_chromosome(
         dr, dc = KNIGHT_MOVES[move_idx]
         nr, nc = curr_r + dr, curr_c + dc
 
-        # Check if current gene produces a valid unvisited step
         if is_valid_position(nr, nc, n) and (nr, nc) not in visited:
             visited.add((nr, nc))
             curr_r, curr_c = nr, nc
         else:
-            # Need repair if within budget
             if repairs_done >= budget:
                 break
 
-            # Find valid onward moves from curr_r, curr_c
             candidates = []
             for m_idx, (mdr, mdc) in enumerate(KNIGHT_MOVES):
                 next_r, next_c = curr_r + mdr, curr_c + mdc
@@ -57,10 +52,8 @@ def repair_chromosome(
                     candidates.append((deg, m_idx, next_r, next_c))
 
             if not candidates:
-                # No possible escape from this square
                 break
 
-            # Pick move with minimum Warnsdorff degree
             candidates.sort(key=lambda x: x[0])
             _, best_move_idx, chosen_r, chosen_c = candidates[0]
 

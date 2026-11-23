@@ -17,7 +17,6 @@ from src.board import (
 )
 from src.result import Result
 
-
 class BacktrackingSolver:
     """Solves the Knight's Tour problem using backtracking and Warnsdorff's heuristic."""
 
@@ -87,7 +86,6 @@ class BacktrackingSolver:
         start_square: Tuple[int, int],
     ) -> List[Tuple[int, int]]:
         """Retrieve and order available moves according to the selected mode and heuristic."""
-        # Find all unvisited legal moves
         candidates: List[Tuple[int, int]] = []
         for dr, dc in KNIGHT_MOVES:
             nr, nc = curr_r + dr, curr_c + dc
@@ -97,7 +95,6 @@ class BacktrackingSolver:
         if not candidates or self.mode == "plain":
             return candidates
 
-        # Warnsdorff's heuristic
         total_squares = n * n
         is_last_step = (step == total_squares - 1)
 
@@ -105,7 +102,6 @@ class BacktrackingSolver:
         for nr, nc in candidates:
             deg = self._degree(nr, nc, n, visited)
 
-            # In closed tour mode, at the second-to-last step, ensure the candidate can reach start
             if self.closed and is_last_step:
                 can_reach_start = is_knight_move(nr, nc, start_square[0], start_square[1])
                 priority = 0 if can_reach_start else 100
@@ -113,17 +109,14 @@ class BacktrackingSolver:
                 continue
 
             if self.tie_breaker == "distance_from_center":
-                # Furthest from center preferred first (negated distance for ascending sort)
                 tie_val = -self._dist_from_center(nr, nc, n)
             elif self.tie_breaker == "secondary_degree":
-                # Smallest secondary degree preferred
                 tie_val = float(self._secondary_degree(nr, nc, n, visited))
             else:
                 tie_val = 0.0
 
             scored_candidates.append(((deg, tie_val), (nr, nc)))
 
-        # Sort ascending: lowest degree first; if tied, use tie_val
         scored_candidates.sort(key=lambda item: item[0])
         return [cand for _, cand in scored_candidates]
 
@@ -145,7 +138,6 @@ class BacktrackingSolver:
         Returns:
             Result instance with path, timings, and status metrics.
         """
-        # Validate mathematical feasibility upfront
         feasible, reason = check_tour_feasibility(n, start=start, closed=self.closed)
         if not feasible:
             return Result(
@@ -182,7 +174,6 @@ class BacktrackingSolver:
         total_squares = n * n
         visited = [[False] * n for _ in range(n)]
 
-        # Adjust recursion limit safely for deep recursive searches
         required_recursion_depth = total_squares + 50
         prev_recursion_limit = sys.getrecursionlimit()
         if required_recursion_depth > prev_recursion_limit:
@@ -234,7 +225,6 @@ class BacktrackingSolver:
             self.node_limit_reached = True
             return True
 
-        # Check timeout periodically (every 500 nodes to reduce clock syscall overhead)
         if (self.nodes_explored & 511) == 0:
             if (time.perf_counter() - self.start_time) >= self.timeout:
                 self.timed_out = True
@@ -259,7 +249,6 @@ class BacktrackingSolver:
 
         if step == total_squares:
             if self.closed:
-                # Must be able to jump back to start
                 return is_knight_move(curr[0], curr[1], start_square[0], start_square[1])
             return True
 
@@ -277,7 +266,6 @@ class BacktrackingSolver:
             if self._solve_recursive(n, (nr, nc), step + 1, total_squares, visited, path, start_square, step_callback):
                 return True
 
-            # Backtrack
             visited[nr][nc] = False
             path.pop()
 
@@ -299,7 +287,6 @@ class BacktrackingSolver:
         visited[start[0]][start[1]] = True
         path.append(start)
 
-        # Stack holds tuples: (current_square, step_number, candidate_moves_iterator_or_list, move_index)
         initial_moves = self._get_ordered_moves(start[0], start[1], n, visited, 1, start)
         stack = [(start, 1, initial_moves, 0)]
 
@@ -323,9 +310,7 @@ class BacktrackingSolver:
                 return False
 
             if idx < len(moves):
-                # Try next move
                 nr, nc = moves[idx]
-                # Update current frame index for next backtrack
                 stack[-1] = (curr, step, moves, idx + 1)
 
                 if not visited[nr][nc]:
@@ -337,13 +322,11 @@ class BacktrackingSolver:
                     next_moves = self._get_ordered_moves(nr, nc, n, visited, step + 1, start)
                     stack.append(((nr, nc), step + 1, next_moves, 0))
             else:
-                # Backtrack
                 stack.pop()
                 last_r, last_c = path.pop()
                 visited[last_r][last_c] = False
 
         return False
-
 
 def solve(
     n: int,

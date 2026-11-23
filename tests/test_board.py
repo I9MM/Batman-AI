@@ -17,7 +17,6 @@ from src.board import (
     is_valid_tour,
 )
 
-
 class TestBoardUtils(unittest.TestCase):
     """Test suite for coordinate math, moves, and board representations."""
 
@@ -43,10 +42,9 @@ class TestBoardUtils(unittest.TestCase):
         self.assertTrue(is_knight_move(0, 0, 2, 1))
         self.assertTrue(is_knight_move(4, 4, 2, 3))
         self.assertTrue(is_knight_move(4, 4, 6, 5))
-        # Non-knight moves
-        self.assertFalse(is_knight_move(0, 0, 1, 1))  # Diagonal
-        self.assertFalse(is_knight_move(0, 0, 0, 2))  # Straight
-        self.assertFalse(is_knight_move(0, 0, 0, 0))  # Same square
+        self.assertFalse(is_knight_move(0, 0, 1, 1))
+        self.assertFalse(is_knight_move(0, 0, 0, 2))
+        self.assertFalse(is_knight_move(0, 0, 0, 0))
 
     def test_legal_moves_corners_and_center(self):
         """Corner has 2 moves; center of 8x8 has 8 moves."""
@@ -60,30 +58,25 @@ class TestBoardUtils(unittest.TestCase):
 
     def test_check_tour_feasibility(self):
         """Verify mathematical existence criteria."""
-        # n = 1
         feasible, _ = check_tour_feasibility(1)
         self.assertTrue(feasible)
 
-        # n in {2, 3, 4}
         for n in [2, 3, 4]:
             feasible, msg = check_tour_feasibility(n)
             self.assertFalse(feasible)
             self.assertIn(f"n={n}", msg)
 
-        # 5x5 parity checks
         feasible, _ = check_tour_feasibility(5, start=(0, 0))
         self.assertTrue(feasible)
         feasible, msg = check_tour_feasibility(5, start=(0, 1))
         self.assertFalse(feasible)
         self.assertIn("color parity", msg)
 
-        # Closed tours on odd n are impossible
         feasible, msg = check_tour_feasibility(5, closed=True)
         self.assertFalse(feasible)
         feasible, msg = check_tour_feasibility(7, closed=True)
         self.assertFalse(feasible)
 
-        # Closed tours on even n >= 6 are possible
         feasible, _ = check_tour_feasibility(6, closed=True)
         self.assertTrue(feasible)
         feasible, _ = check_tour_feasibility(8, closed=True)
@@ -96,19 +89,15 @@ class TestBoardUtils(unittest.TestCase):
         self.assertTrue(board.place_knight(0, 0))
         self.assertEqual(len(board.path), 1)
 
-        # Invalid move placement
-        self.assertFalse(board.place_knight(1, 1))  # Not a knight move
-        self.assertFalse(board.place_knight(0, 0))  # Already occupied
+        self.assertFalse(board.place_knight(1, 1))
+        self.assertFalse(board.place_knight(0, 0))
 
-        # Valid next move
         self.assertTrue(board.place_knight(1, 2))
         self.assertEqual(len(board.path), 2)
 
-        # Undo last move
         removed = board.remove_last()
         self.assertEqual(removed, (1, 2))
         self.assertEqual(len(board.path), 1)
-
 
 class TestTourValidation(unittest.TestCase):
     """Test suite for the is_valid_tour and validate_tour functions."""
@@ -125,13 +114,11 @@ class TestTourValidation(unittest.TestCase):
         self.assertIn("covers 3 of 25", reason)
 
     def test_out_of_bounds_move(self):
-        path = [(0, 0), (1, 2), (2, 4), (0, 5)]  # Out of bounds for n=5
+        path = [(0, 0), (1, 2), (2, 4), (0, 5)]
         valid, reason = validate_tour(path, 5)
         self.assertFalse(valid)
 
     def test_duplicate_square(self):
-        # Path that revisits square (0, 0)
-        # Create dummy 25-step path with duplicate
         path = [(0, 0), (1, 2), (0, 0)] + [(r, c) for r in range(5) for c in range(5)][:22]
         valid, reason = validate_tour(path, 5)
         self.assertFalse(valid)
@@ -142,7 +129,6 @@ class TestTourValidation(unittest.TestCase):
         valid, reason = validate_tour(path, 5)
         self.assertFalse(valid)
         self.assertIn("Illegal knight move", reason)
-
 
 if __name__ == "__main__":
     unittest.main()

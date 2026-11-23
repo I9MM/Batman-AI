@@ -11,7 +11,6 @@ from typing import List, Tuple, Optional, Callable
 from src.board import KNIGHT_MOVES, is_valid_position, check_tour_feasibility
 from src.result import Result
 
-
 class GeneticAlgorithmSolver:
     """Solves or approximates the Knight's Tour using evolutionary search."""
 
@@ -50,13 +49,12 @@ class GeneticAlgorithmSolver:
             nr, nc = curr_r + dr, curr_c + dc
 
             if not is_valid_position(nr, nc, n) or (nr, nc) in visited:
-                break  # Dead end or collision reached
+                break
 
             visited.add((nr, nc))
             path.append((nr, nc))
             curr_r, curr_c = nr, nc
 
-        # Fitness is total squares visited (max n*n)
         fitness = len(path)
         return path, fitness
 
@@ -118,7 +116,6 @@ class GeneticAlgorithmSolver:
         chromosome_len = n * n - 1
         target_fitness = n * n
 
-        # Initialize random population
         population = [
             [random.randint(0, 7) for _ in range(chromosome_len)]
             for _ in range(self.population_size)
@@ -130,11 +127,9 @@ class GeneticAlgorithmSolver:
         stagnation_counter = 0
 
         for gen in range(1, self.generations + 1):
-            # Evaluate fitness
             evaluations = [self._decode_chromosome(ind, n, start) for ind in population]
             fitnesses = [fit for _, fit in evaluations]
 
-            # Track generation metrics
             gen_best_idx = int(max(range(len(fitnesses)), key=lambda i: fitnesses[i]))
             gen_best_fit = fitnesses[gen_best_idx]
             fitness_history.append(float(gen_best_fit))
@@ -163,11 +158,9 @@ class GeneticAlgorithmSolver:
             if stagnation_counter >= self.stagnation_limit:
                 break
 
-            # Elitism: retain top individuals
             sorted_indices = sorted(range(len(fitnesses)), key=lambda i: fitnesses[i], reverse=True)
             next_pop = [list(population[i]) for i in sorted_indices[: self.elitism_count]]
 
-            # Reproduction
             while len(next_pop) < self.population_size:
                 p1 = self._tournament_select(population, fitnesses)
                 p2 = self._tournament_select(population, fitnesses)
@@ -195,7 +188,6 @@ class GeneticAlgorithmSolver:
             start_square=start,
             message=msg,
         )
-
 
 def solve(n: int, start: Tuple[int, int] = (0, 0), **kwargs) -> Result:
     """Functional interface for GA solver."""

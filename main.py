@@ -13,7 +13,6 @@ import src.backtracking as backtracking
 import src.ga as ga
 import src.ma as ma
 
-
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Knight's Tour Problem Solver using Backtracking, GA, and MA.",
@@ -51,7 +50,6 @@ def parse_arguments() -> argparse.Namespace:
 
     return parser.parse_args()
 
-
 def main() -> None:
     args = parse_arguments()
 
@@ -78,7 +76,6 @@ def main() -> None:
         test_result = runner.run(suite)
         sys.exit(0 if test_result.wasSuccessful() else 1)
 
-    # Parse start coordinates
     try:
         parts = args.start.split(",")
         start_coord = (int(parts[0].strip()), int(parts[1].strip()))
@@ -116,7 +113,6 @@ def main() -> None:
     else:
         if res.path:
             print(f"\nBest partial path covers {len(res.path)} squares.")
-
 
 if __name__ == "__main__":
     main()
