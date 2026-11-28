@@ -63,3 +63,4 @@ venv.bak/
 .DS_Store
 Thumbs.db
 desktop.ini
+try_ga.py
