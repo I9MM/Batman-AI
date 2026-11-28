@@ -100,46 +100,42 @@ class GeneticAlgorithmSolver:
  
     def solve(self, n: int, start: Tuple[int, int] = (0, 0)) -> Result:
         t0 = time.perf_counter()
-        target = n * n - 1 
- 
+        target = n * n - 1  # fitness of a complete tour
+
         population = [self._random_chromosome(n) for _ in range(self.population_size)]
         generations_run = 0
- 
+        fitness_history = []
+
         for gen in range(self.generations):
             generations_run = gen + 1
- 
             population.sort(key=lambda ch: self._fitness(ch, n, start), reverse=True)
-            if self._fitness(population[0], n, start) == target:
+            best_fit = self._fitness(population[0], n, start)
+            fitness_history.append(best_fit)
+            if best_fit == target:
                 break
- 
             new_pop = [ch[:] for ch in population[:self.elitism_count]]
- 
             while len(new_pop) < self.population_size:
                 p1 = self._select_parent(population)
                 p2 = self._select_parent(population)
- 
                 if random.random() < self.crossover_rate:
                     child = self._crossover(p1, p2)
                 else:
                     child = p1[:]
- 
                 if random.random() < self.mutation_rate:
                     child = self._mutate(child)
- 
                 new_pop.append(child)
- 
             population = new_pop
- 
-        # Final best individual
+
         population.sort(key=lambda ch: self._fitness(ch, n, start), reverse=True)
         best_path = self._decode(population[0], n, start)
         success = len(best_path) == n * n
- 
+
         return Result(
             path=best_path,
             success=success,
             time_taken=time.perf_counter() - t0,
             iterations=generations_run,
+            fitness_history=fitness_history,
             algorithm="Genetic Algorithm (GA)",
             board_size=n,
             start_square=start,
