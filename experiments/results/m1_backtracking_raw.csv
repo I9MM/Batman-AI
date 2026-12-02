@@ -1,0 +1,31 @@
+algorithm,n,trial,success,time_taken,iterations,visited,coverage
+Backtracking (Warnsdorff),5,1,True,0.00015219999932014616,24,25,100.0
+Backtracking (Warnsdorff),5,2,True,0.00013610000041808235,24,25,100.0
+Backtracking (Warnsdorff),5,3,True,0.0001297999997404986,24,25,100.0
+Backtracking (Plain),5,1,True,0.007740099999864469,5009,25,100.0
+Backtracking (Plain),5,2,True,0.008192500000404834,5009,25,100.0
+Backtracking (Plain),5,3,True,0.012169399999947927,5009,25,100.0
+Genetic Algorithm (GA),5,1,False,0.20426299999962794,239,18,72.0
+Memetic Algorithm (MA),5,1,True,0.003187400000570051,1,25,100.0
+Backtracking (Warnsdorff),6,1,True,0.0002494999998816638,35,36,100.0
+Backtracking (Warnsdorff),6,2,True,0.00021829999968758784,35,36,100.0
+Backtracking (Warnsdorff),6,3,True,0.00021410000044852495,35,36,100.0
+Backtracking (Plain),6,1,True,0.29021560000001045,183634,36,100.0
+Backtracking (Plain),6,2,True,0.2918838000005053,183634,36,100.0
+Backtracking (Plain),6,3,True,0.2849446000000171,183634,36,100.0
+Genetic Algorithm (GA),6,1,False,0.28676700000050914,300,26,72.22222222222221
+Memetic Algorithm (MA),6,1,True,0.005654700000377488,2,36,100.0
+Backtracking (Warnsdorff),8,1,True,0.0004793999996763887,63,64,100.0
+Backtracking (Warnsdorff),8,2,True,0.0004414999993969104,63,64,100.0
+Backtracking (Warnsdorff),8,3,True,0.00044549999984155875,63,64,100.0
+Genetic Algorithm (GA),8,1,False,0.3735820000001695,300,39,60.9375
+Memetic Algorithm (MA),8,1,True,0.013039000000389933,3,64,100.0
+Backtracking (Warnsdorff),10,1,True,0.0008162000003721914,99,100,100.0
+Backtracking (Warnsdorff),10,2,True,0.0007530000002589077,99,100,100.0
+Backtracking (Warnsdorff),10,3,True,0.0007483999997930368,99,100,100.0
+Backtracking (Warnsdorff),12,1,True,0.0011852999996335711,143,144,100.0
+Backtracking (Warnsdorff),12,2,True,0.0011409999997340492,143,144,100.0
+Backtracking (Warnsdorff),12,3,True,0.0011476999998194515,143,144,100.0
+Backtracking (Warnsdorff),16,1,True,0.0023564999992231606,255,256,100.0
+Backtracking (Warnsdorff),16,2,True,0.0022276999998211977,255,256,100.0
+Backtracking (Warnsdorff),16,3,True,0.002191500000662927,255,256,100.0
