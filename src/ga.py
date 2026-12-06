@@ -60,10 +60,9 @@ class GeneticAlgorithmSolver:
             nr, nc = r + dr, c + dc
             out_of_board = not (0 <= nr < n and 0 <= nc < n)
             if out_of_board or (nr, nc) in visited:
-                if out_of_board or (nr, nc) in visited:
-                  if self.skip_invalid:
+                if self.skip_invalid:
                     continue
-                  break
+                break
             r, c = nr, nc
             path.append((r, c))
             visited.add((r, c))
