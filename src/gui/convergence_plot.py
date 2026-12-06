@@ -81,7 +81,6 @@ class ConvergencePlot(ctk.CTkFrame):
             label="Best Fitness",
         )
 
-        # Reference line for a complete tour (n^2 - 1 moves, or n^2 squares if used)
         max_moves = result.board_size * result.board_size - 1
         target = (
             result.board_size * result.board_size
