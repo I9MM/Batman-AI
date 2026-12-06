@@ -1,4 +1,4 @@
-# M5 Deliverables — Experiments, Benchmarking, QA
+# M5 Deliverables: Experiments, Benchmarking, QA
 
 This package contains only M5-owned additions. It does not replace `src/` or modify other members' algorithm implementations.
 

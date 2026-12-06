@@ -8,14 +8,11 @@ import time
 from typing import Tuple, List
 from src.result import Result
  
-# The 8 knight moves as (row_change, col_change).
-# A gene is an index 0..7 into this list.
 KNIGHT_MOVES = [
     (2, 1), (1, 2), (-1, 2), (-2, 1),
     (-2, -1), (-1, -2), (1, -2), (2, -1),
 ]
  
-# A chromosome is a list of n*n - 1 genes, each an int in 0..7.
 Chromosome = List[int]
  
  
@@ -74,10 +71,8 @@ class GeneticAlgorithmSolver:
     def _select_parent(self, ranked: List[Chromosome]) -> Chromosome:
         """Pick one parent. `ranked` is sorted best -> worst."""
         if self.selection == "tournament":
-            # Sample a few random positions; the smallest index = the best.
             picks = random.sample(range(len(ranked)), self.tournament_size)
             return ranked[min(picks)]
-        # "top_pool": random choice among the fittest 30%
         pool_size = max(2, int(0.3 * len(ranked)))
         return random.choice(ranked[:pool_size])
  
@@ -87,8 +82,8 @@ class GeneticAlgorithmSolver:
             return p1[:]
         a, b = sorted(random.sample(range(1, len(p1)), 2))
         if self.crossover_type == "two_point":
-            return p1[:a] + p2[a:b] + p1[b:]   # middle segment from p2
-        return p1[:a] + p2[a:]                  # single point at a
+            return p1[:a] + p2[a:b] + p1[b:]
+        return p1[:a] + p2[a:]
  
     def _mutate(self, chrom: Chromosome) -> Chromosome:
         child = chrom[:]
@@ -99,7 +94,7 @@ class GeneticAlgorithmSolver:
  
     def solve(self, n: int, start: Tuple[int, int] = (0, 0)) -> Result:
         t0 = time.perf_counter()
-        target = n * n - 1  # fitness of a complete tour
+        target = n * n - 1
 
         population = [self._random_chromosome(n) for _ in range(self.population_size)]
         generations_run = 0

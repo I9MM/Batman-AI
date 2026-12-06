@@ -16,7 +16,6 @@ def validate_inputs(
         (is_valid, message, parsed_values)
         where parsed_values is (n, row, col) if valid, else None.
     """
-    # 1. Check non-numeric or empty inputs
     try:
         n = int(size_str.strip())
         r = int(row_str.strip())
@@ -24,7 +23,6 @@ def validate_inputs(
     except ValueError:
         return False, "Error: Please enter valid integer numbers.", None
 
-    # 2. Check supported board size range
     if n < 1:
         return False, "Error: Board size (n) must be at least 1.", None
     if n > max_board_size:
@@ -34,7 +32,6 @@ def validate_inputs(
             None,
         )
 
-    # 3. Check start square bounds
     if not (0 <= r < n and 0 <= c < n):
         return (
             False,
@@ -42,7 +39,6 @@ def validate_inputs(
             None,
         )
 
-    # 4. Knight's Tour mathematical existence rules
     if n in (2, 3, 4):
         return (
             False,
@@ -58,7 +54,6 @@ def validate_inputs(
                 None,
             )
     else:
-        # On 5x5, open tour only exists if start square has corner color (r + c is even)
         if n == 5 and (r + c) % 2 != 0:
             return (
                 False,
@@ -67,6 +62,6 @@ def validate_inputs(
             )
 
     if n == 1:
-        return True, "Note: 1x1 board is a trivial tour.", (n, r, c)
+        return True, "1x1 board is a trivial tour.", (n, r, c)
 
     return True, "", (n, r, c)

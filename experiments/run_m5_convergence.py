@@ -39,7 +39,7 @@ def main():
         means.append(sum(vals)/len(vals))
        ax.plot(range(1,len(means)+1),means,label=alg)
       ax.axhline(n*n-1,linestyle='--',label='Complete-tour fitness')
-      ax.set_xlabel('Generation');ax.set_ylabel('Best fitness (visited moves)');ax.set_title(f'GA vs MA convergence – {n}×{n}');ax.grid(True,alpha=.3);ax.legend()
+      ax.set_xlabel('Generation');ax.set_ylabel('Best fitness (visited moves)');ax.set_title(f'GA vs MA convergence - {n}×{n}');ax.grid(True,alpha=.3);ax.legend()
       fig.tight_layout();fig.savefig(out/f'm5_convergence_n{n}.png',dpi=180);plt.close(fig)
     print(f'Saved raw histories to {path}')
 if __name__=='__main__':main()
