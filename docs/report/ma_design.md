@@ -1,6 +1,6 @@
 # Memetic Algorithm and Local Search: Design & Specification
 
-**Author:** Member 3 — Duaa Amer (MA Lead)  
+**Author:** Member 3, Duaa Amer (MA Lead)  
 **Module:** `src/ma.py`, `src/local_search.py`
 
 ---
@@ -52,7 +52,6 @@ Let $P$ = `population_size`, $L = n^2 - 1$ = chromosome length, and $B$ = `local
 | **MA (Repair)** | $O(P \cdot (n^2 + B) + P \log P)$ | $O(P \cdot n^2)$ | `64/64` (`100.0%`), 4 gens, `0.0699s` (Success) |
 | **MA (Hill Climb)** | $O(P \cdot B \cdot n^2 + P \log P)$ | $O(P \cdot n^2)$ | Higher per-step decode cost; slower than Repair |
 
-*(Note: Although MA has a higher computational cost **per generation** than GA due to local search, it eliminates fitness plateaus and converges in far fewer generations via early stopping, yielding significantly lower total runtime.)*
 
 ### Implemented Safeguards & Optimisations
 - **Mathematical Pre-Screening:** Calls `is_valid_position` and `check_tour_feasibility` before evolution to immediately reject impossible sizes ($n \in \{2, 3, 4\}$) or invalid $5 \times 5$ parity starts.

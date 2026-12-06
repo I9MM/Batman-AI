@@ -10,7 +10,6 @@ import threading
 from typing import Any, Dict, List, Optional, Tuple
 import customtkinter as ctk
 
-# Ensure project root is on sys.path even if run directly
 _PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
@@ -43,13 +42,11 @@ class KnightsTourApp(ctk.CTk):
         self.geometry("1140x750")
         self.minsize(940, 630)
 
-        # Animation playback state
         self._current_path: List[Tuple[int, int]] = []
         self._anim_index: int = 0
         self._is_playing: bool = False
         self._anim_job: Optional[str] = None
 
-        # Background solver state
         self._is_solving: bool = False
         self._active_job_id: int = 0
         self._result_queue: queue.Queue[
@@ -65,7 +62,6 @@ class KnightsTourApp(ctk.CTk):
         ] = queue.Queue()
         self._last_result: Optional[Result] = None
 
-        # Dynamic parameter input widgets
         self._param_entries: Dict[str, Any] = {}
 
         self._build_layout()
@@ -75,7 +71,6 @@ class KnightsTourApp(ctk.CTk):
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
-        # --- Left Scrollable Sidebar ---
         sidebar = ctk.CTkScrollableFrame(self, width=305, corner_radius=0)
         sidebar.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
 
@@ -86,7 +81,6 @@ class KnightsTourApp(ctk.CTk):
         )
         title_lbl.pack(pady=(12, 16))
 
-        # --- Board Setup Section ---
         ctk.CTkLabel(sidebar, text="Board Size (n):", anchor="w").pack(
             fill="x", padx=12
         )
@@ -127,7 +121,6 @@ class KnightsTourApp(ctk.CTk):
         )
         self.update_btn.pack(fill="x", padx=12, pady=(0, 16))
 
-        # --- Algorithm & Parameters Section ---
         ctk.CTkLabel(
             sidebar,
             text="Algorithm",
@@ -144,12 +137,10 @@ class KnightsTourApp(ctk.CTk):
         )
         self.algo_menu.pack(fill="x", padx=12, pady=(0, 10))
 
-        # Container that updates dynamically based on selected algorithm
         self.params_frame = ctk.CTkFrame(sidebar, fg_color=("gray88", "gray18"))
         self.params_frame.pack(fill="x", padx=12, pady=(0, 12))
         self._rebuild_params_panel(ALGORITHMS[0])
 
-        # Solve & Cancel Buttons
         action_frame = ctk.CTkFrame(sidebar, fg_color="transparent")
         action_frame.pack(fill="x", padx=12, pady=(0, 8))
         action_frame.grid_columnconfigure((0, 1), weight=1)
@@ -173,7 +164,6 @@ class KnightsTourApp(ctk.CTk):
         )
         self.cancel_btn.grid(row=0, column=1, sticky="ew", padx=(4, 0))
 
-        # Compare All Button
         self.compare_btn = ctk.CTkButton(
             sidebar,
             text="Compare All",
@@ -183,7 +173,6 @@ class KnightsTourApp(ctk.CTk):
         )
         self.compare_btn.pack(fill="x", padx=12, pady=(0, 14))
 
-        # --- Animation Controls Section ---
         ctk.CTkLabel(
             sidebar,
             text="Animation Controls",
@@ -238,7 +227,6 @@ class KnightsTourApp(ctk.CTk):
         )
         self.reset_btn.pack(fill="x", padx=12, pady=(0, 14))
 
-        # --- Compact Results / Metrics Card ---
         ctk.CTkLabel(
             sidebar,
             text="Last Run Metrics",
@@ -253,7 +241,6 @@ class KnightsTourApp(ctk.CTk):
         self.metrics_box.insert("1.0", "No solver run yet.")
         self.metrics_box.configure(state="disabled")
 
-        # --- Right Area (Tabs: Board, Convergence Plot, Compare All + Status Bar) ---
         main_area = ctk.CTkFrame(self, fg_color="transparent")
         main_area.grid(row=0, column=1, sticky="nsew", padx=(0, 15), pady=10)
         main_area.grid_rowconfigure(0, weight=1)
@@ -292,13 +279,12 @@ class KnightsTourApp(ctk.CTk):
 
         self.status_lbl = ctk.CTkLabel(
             main_area,
-            text="Ready — Pick board size, start square, and click Solve.",
+            text="Ready - Pick board size, start square, and click Solve.",
             anchor="w",
             font=ctk.CTkFont(size=13),
         )
         self.status_lbl.grid(row=1, column=0, sticky="ew", pady=(8, 0))
 
-    # --- Dynamic Parameters Panel ---
 
     def _add_param_entry(self, key: str, label: str, default: str) -> None:
         """Helper to add a labeled input row inside params_frame."""
@@ -352,7 +338,6 @@ class KnightsTourApp(ctk.CTk):
                     "distance_from_center",
                 )
         else:
-            # Shared GA / MA parameters
             self._add_param_entry("population_size", "Population Size:", "100")
             self._add_param_entry("generations", "Max Generations:", "500")
             self._add_param_entry("crossover_rate", "Crossover Rate:", "0.8")
@@ -384,7 +369,6 @@ class KnightsTourApp(ctk.CTk):
                     "lamarckian",
                 )
 
-        # Bottom padding inside frame
         ctk.CTkFrame(
             self.params_frame, height=4, fg_color="transparent"
         ).pack()
@@ -416,7 +400,6 @@ class KnightsTourApp(ctk.CTk):
                     ].get()
                 return True, "", params
 
-            # GA / MA parameters
             pop = int(self._param_entries["population_size"].get().strip())
             gens = int(self._param_entries["generations"].get().strip())
             cx = float(self._param_entries["crossover_rate"].get().strip())
@@ -481,7 +464,6 @@ class KnightsTourApp(ctk.CTk):
         except ValueError:
             return False, "Error: Check that all parameter values are numbers.", {}
 
-    # --- Helpers ---
 
     def _get_delay_ms(self) -> int:
         """Convert slider value (1..100) into animation delay in milliseconds."""
@@ -525,7 +507,6 @@ class KnightsTourApp(ctk.CTk):
         self.algo_menu.configure(state="disabled" if solving else "normal")
         self.cancel_btn.configure(state="normal" if solving else "disabled")
 
-    # --- Board Events ---
 
     def _on_board_click(self, row: int, col: int) -> None:
         """Sync input boxes and stop animation when user clicks a square."""
@@ -568,7 +549,6 @@ class KnightsTourApp(ctk.CTk):
                 "success",
             )
 
-    # --- Background Solver Execution ---
 
     def _start_solve(self) -> None:
         """Validate inputs and launch the selected solver in a background thread."""
@@ -602,7 +582,6 @@ class KnightsTourApp(ctk.CTk):
         self.board_canvas.set_board_size(n)
         self.board_canvas.set_start_square(r, c)
 
-        # Prepare background job
         self._active_job_id += 1
         job_id = self._active_job_id
         self._set_solving_ui(True)
@@ -646,7 +625,6 @@ class KnightsTourApp(ctk.CTk):
                 self.after(80, self._poll_solver_queue)
             return
 
-        # Ignore results from cancelled jobs
         if job_id != self._active_job_id:
             if self._is_solving:
                 self.after(80, self._poll_solver_queue)
@@ -671,7 +649,7 @@ class KnightsTourApp(ctk.CTk):
             self.start_animation(result.path)
             if not result.success:
                 self._set_status(
-                    f"Partial path ({result.visited_count}/{result.total_squares}) — {result.message}",
+                    f"Partial path ({result.visited_count}/{result.total_squares}) - {result.message}",
                     "warning",
                 )
         else:
@@ -681,12 +659,11 @@ class KnightsTourApp(ctk.CTk):
         """Cancel the current solve/compare operation and immediately unlock the UI."""
         if not self._is_solving:
             return
-        self._active_job_id += 1  # Invalidates any in-flight worker result
+        self._active_job_id += 1
         self._set_solving_ui(False)
         self._set_status("Operation cancelled by user.", "warning")
         self._set_metrics_text("Operation cancelled.")
 
-    # --- Compare All Mode ---
 
     def _start_compare_all(self) -> None:
         """Run Backtracking (Warnsdorff), GA, and MA on the same n and start."""
@@ -784,7 +761,6 @@ class KnightsTourApp(ctk.CTk):
         if result.path:
             self.start_animation(result.path)
 
-    # --- Animation Playback Engine ---
 
     def start_animation(self, path: List[Tuple[int, int]]) -> None:
         """Load a path and begin animating it step by step."""
@@ -846,7 +822,7 @@ class KnightsTourApp(ctk.CTk):
             )
         else:
             self._set_status(
-                f"Animation finished — {len(self._current_path)} squares visited.",
+                f"Animation finished - {len(self._current_path)} squares visited.",
                 "success",
             )
 

@@ -1,6 +1,6 @@
 # Member 4 Literature Review: Effective Features of Algorithm Visualizations
 
-**Student:** Member 4 — [Name] (GUI & Visualisation Lead)  
+**Student:** Member 4, [Name] (GUI & Visualisation Lead)  
 **Assigned Topic:** Interactive algorithm visualisation and user-interface design  
 **Paper Reviewed:**  
 P. Saraiya, C. A. Shaffer, D. S. McCrickard and C. North, "Effective Features of Algorithm Visualizations," in *Proceedings of the 35th SIGCSE Technical Symposium on Computer Science Education (SIGCSE '04)*, Norfolk, VA, USA, Mar. 2004.

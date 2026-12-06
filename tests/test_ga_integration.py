@@ -22,7 +22,7 @@ def test_decode_returns_valid_partial_path():
         path = solver._decode(chrom, n, start)
 
         assert path[0] == start
-        assert len(path) == len(set(path))                 # no repeated squares
+        assert len(path) == len(set(path))
         assert all(0 <= r < n and 0 <= c < n for r, c in path)
         assert all(is_knight_move(path[i], path[i + 1])
                    for i in range(len(path) - 1))
@@ -49,7 +49,7 @@ def test_mutate_preserves_length_range_and_parent():
         mutated = solver._mutate(chrom)
         assert len(mutated) == len(original)
         assert all(0 <= gene <= 7 for gene in mutated)
-        assert chrom == original          # the parent must not be modified
+        assert chrom == original
 
 def test_solve_returns_consistent_result():
     solver = GeneticAlgorithmSolver(population_size=30, generations=20)
@@ -64,7 +64,6 @@ def test_solve_returns_consistent_result():
                for i in range(len(result.path) - 1))
 
     assert len(result.fitness_history) == result.iterations
-    # elitism: the best fitness never goes down
     hist = result.fitness_history
     assert all(hist[i] <= hist[i + 1] for i in range(len(hist) - 1))
 

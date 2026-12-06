@@ -21,7 +21,7 @@ A knight's tour is a Hamiltonian path on the knight's graph (one vertex per squa
 ### 3. Relevance to Our Project
 This paper directly guided `src/backtracking.py`:
 - **Move ordering.** Our solver orders candidate moves by Warnsdorff degree (`_degree`) and explores them with depth-first backtracking. Warnsdorff alone is a greedy rule that can dead-end; backtracking guarantees we recover from those failures on the sizes we test.
-- **Tie-breaking.** Our two configurable tie-breakers are exactly the two improvements described in the paper: `distance_from_center` (default) prefers the square furthest from the centre (Roth), and `secondary_degree` prefers the smallest sum of neighbour degrees (Pohl). The `'none'` option corresponds to Warnsdorff's original rule. (Note: the docstring of `_secondary_degree` should credit **Pohl**, not "Arnd's / Pohl's"; Arnd Roth's rule is the distance rule.)
+- **Tie-breaking.** Our two configurable tie-breakers are exactly the two improvements described in the paper: `distance_from_center` (default) prefers the square furthest from the centre (Roth), and `secondary_degree` prefers the smallest sum of neighbour degrees (Pohl). The `'none'` option corresponds to Warnsdorff's original rule.
 - **Baseline.** Plain DFS without ordering is kept as a baseline. Our benchmarks show the difference: 183,634 nodes on n = 6 for unguided search against 35 nodes with Warnsdorff ordering.
 - **Experiments.** The paper's evidence that random tie-breaking degrades as the board grows explains why we use a deterministic tie-break and why the board size and tie-break rule must be reported with every result.
 
