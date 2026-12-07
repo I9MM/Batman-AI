@@ -90,7 +90,6 @@ def repair_chromosome(
                 continue
             break
 
-        # Find all legal unvisited moves from current (r, c)
         candidates = []
         for g_idx, (mdr, mdc) in enumerate(KNIGHT_MOVES):
             mnr, mnc = r + mdr, c + mdc
@@ -99,7 +98,7 @@ def repair_chromosome(
                 candidates.append((deg, g_idx, mnr, mnc))
 
         if not candidates:
-            break  # Dead end: no valid moves left from (r, c)
+            break
 
         min_deg = min(item[0] for item in candidates)
         best_choices = [item for item in candidates if item[0] == min_deg]
@@ -110,7 +109,6 @@ def repair_chromosome(
         visited.add((r, c))
         steps_used += 1
 
-    # Safety guard: never return a chromosome worse than the original
     if _evaluate_fitness(repaired, n, start, skip_invalid) >= _evaluate_fitness(chromosome, n, start, skip_invalid):
         return repaired
     return chromosome[:]
@@ -138,7 +136,6 @@ def hill_climb(
     for _ in range(budget):
         candidate = best[:]
 
-        # Half the time target around the first invalid gene; half the time pick randomly
         if first_bad != -1 and random.random() < 0.5:
             idx = first_bad
         else:

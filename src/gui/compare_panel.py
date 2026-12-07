@@ -30,7 +30,6 @@ class ComparePanel(ctk.CTkFrame):
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(2, weight=1)
 
-        # Header label
         self.header_lbl = ctk.CTkLabel(
             self,
             text="Compare All Algorithms",
@@ -39,11 +38,9 @@ class ComparePanel(ctk.CTkFrame):
         )
         self.header_lbl.grid(row=0, column=0, sticky="ew", padx=14, pady=(12, 6))
 
-        # Table container
         self.table_frame = ctk.CTkFrame(self, fg_color=("gray88", "gray16"))
         self.table_frame.grid(row=1, column=0, sticky="ew", padx=14, pady=(0, 10))
 
-        # Embedded GA vs MA comparison plot below the table
         plot_container = ctk.CTkFrame(self, fg_color=self.BG_COLOR)
         plot_container.grid(row=2, column=0, sticky="nsew", padx=14, pady=(0, 10))
 
@@ -101,7 +98,7 @@ class ComparePanel(ctk.CTkFrame):
     ) -> None:
         """Populate the comparison table and overlay GA/MA convergence curves."""
         self.header_lbl.configure(
-            text=f"Comparison Results — Board {n}x{n} | Start {start}"
+            text=f"Comparison Results - Board {n}x{n} | Start {start}"
         )
         self._clear_table()
 
@@ -118,7 +115,6 @@ class ComparePanel(ctk.CTkFrame):
         for col_idx, weight in enumerate(col_weights):
             self.table_frame.grid_columnconfigure(col_idx, weight=weight)
 
-        # Header row
         for col_idx, title in enumerate(headers):
             lbl = ctk.CTkLabel(
                 self.table_frame,
@@ -129,7 +125,6 @@ class ComparePanel(ctk.CTkFrame):
             )
             lbl.grid(row=0, column=col_idx, sticky="ew", padx=10, pady=(8, 6))
 
-        # Data rows
         for row_idx, res in enumerate(results, start=1):
             status_text = "SUCCESS" if res.success else "FAILED"
             status_color = "#4ADE80" if res.success else "#F87171"

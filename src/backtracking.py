@@ -60,7 +60,7 @@ class BacktrackingSolver:
         return count
 
     def _secondary_degree(self, r: int, c: int, n: int, visited: List[List[bool]]) -> int:
-        """Sum of onward degrees of all unvisited neighbors (Arnd's / Pohl's heuristic)."""
+        """Sum of onward degrees of all unvisited neighbors (Pohl's second-level Warnsdorff tie-break)."""
         total = 0
         for dr, dc in KNIGHT_MOVES:
             nr, nc = r + dr, c + dc

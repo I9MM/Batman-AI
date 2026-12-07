@@ -35,7 +35,6 @@ class BoardCanvas(tk.Canvas):
         self.start_square = start_square
         self.on_square_select = on_square_select
 
-        # Animation state: path list and index of the knight's current step
         self.path: List[Tuple[int, int]] = []
         self.current_step: int = -1
 
@@ -43,7 +42,6 @@ class BoardCanvas(tk.Canvas):
         self._offset_x: float = 0.0
         self._offset_y: float = 0.0
 
-        # Redraw on resize and detect clicks to choose start square
         self.bind("<Configure>", self._on_resize)
         self.bind("<Button-1>", self._on_click)
 
@@ -129,7 +127,6 @@ class BoardCanvas(tk.Canvas):
         self._offset_x = (width - board_px) / 2
         self._offset_y = (height - board_px) / 2
 
-        # Slice of the path currently visible in the animation
         visible_path = (
             self.path[: self.current_step + 1]
             if self.path and self.current_step >= 0
@@ -138,7 +135,6 @@ class BoardCanvas(tk.Canvas):
         visited_set = set(visible_path)
         current_pos = visible_path[-1] if visible_path else self.start_square
 
-        # 1. Draw board squares
         for r in range(self.board_size):
             for c in range(self.board_size):
                 x1 = self._offset_x + c * self._cell_size
@@ -165,7 +161,6 @@ class BoardCanvas(tk.Canvas):
 
                 self.create_rectangle(x1, y1, x2, y2, fill=fill_color, outline="")
 
-        # 2. Draw path lines and small center nodes
         if len(visible_path) > 1:
             line_width = max(1.5, self._cell_size * 0.055)
             dot_radius = max(2.0, self._cell_size * 0.075)
@@ -194,7 +189,6 @@ class BoardCanvas(tk.Canvas):
                     outline="",
                 )
 
-        # 3. Draw step numbers in the top-left corner of each visited square
         if visible_path:
             num_font_size = max(7, int(self._cell_size * 0.22))
             num_pad = max(2, int(self._cell_size * 0.07))
@@ -210,7 +204,6 @@ class BoardCanvas(tk.Canvas):
                     font=("Segoe UI", num_font_size, "bold"),
                 )
 
-        # 4. Draw knight symbol on the current square
         kr, kc = current_pos
         cx, cy = self._square_center(kr, kc)
         knight_font_size = max(10, int(self._cell_size * 0.58))

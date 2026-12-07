@@ -1,4 +1,4 @@
-# M5 Contribution – Experiments & Quality Assurance
+# M5 Contribution: Experiments & Quality Assurance
 
 ## Role
 M5 is responsible for experiment design, benchmark execution, data collection, performance analysis, visualizations, and quality assurance across the integrated project.
