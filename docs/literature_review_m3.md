@@ -1,26 +1,40 @@
-# Member 3 Literature Review: Memetic Algorithms for Hamiltonian Path and Cycle Problems
+# Member 3 Literature Review: Memetic Algorithms for the Knight's Tour Problem
 
-**Student:** Member 3, Duaa Amer (MA Lead)  
-**Assigned Topic:** Memetic algorithms / hybrid GA + local search for permutation or path problems  
-**Paper Reviewed:**  
-S. Ali and P. Moscato, "A Memetic Algorithm To Find a Hamiltonian Cycle in a Hamiltonian Graph," *arXiv preprint arXiv:2403.07886*, Feb. 2024.
+**Student:** Member 3 — Duaa Amer (MA Lead)  
+**Assigned Topic:** Memetic Algorithm (Hybrid GA + Local Search) for Knight's Tour  
+**Primary Paper Reviewed:**  
+J. Al-Gharaibeh, Z. Qawagneh, and H. Al-Zahawi, "Genetic Algorithms with Heuristic – Knight's Tour Problem," in *Proceedings of the International Conference on Genetic and Evolutionary Methods (GEM)*, 2007, pp. 177–181.
 
 ---
 
 ### 1. Problem Addressed
-The paper tackles the problem of finding a Hamiltonian cycle in general Hamiltonian graphs, a classic NP-complete combinatorial path-finding challenge that directly generalises the closed Knight's Tour problem on a chessboard graph. Pure heuristic or exact backtracking methods can struggle on complex graph topologies (such as graphs with large treewidth), whereas standard evolutionary algorithms frequently stagnate in local optima because small ordering errors break valid path segments. The authors investigate whether a Memetic Algorithm (MA), combining population-based global search with problem-specific local search, can reliably verify Hamiltonicity and construct complete tours in practical time.
+The paper investigates solving the $8 \times 8$ open Knight's Tour problem (visiting all 64 squares once in 63 legal L-shaped moves) using evolutionary computation. Pure Genetic Algorithms (GAs) usually fail to find complete tours on $8 \times 8$ boards because random crossover and mutation frequently cause illegal moves (jumping off the board or revisiting a square), which invalidates the rest of the path. On the other hand, plain Depth-First Search (DFS) with backtracking is very sensitive to the starting square and failed in 83% of their test runs. To fix this, the authors combine a GA with Warnsdorff's heuristic as an inline repair mechanism—an approach that matches the formal definition of a **Lamarckian Memetic Algorithm** (combining population-based global search with individual heuristic refinement, per Moscato & Cotta, 2010).
 
 ### 2. Methodology & Key Findings
-1. **Hybrid MA Architecture:** Building on the foundational Memetic Algorithm paradigm (combining evolutionary exploration with individual local refinement), the proposed MA adapts an Asymmetric Travelling Salesperson Problem (ATSP) formulation and a polynomial-time reduction to the Symmetric TSP via transitive closure, boosted by powerful local search operators.
-2. **Dynamic Graph Sparsification:** To keep local search fast and focused, the authors introduce a dynamic sparsification and augmentation technique that initially concentrates search on promising edges of the input graph and gradually augments them during evolution.
-3. **Empirical Performance:** Evaluated on challenging benchmark graphs from the Flinders University Hamiltonian Cycle Problem Challenge Set (FHCPCS), including instances with large treewidth, the MA outperformed five recent state-of-the-art baseline approaches across the majority of test instances, demonstrating that hybridizing global recombination with targeted local improvement dramatically improves convergence reliability over non-hybrid search.
+1. **Move-Based Representation & Fitness:** Each chromosome represents a sequence of 63 moves using 3-bit codes (`000` to `111`, corresponding to integers `0..7` for the 8 knight directions). Starting from a given square, moves are decoded step by step, and fitness equals the number of consecutive legal moves before the first illegal move (1 to 63).
+2. **GA Operators:** The authors used population size `50`, `50` generations, roulette wheel selection (replacing up to the worst 25% of the population), one-point crossover (`85%–95%`), and `0.5%` mutation rate.
+3. **Warnsdorff Heuristic Repair (Lamarckian Adaptation):** Whenever an illegal move is reached during evaluation, the algorithm checks all legal unvisited neighbor squares from the current square and picks the one with the **fewest onward legal moves** (Warnsdorff's rule). Crucially, it overwrites the invalid gene directly inside the chromosome so the repaired sequence is passed to the next generation (Lamarckian adaptation, citing Whitley et al., 1994).
+4. **Experimental Results (320 Runs = 5 runs × 64 squares):**
+   - **GA with Warnsdorff Heuristic (MA Baseline):** Found **12,084** distinct tours (`1.51%` hit ratio), averaged **4.9 generations** to reach the first tour, and failed in only **0.94% (~1%)** of runs (3 out of 320).
+   - **Why Both GA and Heuristic Are Needed:** Running the heuristic repair on random populations *without* GA evolution ("Heuristic only") dropped total tours to `1,979` and increased the failure rate to **20.3%** (`65/320` failed). Using GA with random repair (Gordon & Slocum, 2004) required `20,000` generations and still failed in **6%** of runs, while plain backtracking failed in **83%**.
 
-### 3. Relevance to Our Project
-This study directly underpins the design and implementation of `src/local_search.py` and `src/ma.py` in our Knight's Tour solver:
-- Just as Ali and Moscato pair evolutionary operators with structured local search to solve Hamiltonian graphs, our `MemeticAlgorithmSolver` combines `GeneticAlgorithmSolver` (`src/ga.py`) with `apply_local_search` (`src/local_search.py`).
-- Because Knight's Tour chromosomes suffer from the same fragility observed in Hamiltonian path encodings, where a single illegal move invalidates the remainder of the tour, we apply Warnsdorff-guided `repair_chromosome` and `hill_climb` within a bounded `local_search_budget`, supporting both Lamarckian and Baldwinian learning modes.
-- Our empirical comparison on an $8 \times 8$ board confirms the paper's core insight: pure GA plateaus on partial tours (e.g., 41/64 squares after 500 generations), while our MA reaches 64/64 valid tours in only a handful of generations.
+### 3. Relevance & Mapping to Our Implementation (`src/local_search.py` & `src/ma.py`)
+Our Memetic Algorithm (`MemeticAlgorithmSolver`) directly implements the core idea of Al-Gharaibeh et al. (2007) within the general Memetic framework (Moscato & Cotta, 2010; Ali & Moscato, 2024), while adding several practical extensions:
 
-### 4. Citation (IEEE Style)
-[1] S. Ali and P. Moscato, "A Memetic Algorithm To Find a Hamiltonian Cycle in a Hamiltonian Graph," *arXiv preprint arXiv:2403.07886*, 2024.  
-[2] P. Moscato and C. Cotta, "A modern introduction to memetic algorithms," in *Handbook of Metaheuristics*, M. Gendreau and J.-Y. Potvin, Eds. Boston, MA, USA: Springer, 2010, pp. 141–183.
+- **Direct Alignment with the Paper:**
+  - `src/ga.py` and `src/local_search.py` use the exact same 8-direction `KNIGHT_MOVES` ordering (`0..7`) shown in Figure 2 of the paper.
+  - `repair_chromosome` in `src/local_search.py` computes `_warnsdorff_degree` for valid unvisited moves and overwrites invalid genes in-place (`lamarckian` mode).
+  - `src/ma.py` supports the paper's exact baseline parameters (`selection="roulette"`, `crossover_type="one_point"`, `skip_invalid=False`, `population_size=50`, `generations=50`, `crossover_rate=0.9`, `mutation_rate=0.005`, `local_search_budget=64`).
+
+- **Extensions Beyond the Paper:**
+  1. **Generalized $n \times n$ Support & Feasibility Check:** Unlike the paper's fixed $8 \times 8$ board, `ma.py` supports user-selected $n \times n$ sizes and rejects mathematically impossible boards upfront using `check_tour_feasibility`.
+  2. **Random Tie-Breaking & Safety Guard:** When multiple moves tie for the lowest Warnsdorff degree, `repair_chromosome` picks randomly among them (`random.choice`) to keep population diversity. Because `ga.py` uses `skip_invalid=True` by default, a fitness guard ensures repair never degrades a chromosome's score.
+  3. **Alternative Local Search & Learning Modes:** We added stochastic `hill_climb` and `both` strategies alongside `repair`, plus a `baldwinian` learning switch (`learning_mode="baldwinian"`), fitness caching, elitism, and early stopping.
+  4. **Observed Validation ($8 \times 8$, start `(0, 0)`):** Pure GA plateaued at `41/64` (`1.4295s`), `hill_climbing` MA reached `47/64` (`22.1815s`), `baldwinian` repair reached `54/64` (`10.1404s`—confirming why Lamarckian inheritance is needed for sequential paths), while Lamarckian Warnsdorff MA solved `64/64` in `5` generations (`0.0787s` default) and `3` generations (`0.0175s` under the 2007 baseline configuration).
+
+### 4. References (IEEE Style)
+[1] J. Al-Gharaibeh, Z. Qawagneh, and H. Al-Zahawi, "Genetic Algorithms with Heuristic – Knight's Tour Problem," in *Proc. Int. Conf. Genetic and Evolutionary Methods (GEM)*, 2007, pp. 177–181.  
+[2] V. S. Gordon and T. J. Slocum, "The Knight's Tour – Evolutionary vs. Depth-First Search," in *Proc. IEEE Congr. Evolutionary Computation (CEC)*, 2004, pp. 1435–1440.  
+[3] P. Moscato and C. Cotta, "A modern introduction to memetic algorithms," in *Handbook of Metaheuristics*, M. Gendreau and J.-Y. Potvin, Eds. Boston, MA, USA: Springer, 2010, pp. 141–183.  
+[4] D. Whitley, V. S. Gordon, and K. Mathias, "Lamarckian evolution, the Baldwin effect and function optimization," in *Parallel Problem Solving from Nature (PPSN III)*, 1994, pp. 6–15.  
+[5] S. Ali and P. Moscato, "A Memetic Algorithm To Find a Hamiltonian Cycle in a Hamiltonian Graph," *arXiv preprint arXiv:2403.07886*, 2024.
