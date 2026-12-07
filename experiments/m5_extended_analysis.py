@@ -41,7 +41,6 @@ def main():
     dest=OUT/'m5_extended_summary.csv'
     with dest.open('w',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=list(summary[0]));w.writeheader();w.writerows(summary)
-    # Runtime boxplot, grouped by algorithm and board size.
     labels=[]; data=[]
     for key,items in sorted(groups.items(),key=lambda x:(x[0][1],x[0][0])):
         labels.append(f'{key[0]}\nn={key[1]}');data.append([float(x['execution_time']) for x in items])
@@ -49,7 +48,6 @@ def main():
     ax.set_xticks(range(1,len(labels)+1),labels,rotation=55,ha='right',fontsize=8)
     ax.set_ylabel('Execution time (seconds)');ax.set_title('M5 Runtime Distribution by Algorithm and Board Size');ax.grid(axis='y',alpha=.3)
     fig.tight_layout();fig.savefig(OUT/'m5_runtime_boxplot.png',dpi=180);plt.close(fig)
-    # success-rate confidence interval plot
     fig,ax=plt.subplots(figsize=(10,6))
     algs=sorted({x['algorithm'] for x in summary})
     for alg in algs:

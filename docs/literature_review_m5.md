@@ -1,4 +1,4 @@
-# Literature Review – M5 (Experiments & QA)
+# Literature Review: M5 (Experiments & QA)
 
 ## Gordon and Slocum (2004): The Knight's Tour – Evolutionary vs. Depth-First Search
 
