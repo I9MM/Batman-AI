@@ -40,9 +40,9 @@ Batman-AI/
 ├── .github/
 │   └── pull_request_template.md  # Standardized PR template for collaboration
 ├── docs/
-│   ├── literature_review_m1.md   # M1 literature review (Squirrel & Cull 1996)
-│   ├── report/                   # Detailed algorithm documentation
-│   └── diagrams/                 # Architecture and flowcharts
+│   ├── literature_review_m1..m6.md # One paper review per team member
+│   ├── report/                   # Final report (PDF/DOCX), design docs, QA and results
+│   └── diagrams/                 # UML diagrams and flowcharts (PDF)
 ├── experiments/
 │   ├── benchmark.py              # Automated empirical evaluation suite
 │   └── results/                  # Generated CSVs and comparison figures

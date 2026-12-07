@@ -110,7 +110,6 @@ class MemeticAlgorithmSolver:
         t0 = time.perf_counter()
         target = n * n - 1
 
-        # Generation 0: random population + fitness cached in (chrom, fitness) pairs
         population = [self.ga._random_chromosome(n) for _ in range(self.population_size)]
         scored_pop: List[Tuple[List[int], int]] = [
             (ch, self.ga._fitness(ch, n, start)) for ch in population
