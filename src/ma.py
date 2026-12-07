@@ -38,6 +38,7 @@ class MemeticAlgorithmSolver:
         self.elitism_count = min(elitism_count, population_size)
         self.local_search_budget = local_search_budget
         self.skip_invalid = skip_invalid
+        self.selection = selection.lower()
         self.local_search_strategy = local_search_strategy.lower()
         self.learning_mode = learning_mode.lower()
 
@@ -52,9 +53,20 @@ class MemeticAlgorithmSolver:
             tournament_size=self.tournament_size,
             elitism_count=self.elitism_count,
             skip_invalid=self.skip_invalid,
-            selection=selection,
+            selection=self.selection,
             crossover_type=crossover_type,
         )
+
+    def _select_parent(
+        self,
+        scored_pop: List[Tuple[List[int], int]],
+        ranked_chroms: List[List[int]],
+    ) -> List[int]:
+        """Select one parent using roulette wheel or delegate to GA's selector."""
+        if self.selection == "roulette":
+            weights = [max(0, fit) + 1 for _, fit in scored_pop]
+            return random.choices(ranked_chroms, weights=weights, k=1)[0]
+        return self.ga._select_parent(ranked_chroms)
 
     def solve(self, n: int, start: Tuple[int, int] = (0, 0)) -> Result:
         if not is_valid_position(start[0], start[1], n):
@@ -124,8 +136,8 @@ class MemeticAlgorithmSolver:
             ]
 
             while len(new_scored_pop) < self.population_size:
-                p1 = self.ga._select_parent(ranked_chroms)
-                p2 = self.ga._select_parent(ranked_chroms)
+                p1 = self._select_parent(scored_pop, ranked_chroms)
+                p2 = self._select_parent(scored_pop, ranked_chroms)
 
                 if random.random() < self.crossover_rate:
                     child = self.ga._crossover(p1, p2)
