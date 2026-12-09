@@ -91,6 +91,19 @@ def ma_budget_study(rows, seeds, sizes):
                 record(rows, "ma_budget", f"budget {budget}", n, (0, 0), seed, res)
 
 
+def elitism_study(rows, seeds):
+    """Effect of survivors (elitism_count) on the GA (8x8) and the MA (10x10)."""
+    for elite in (0, 2, 10):
+        for seed in seeds:
+            random.seed(seed)
+            res = solve_ga(8, (0, 0), population_size=100, generations=200, elitism_count=elite)
+            record(rows, "elitism", f"GA elitism {elite}", 8, (0, 0), seed, res)
+        for seed in seeds:
+            random.seed(seed)
+            res = solve_ma(10, (0, 0), population_size=50, generations=100, elitism_count=elite)
+            record(rows, "elitism", f"MA elitism {elite}", 10, (0, 0), seed, res)
+
+
 def ma_paper_study(rows, seeds, n=8):
     """Our default MA against the Al-Gharaibeh et al. (2007) baseline settings."""
     configs = {
@@ -120,8 +133,14 @@ def write(rows, name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="fewer seeds and sizes")
+    ap.add_argument("--only", choices=["elitism"], help="run a single study")
     args = ap.parse_args()
     seeds = [101, 202, 303] if args.quick else [101, 202, 303, 404, 505]
+    if args.only == "elitism":
+        rows = []
+        elitism_study(rows, seeds)
+        write(rows, "param_elitism.csv")
+        return
 
     rows = []
     tie_breaker_study(rows, [8, 16, 24, 32] if args.quick else [8, 16, 24, 32, 40, 50])
@@ -142,6 +161,10 @@ def main():
     rows = []
     ma_paper_study(rows, seeds)
     write(rows, "param_ma_paper.csv")
+
+    rows = []
+    elitism_study(rows, seeds)
+    write(rows, "param_elitism.csv")
 
 
 if __name__ == "__main__":
