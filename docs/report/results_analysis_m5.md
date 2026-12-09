@@ -2,10 +2,10 @@
 
 ## 1. Overview
 
-This report presents the experimental results of four algorithms for solving the Knight's Tour problem:
+This report presents the experimental results of the three required algorithms for solving the Knight's Tour problem (Backtracking with two variants, plain DFS and Warnsdorff-ordered, the Genetic Algorithm and the Memetic Algorithm):
 
-- Backtracking (Plain)
-- Backtracking (Warnsdorff)
+- Backtracking, Plain variant
+- Backtracking, Warnsdorff variant
 - Genetic Algorithm (GA)
 - Memetic Algorithm (MA)
 

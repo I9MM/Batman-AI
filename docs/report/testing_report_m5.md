@@ -52,7 +52,7 @@ The smoke test was executed successfully to verify that the benchmark pipeline c
 py -3.11 experiments/run_m5_benchmarks.py --board-sizes 5 6 8 10 12 16 --trials 3 --population-size 50 --generations 200
 ```
 
-The full benchmark generated **60 experiment records** covering four algorithms and the tested board sizes.
+The full benchmark generated **60 experiment records** covering the three algorithms (Backtracking in its plain and Warnsdorff variants, GA and MA) and the tested board sizes.
 
 The results were exported to:
 
