@@ -1,6 +1,6 @@
 # Member 3 Literature Review: Memetic Algorithms for the Knight's Tour Problem
 
-**Student:** Member 3 — Duaa Amer (MA Lead)  
+**Student:** Member 3, Duaa Amer (MA Lead)  
 **Assigned Topic:** Memetic Algorithm (Hybrid GA + Local Search) for Knight's Tour  
 **Primary Paper Reviewed:**  
 J. Al-Gharaibeh, Z. Qawagneh, and H. Al-Zahawi, "Genetic Algorithms with Heuristic – Knight's Tour Problem," in *Proceedings of the International Conference on Genetic and Evolutionary Methods (GEM)*, 2007, pp. 177–181.
@@ -8,7 +8,7 @@ J. Al-Gharaibeh, Z. Qawagneh, and H. Al-Zahawi, "Genetic Algorithms with Heurist
 ---
 
 ### 1. Problem Addressed
-The paper investigates solving the $8 \times 8$ open Knight's Tour problem (visiting all 64 squares once in 63 legal L-shaped moves) using evolutionary computation. Pure Genetic Algorithms (GAs) usually fail to find complete tours on $8 \times 8$ boards because random crossover and mutation frequently cause illegal moves (jumping off the board or revisiting a square), which invalidates the rest of the path. On the other hand, plain Depth-First Search (DFS) with backtracking is very sensitive to the starting square and failed in 83% of their test runs. To fix this, the authors combine a GA with Warnsdorff's heuristic as an inline repair mechanism—an approach that matches the formal definition of a **Lamarckian Memetic Algorithm** (combining population-based global search with individual heuristic refinement, per Moscato & Cotta, 2010).
+The paper investigates solving the $8 \times 8$ open Knight's Tour problem (visiting all 64 squares once in 63 legal L-shaped moves) using evolutionary computation. Pure Genetic Algorithms (GAs) usually fail to find complete tours on $8 \times 8$ boards because random crossover and mutation frequently cause illegal moves (jumping off the board or revisiting a square), which invalidates the rest of the path. On the other hand, plain Depth-First Search (DFS) with backtracking is very sensitive to the starting square and failed in 83% of their test runs. To fix this, the authors combine a GA with Warnsdorff's heuristic as an inline repair mechanism, an approach that matches the formal definition of a **Lamarckian Memetic Algorithm** (combining population-based global search with individual heuristic refinement, per Moscato & Cotta, 2010).
 
 ### 2. Methodology & Key Findings
 1. **Move-Based Representation & Fitness:** Each chromosome represents a sequence of 63 moves using 3-bit codes (`000` to `111`, corresponding to integers `0..7` for the 8 knight directions). Starting from a given square, moves are decoded step by step, and fitness equals the number of consecutive legal moves before the first illegal move (1 to 63).
@@ -30,7 +30,7 @@ Our Memetic Algorithm (`MemeticAlgorithmSolver`) directly implements the core id
   1. **Generalized $n \times n$ Support & Feasibility Check:** Unlike the paper's fixed $8 \times 8$ board, `ma.py` supports user-selected $n \times n$ sizes and rejects mathematically impossible boards upfront using `check_tour_feasibility`.
   2. **Random Tie-Breaking & Safety Guard:** When multiple moves tie for the lowest Warnsdorff degree, `repair_chromosome` picks randomly among them (`random.choice`) to keep population diversity. Because `ga.py` uses `skip_invalid=True` by default, a fitness guard ensures repair never degrades a chromosome's score.
   3. **Alternative Local Search & Learning Modes:** We added stochastic `hill_climb` and `both` strategies alongside `repair`, plus a `baldwinian` learning switch (`learning_mode="baldwinian"`), fitness caching, elitism, and early stopping.
-  4. **Observed Validation ($8 \times 8$, start `(0, 0)`):** Pure GA plateaued at `41/64` (`1.4295s`), `hill_climbing` MA reached `47/64` (`22.1815s`), `baldwinian` repair reached `54/64` (`10.1404s`—confirming why Lamarckian inheritance is needed for sequential paths), while Lamarckian Warnsdorff MA solved `64/64` in `5` generations (`0.0787s` default) and `3` generations (`0.0175s` under the 2007 baseline configuration).
+  4. **Observed Validation ($8 \times 8$, start `(0, 0)`):** Pure GA plateaued at `41/64` (`1.4295s`), `hill_climbing` MA reached `47/64` (`22.1815s`), `baldwinian` repair reached `54/64` (`10.1404s`, confirming why Lamarckian inheritance is needed for sequential paths), while Lamarckian Warnsdorff MA solved `64/64` in `5` generations (`0.0787s` default) and `3` generations (`0.0175s` under the 2007 baseline configuration).
 
 ### 4. References (IEEE Style)
 [1] J. Al-Gharaibeh, Z. Qawagneh, and H. Al-Zahawi, "Genetic Algorithms with Heuristic – Knight's Tour Problem," in *Proc. Int. Conf. Genetic and Evolutionary Methods (GEM)*, 2007, pp. 177–181.  
