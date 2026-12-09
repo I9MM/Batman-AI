@@ -104,6 +104,39 @@ def elitism_study(rows, seeds):
             record(rows, "elitism", f"MA elitism {elite}", 10, (0, 0), seed, res)
 
 
+FACTORS = [
+    ("Parents' selection", [("tournament", {"selection": "tournament"}), ("top_pool", {"selection": "top_pool"}), ("roulette", {"selection": "roulette"})]),
+    ("Crossover", [("one_point", {"crossover_type": "one_point"}), ("two_point", {"crossover_type": "two_point"})]),
+    ("Mutation rate", [("0.005", {"mutation_rate": 0.005}), ("0.05", {"mutation_rate": 0.05}), ("0.20", {"mutation_rate": 0.2})]),
+    ("Population size", [("20", {"population_size": 20}), ("50", {"population_size": 50}), ("100", {"population_size": 100})]),
+    ("Local search", [("none (GA)", None), ("repair", {"local_search_strategy": "repair"}), ("hill_climbing", {"local_search_strategy": "hill_climbing"}),
+                      ("both", {"local_search_strategy": "both"}), ("repair, budget 5", {"local_search_budget": 5}), ("repair, budget 64", {"local_search_budget": 64})]),
+    ("Survivors & elitism", [("elitism 0", {"elitism_count": 0}), ("elitism 2", {"elitism_count": 2}), ("elitism 10", {"elitism_count": 10}),
+                             ("lamarckian", {"learning_mode": "lamarckian"}), ("baldwinian", {"learning_mode": "baldwinian"})]),
+]
+GA_KEYS = {"selection", "crossover_type", "mutation_rate", "population_size", "elitism_count"}
+
+
+def factor_study(rows, seeds):
+    """Six evolutionary factors, one changed at a time. GA on 8x8 (200 gen.), MA on 10x10 (100 gen.); base population 50."""
+    for factor, values in FACTORS:
+        for label, kw in values:
+            for alg in ("GA", "MA"):
+                if alg == "GA" and (kw is None or not set(kw) <= GA_KEYS or kw.get("selection") == "roulette"):
+                    continue
+                if alg == "MA" and kw is None:
+                    n, gen, fn, kw2 = 10, 100, solve_ga, {}
+                elif alg == "GA":
+                    n, gen, fn, kw2 = 8, 200, solve_ga, kw
+                else:
+                    n, gen, fn, kw2 = 10, 100, solve_ma, kw
+                args = {"population_size": 50, "generations": gen, **kw2}
+                for seed in seeds:
+                    random.seed(seed)
+                    res = fn(n, (0, 0), **args)
+                    record(rows, f"{alg}|{factor}", label, n, (0, 0), seed, res)
+
+
 def ma_paper_study(rows, seeds, n=8):
     """Our default MA against the Al-Gharaibeh et al. (2007) baseline settings."""
     configs = {
@@ -133,13 +166,18 @@ def write(rows, name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="fewer seeds and sizes")
-    ap.add_argument("--only", choices=["elitism"], help="run a single study")
+    ap.add_argument("--only", choices=["elitism", "factors"], help="run a single study")
     args = ap.parse_args()
     seeds = [101, 202, 303] if args.quick else [101, 202, 303, 404, 505]
     if args.only == "elitism":
         rows = []
         elitism_study(rows, seeds)
         write(rows, "param_elitism.csv")
+        return
+    if args.only == "factors":
+        rows = []
+        factor_study(rows, seeds)
+        write(rows, "param_factors.csv")
         return
 
     rows = []
@@ -165,6 +203,10 @@ def main():
     rows = []
     elitism_study(rows, seeds)
     write(rows, "param_elitism.csv")
+
+    rows = []
+    factor_study(rows, seeds)
+    write(rows, "param_factors.csv")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,176 @@
+study,config,board_size,start_position,seed,success,tour_valid,execution_time,iterations,visited_count,coverage_percentage
+GA|Parents' selection,tournament,8,"0,0",101,0,0,0.244581,200,38,59.375
+GA|Parents' selection,tournament,8,"0,0",202,0,0,0.231387,200,35,54.688
+GA|Parents' selection,tournament,8,"0,0",303,0,0,0.250479,200,43,67.188
+GA|Parents' selection,tournament,8,"0,0",404,0,0,0.241393,200,39,60.938
+GA|Parents' selection,tournament,8,"0,0",505,0,0,0.24701,200,40,62.5
+MA|Parents' selection,tournament,10,"0,0",101,1,1,0.053895,6,100,100.0
+MA|Parents' selection,tournament,10,"0,0",202,1,1,0.039882,5,100,100.0
+MA|Parents' selection,tournament,10,"0,0",303,0,0,0.668351,100,99,99.0
+MA|Parents' selection,tournament,10,"0,0",404,1,1,0.045565,5,100,100.0
+MA|Parents' selection,tournament,10,"0,0",505,0,0,0.650185,100,98,98.0
+GA|Parents' selection,top_pool,8,"0,0",101,0,0,0.203524,200,42,65.625
+GA|Parents' selection,top_pool,8,"0,0",202,0,0,0.200875,200,44,68.75
+GA|Parents' selection,top_pool,8,"0,0",303,0,0,0.195093,200,41,64.062
+GA|Parents' selection,top_pool,8,"0,0",404,0,0,0.191924,200,36,56.25
+GA|Parents' selection,top_pool,8,"0,0",505,0,0,0.197311,200,41,64.062
+MA|Parents' selection,top_pool,10,"0,0",101,0,0,0.636346,100,97,97.0
+MA|Parents' selection,top_pool,10,"0,0",202,0,0,0.641723,100,96,96.0
+MA|Parents' selection,top_pool,10,"0,0",303,0,0,0.612721,100,98,98.0
+MA|Parents' selection,top_pool,10,"0,0",404,1,1,0.050565,6,100,100.0
+MA|Parents' selection,top_pool,10,"0,0",505,1,1,0.039293,5,100,100.0
+MA|Parents' selection,roulette,10,"0,0",101,1,1,0.087144,10,100,100.0
+MA|Parents' selection,roulette,10,"0,0",202,0,0,0.836047,100,99,99.0
+MA|Parents' selection,roulette,10,"0,0",303,1,1,0.279423,32,100,100.0
+MA|Parents' selection,roulette,10,"0,0",404,1,1,0.166475,19,100,100.0
+MA|Parents' selection,roulette,10,"0,0",505,1,1,0.079467,9,100,100.0
+GA|Crossover,one_point,8,"0,0",101,0,0,0.231106,200,41,64.062
+GA|Crossover,one_point,8,"0,0",202,0,0,0.232077,200,41,64.062
+GA|Crossover,one_point,8,"0,0",303,0,0,0.230547,200,40,62.5
+GA|Crossover,one_point,8,"0,0",404,0,0,0.22943,200,37,57.812
+GA|Crossover,one_point,8,"0,0",505,0,0,0.231167,200,38,59.375
+MA|Crossover,one_point,10,"0,0",101,0,0,0.630744,100,96,96.0
+MA|Crossover,one_point,10,"0,0",202,0,0,0.62909,100,96,96.0
+MA|Crossover,one_point,10,"0,0",303,0,0,0.632454,100,99,99.0
+MA|Crossover,one_point,10,"0,0",404,1,1,0.049521,6,100,100.0
+MA|Crossover,one_point,10,"0,0",505,0,0,0.640632,100,97,97.0
+GA|Crossover,two_point,8,"0,0",101,0,0,0.230488,200,38,59.375
+GA|Crossover,two_point,8,"0,0",202,0,0,0.228441,200,35,54.688
+GA|Crossover,two_point,8,"0,0",303,0,0,0.24587,200,43,67.188
+GA|Crossover,two_point,8,"0,0",404,0,0,0.236338,200,39,60.938
+GA|Crossover,two_point,8,"0,0",505,0,0,0.233525,200,40,62.5
+MA|Crossover,two_point,10,"0,0",101,1,1,0.0485,6,100,100.0
+MA|Crossover,two_point,10,"0,0",202,1,1,0.039135,5,100,100.0
+MA|Crossover,two_point,10,"0,0",303,0,0,0.643873,100,99,99.0
+MA|Crossover,two_point,10,"0,0",404,1,1,0.041845,5,100,100.0
+MA|Crossover,two_point,10,"0,0",505,0,0,0.650183,100,98,98.0
+GA|Mutation rate,0.005,8,"0,0",101,0,0,0.227615,200,36,56.25
+GA|Mutation rate,0.005,8,"0,0",202,0,0,0.23878,200,41,64.062
+GA|Mutation rate,0.005,8,"0,0",303,0,0,0.227822,200,37,57.812
+GA|Mutation rate,0.005,8,"0,0",404,0,0,0.231316,200,37,57.812
+GA|Mutation rate,0.005,8,"0,0",505,0,0,0.23736,200,43,67.188
+MA|Mutation rate,0.005,10,"0,0",101,0,0,0.645552,100,98,98.0
+MA|Mutation rate,0.005,10,"0,0",202,0,0,0.649177,100,98,98.0
+MA|Mutation rate,0.005,10,"0,0",303,1,1,0.049134,6,100,100.0
+MA|Mutation rate,0.005,10,"0,0",404,1,1,0.064487,8,100,100.0
+MA|Mutation rate,0.005,10,"0,0",505,1,1,0.048385,6,100,100.0
+GA|Mutation rate,0.05,8,"0,0",101,0,0,0.230357,200,38,59.375
+GA|Mutation rate,0.05,8,"0,0",202,0,0,0.224447,200,35,54.688
+GA|Mutation rate,0.05,8,"0,0",303,0,0,0.241118,200,43,67.188
+GA|Mutation rate,0.05,8,"0,0",404,0,0,0.23,200,39,60.938
+GA|Mutation rate,0.05,8,"0,0",505,0,0,0.234159,200,40,62.5
+MA|Mutation rate,0.05,10,"0,0",101,1,1,0.049379,6,100,100.0
+MA|Mutation rate,0.05,10,"0,0",202,1,1,0.038442,5,100,100.0
+MA|Mutation rate,0.05,10,"0,0",303,0,0,0.638627,100,99,99.0
+MA|Mutation rate,0.05,10,"0,0",404,1,1,0.041369,5,100,100.0
+MA|Mutation rate,0.05,10,"0,0",505,0,0,0.658435,100,98,98.0
+GA|Mutation rate,0.20,8,"0,0",101,0,0,0.240766,200,40,62.5
+GA|Mutation rate,0.20,8,"0,0",202,0,0,0.232803,200,40,62.5
+GA|Mutation rate,0.20,8,"0,0",303,0,0,0.233899,200,43,67.188
+GA|Mutation rate,0.20,8,"0,0",404,0,0,0.236714,200,40,62.5
+GA|Mutation rate,0.20,8,"0,0",505,0,0,0.241572,200,44,68.75
+MA|Mutation rate,0.20,10,"0,0",101,1,1,0.117903,16,100,100.0
+MA|Mutation rate,0.20,10,"0,0",202,1,1,0.049892,6,100,100.0
+MA|Mutation rate,0.20,10,"0,0",303,1,1,0.064109,8,100,100.0
+MA|Mutation rate,0.20,10,"0,0",404,0,0,0.655439,100,99,99.0
+MA|Mutation rate,0.20,10,"0,0",505,1,1,0.566888,77,100,100.0
+GA|Population size,20,8,"0,0",101,0,0,0.095293,200,38,59.375
+GA|Population size,20,8,"0,0",202,0,0,0.095403,200,37,57.812
+GA|Population size,20,8,"0,0",303,0,0,0.095093,200,38,59.375
+GA|Population size,20,8,"0,0",404,0,0,0.091724,200,37,57.812
+GA|Population size,20,8,"0,0",505,0,0,0.091423,200,39,60.938
+MA|Population size,20,10,"0,0",101,0,0,0.239463,100,98,98.0
+MA|Population size,20,10,"0,0",202,0,0,0.239788,100,96,96.0
+MA|Population size,20,10,"0,0",303,0,0,0.238962,100,96,96.0
+MA|Population size,20,10,"0,0",404,0,0,0.234197,100,92,92.0
+MA|Population size,20,10,"0,0",505,0,0,0.236839,100,94,94.0
+GA|Population size,50,8,"0,0",101,0,0,0.232037,200,38,59.375
+GA|Population size,50,8,"0,0",202,0,0,0.227179,200,35,54.688
+GA|Population size,50,8,"0,0",303,0,0,0.243926,200,43,67.188
+GA|Population size,50,8,"0,0",404,0,0,0.23496,200,39,60.938
+GA|Population size,50,8,"0,0",505,0,0,0.234293,200,40,62.5
+MA|Population size,50,10,"0,0",101,1,1,0.049516,6,100,100.0
+MA|Population size,50,10,"0,0",202,1,1,0.038499,5,100,100.0
+MA|Population size,50,10,"0,0",303,0,0,0.646166,100,99,99.0
+MA|Population size,50,10,"0,0",404,1,1,0.041701,5,100,100.0
+MA|Population size,50,10,"0,0",505,0,0,0.634588,100,98,98.0
+GA|Population size,100,8,"0,0",101,0,0,0.469273,200,39,60.938
+GA|Population size,100,8,"0,0",202,0,0,0.471983,200,43,67.188
+GA|Population size,100,8,"0,0",303,0,0,0.478351,200,45,70.312
+GA|Population size,100,8,"0,0",404,0,0,0.472374,200,42,65.625
+GA|Population size,100,8,"0,0",505,0,0,0.472095,200,42,65.625
+MA|Population size,100,10,"0,0",101,0,0,1.316536,100,99,99.0
+MA|Population size,100,10,"0,0",202,1,1,0.085401,5,100,100.0
+MA|Population size,100,10,"0,0",303,1,1,0.099342,6,100,100.0
+MA|Population size,100,10,"0,0",404,0,0,1.345346,100,99,99.0
+MA|Population size,100,10,"0,0",505,1,1,0.162759,10,100,100.0
+MA|Local search,none (GA),10,"0,0",101,0,0,0.164441,100,61,61.0
+MA|Local search,none (GA),10,"0,0",202,0,0,0.165693,100,60,60.0
+MA|Local search,none (GA),10,"0,0",303,0,0,0.162412,100,60,60.0
+MA|Local search,none (GA),10,"0,0",404,0,0,0.160756,100,62,62.0
+MA|Local search,none (GA),10,"0,0",505,0,0,0.167694,100,62,62.0
+MA|Local search,repair,10,"0,0",101,1,1,0.050388,6,100,100.0
+MA|Local search,repair,10,"0,0",202,1,1,0.03941,5,100,100.0
+MA|Local search,repair,10,"0,0",303,0,0,0.645374,100,99,99.0
+MA|Local search,repair,10,"0,0",404,1,1,0.041577,5,100,100.0
+MA|Local search,repair,10,"0,0",505,0,0,0.636992,100,98,98.0
+MA|Local search,hill_climbing,10,"0,0",101,0,0,2.775359,100,66,66.0
+MA|Local search,hill_climbing,10,"0,0",202,0,0,2.784048,100,66,66.0
+MA|Local search,hill_climbing,10,"0,0",303,0,0,2.806775,100,66,66.0
+MA|Local search,hill_climbing,10,"0,0",404,0,0,2.702742,100,68,68.0
+MA|Local search,hill_climbing,10,"0,0",505,0,0,2.758468,100,68,68.0
+MA|Local search,both,10,"0,0",101,0,0,2.161854,100,98,98.0
+MA|Local search,both,10,"0,0",202,1,1,0.179419,9,100,100.0
+MA|Local search,both,10,"0,0",303,0,0,2.224284,100,99,99.0
+MA|Local search,both,10,"0,0",404,0,0,2.225812,100,98,98.0
+MA|Local search,both,10,"0,0",505,0,0,2.12193,100,93,93.0
+MA|Local search,"repair, budget 5",10,"0,0",101,0,0,0.610607,100,93,93.0
+MA|Local search,"repair, budget 5",10,"0,0",202,0,0,0.622154,100,96,96.0
+MA|Local search,"repair, budget 5",10,"0,0",303,0,0,0.616894,100,92,92.0
+MA|Local search,"repair, budget 5",10,"0,0",404,1,1,0.094039,14,100,100.0
+MA|Local search,"repair, budget 5",10,"0,0",505,0,0,0.624094,100,96,96.0
+MA|Local search,"repair, budget 64",10,"0,0",101,1,1,0.619806,97,100,100.0
+MA|Local search,"repair, budget 64",10,"0,0",202,1,1,0.027547,3,100,100.0
+MA|Local search,"repair, budget 64",10,"0,0",303,1,1,0.028389,3,100,100.0
+MA|Local search,"repair, budget 64",10,"0,0",404,1,1,0.028718,3,100,100.0
+MA|Local search,"repair, budget 64",10,"0,0",505,0,0,0.636714,100,97,97.0
+GA|Survivors & elitism,elitism 0,8,"0,0",101,0,0,0.233082,200,38,59.375
+GA|Survivors & elitism,elitism 0,8,"0,0",202,0,0,0.244463,200,46,71.875
+GA|Survivors & elitism,elitism 0,8,"0,0",303,0,0,0.234345,200,41,64.062
+GA|Survivors & elitism,elitism 0,8,"0,0",404,0,0,0.241379,200,44,68.75
+GA|Survivors & elitism,elitism 0,8,"0,0",505,0,0,0.232596,200,39,60.938
+MA|Survivors & elitism,elitism 0,10,"0,0",101,0,0,0.660248,100,97,97.0
+MA|Survivors & elitism,elitism 0,10,"0,0",202,0,0,0.670782,100,97,97.0
+MA|Survivors & elitism,elitism 0,10,"0,0",303,1,1,0.058584,7,100,100.0
+MA|Survivors & elitism,elitism 0,10,"0,0",404,0,0,0.655365,100,98,98.0
+MA|Survivors & elitism,elitism 0,10,"0,0",505,1,1,0.068737,8,100,100.0
+GA|Survivors & elitism,elitism 2,8,"0,0",101,0,0,0.23133,200,38,59.375
+GA|Survivors & elitism,elitism 2,8,"0,0",202,0,0,0.221874,200,35,54.688
+GA|Survivors & elitism,elitism 2,8,"0,0",303,0,0,0.238428,200,43,67.188
+GA|Survivors & elitism,elitism 2,8,"0,0",404,0,0,0.231257,200,39,60.938
+GA|Survivors & elitism,elitism 2,8,"0,0",505,0,0,0.232438,200,40,62.5
+MA|Survivors & elitism,elitism 2,10,"0,0",101,1,1,0.049721,6,100,100.0
+MA|Survivors & elitism,elitism 2,10,"0,0",202,1,1,0.039517,5,100,100.0
+MA|Survivors & elitism,elitism 2,10,"0,0",303,0,0,0.645722,100,99,99.0
+MA|Survivors & elitism,elitism 2,10,"0,0",404,1,1,0.041927,5,100,100.0
+MA|Survivors & elitism,elitism 2,10,"0,0",505,0,0,0.633746,100,98,98.0
+GA|Survivors & elitism,elitism 10,8,"0,0",101,0,0,0.220687,200,38,59.375
+GA|Survivors & elitism,elitism 10,8,"0,0",202,0,0,0.220708,200,43,67.188
+GA|Survivors & elitism,elitism 10,8,"0,0",303,0,0,0.225767,200,40,62.5
+GA|Survivors & elitism,elitism 10,8,"0,0",404,0,0,0.227638,200,43,67.188
+GA|Survivors & elitism,elitism 10,8,"0,0",505,0,0,0.215263,200,39,60.938
+MA|Survivors & elitism,elitism 10,10,"0,0",101,0,0,0.539835,100,96,96.0
+MA|Survivors & elitism,elitism 10,10,"0,0",202,0,0,0.528691,100,97,97.0
+MA|Survivors & elitism,elitism 10,10,"0,0",303,0,0,0.554895,100,96,96.0
+MA|Survivors & elitism,elitism 10,10,"0,0",404,1,1,0.040761,6,100,100.0
+MA|Survivors & elitism,elitism 10,10,"0,0",505,0,0,0.541339,100,97,97.0
+MA|Survivors & elitism,lamarckian,10,"0,0",101,1,1,0.049875,6,100,100.0
+MA|Survivors & elitism,lamarckian,10,"0,0",202,1,1,0.039543,5,100,100.0
+MA|Survivors & elitism,lamarckian,10,"0,0",303,0,0,0.65976,100,99,99.0
+MA|Survivors & elitism,lamarckian,10,"0,0",404,1,1,0.04621,5,100,100.0
+MA|Survivors & elitism,lamarckian,10,"0,0",505,0,0,0.665741,100,98,98.0
+MA|Survivors & elitism,baldwinian,10,"0,0",101,0,0,1.208742,100,78,78.0
+MA|Survivors & elitism,baldwinian,10,"0,0",202,0,0,1.125693,100,77,77.0
+MA|Survivors & elitism,baldwinian,10,"0,0",303,0,0,1.129053,100,74,74.0
+MA|Survivors & elitism,baldwinian,10,"0,0",404,0,0,1.102426,100,75,75.0
+MA|Survivors & elitism,baldwinian,10,"0,0",505,0,0,1.074456,100,76,76.0
