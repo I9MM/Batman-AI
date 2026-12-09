@@ -1,0 +1,11 @@
+study,config,board_size,start_position,seed,success,tour_valid,execution_time,iterations,visited_count,coverage_percentage
+ma_paper,"our default (tournament, budget 20)",8,"0,0",101,1,1,0.048366,4,64,100.0
+ma_paper,"our default (tournament, budget 20)",8,"0,0",202,1,1,0.047697,4,64,100.0
+ma_paper,"our default (tournament, budget 20)",8,"0,0",303,1,1,0.046559,4,64,100.0
+ma_paper,"our default (tournament, budget 20)",8,"0,0",404,1,1,0.049754,4,64,100.0
+ma_paper,"our default (tournament, budget 20)",8,"0,0",505,1,1,0.046932,4,64,100.0
+ma_paper,"paper baseline (roulette, budget 64)",8,"0,0",101,1,1,0.011603,2,64,100.0
+ma_paper,"paper baseline (roulette, budget 64)",8,"0,0",202,1,1,0.011266,2,64,100.0
+ma_paper,"paper baseline (roulette, budget 64)",8,"0,0",303,1,1,0.010727,2,64,100.0
+ma_paper,"paper baseline (roulette, budget 64)",8,"0,0",404,1,1,0.0111,2,64,100.0
+ma_paper,"paper baseline (roulette, budget 64)",8,"0,0",505,1,1,0.011439,2,64,100.0
