@@ -62,3 +62,11 @@ def test_should_stop_cancels_every_solver():
     assert backtracking.solve(30, mode="plain", should_stop=stop).message == "Search cancelled."
     assert ga.solve(8, generations=500, should_stop=stop).iterations == 1
     assert ma.solve(8, generations=500, should_stop=stop).iterations == 1
+
+
+@pytest.mark.parametrize("iterative", [False, True])
+def test_closed_20x20_without_tie_breaker(iterative):
+    res = backtracking.solve(20, start=(0, 0), closed=True, tie_breaker="none",
+                             iterative=iterative, timeout=30)
+    assert res.success and res.path[0] == (0, 0)
+    assert is_valid_tour(res.path, 20, closed=True)

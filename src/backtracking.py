@@ -20,6 +20,8 @@ from src.result import Result
 class BacktrackingSolver:
     """Solves the Knight's Tour problem using backtracking and Warnsdorff's heuristic."""
 
+    ANCHOR_BUDGET_FACTOR = 5
+
     def __init__(
         self,
         mode: str = "warnsdorff",
@@ -226,7 +228,7 @@ class BacktrackingSolver:
                 ((r, c) for r in range(n) for c in range(n) if (r, c) != start),
                 key=lambda sq: (min(sq[0], n - 1 - sq[0]) + min(sq[1], n - 1 - sq[1]) == 0, sq),
             )
-            per_anchor = max(2_000, min(self.max_nodes, 20 * total_squares))
+            per_anchor = max(2_000, min(self.max_nodes, self.ANCHOR_BUDGET_FACTOR * total_squares))
         else:
             anchors = [start]
             per_anchor = self.max_nodes
