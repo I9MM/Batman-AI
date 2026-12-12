@@ -45,6 +45,11 @@ def check_tour_feasibility(n: int, start: Optional[Tuple[int, int]] = None, clos
     if n <= 0:
         return False, f"Invalid board size n={n}. Size must be a positive integer."
 
+    if start is not None:
+        r, c = start
+        if not is_valid_position(r, c, n):
+            return False, f"Start square ({r}, {c}) is out of bounds for {n}x{n} board."
+
     if n == 1:
         return True, "Trivial single-cell tour."
 
@@ -58,8 +63,6 @@ def check_tour_feasibility(n: int, start: Optional[Tuple[int, int]] = None, clos
 
     if n == 5 and start is not None:
         r, c = start
-        if not is_valid_position(r, c, n):
-            return False, f"Start square ({r}, {c}) is out of bounds for {n}x{n} board."
         if (r + c) % 2 != 0:
             return False, f"For 5x5 board, open tour is impossible from square ({r}, {c}) due to color parity."
 
@@ -80,7 +83,7 @@ def validate_tour(path: List[Tuple[int, int]], n: int, closed: bool = False) -> 
         return False, "Path is empty."
 
     if n == 1:
-        if path == [(0, 0)]:
+        if len(path) == 1 and is_valid_position(path[0][0], path[0][1], 1):
             return True, "Valid trivial 1x1 tour."
         return False, f"Invalid path for 1x1 board: {path}."
 

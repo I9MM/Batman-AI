@@ -605,6 +605,7 @@ class KnightsTourApp(ctk.CTk):
         params: Dict[str, Any],
     ) -> None:
         """Run the chosen solver off the main GUI thread."""
+        params = dict(params, should_stop=lambda: job_id != self._active_job_id)
         try:
             if algo.startswith("Backtracking"):
                 result = backtracking.solve(n=n, start=start, **params)
@@ -707,12 +708,13 @@ class KnightsTourApp(ctk.CTk):
         """Execute all three algorithms sequentially off the main GUI thread."""
         try:
             results: List[Result] = []
+            stop = lambda: job_id != self._active_job_id
             solvers = [
                 lambda: backtracking.solve(
-                    n=n, start=start, mode="warnsdorff", iterative=True
+                    n=n, start=start, mode="warnsdorff", iterative=True, should_stop=stop
                 ),
-                lambda: ga.solve(n=n, start=start),
-                lambda: ma.solve(n=n, start=start),
+                lambda: ga.solve(n=n, start=start, should_stop=stop),
+                lambda: ma.solve(n=n, start=start, should_stop=stop),
             ]
             for run_solver in solvers:
                 if job_id != self._active_job_id:

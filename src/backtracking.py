@@ -27,6 +27,7 @@ class BacktrackingSolver:
         timeout: float = 10.0,
         max_nodes: int = 1_000_000,
         closed: bool = False,
+        should_stop: Optional[Callable[[], bool]] = None,
     ) -> None:
         """Initialize the solver configuration.
 
@@ -43,12 +44,17 @@ class BacktrackingSolver:
         self.timeout = timeout
         self.max_nodes = max_nodes
         self.closed = closed
+        self.should_stop = should_stop
+        self.cancelled = False
 
         self.nodes_explored = 0
         self.start_time = 0.0
         self.timed_out = False
         self.node_limit_reached = False
         self.best_path: List[Tuple[int, int]] = []
+        self._anchor_limit = max_nodes
+        self._anchor_stop = False
+        self._track_best = True
 
     def _degree(self, r: int, c: int, n: int, visited: List[List[bool]]) -> int:
         """Count unvisited legal knight moves from square (r, c)."""
@@ -67,6 +73,22 @@ class BacktrackingSolver:
             if 0 <= nr < n and 0 <= nc < n and not visited[nr][nc]:
                 total += self._degree(nr, nc, n, visited)
         return total
+
+    def _strands_neighbor(
+        self, r: int, c: int, move: Tuple[int, int], n: int, visited: List[List[bool]]
+    ) -> bool:
+        """True if moving to `move` leaves another unvisited neighbor of (r, c) with no way in or out."""
+        mr, mc = move
+        visited[mr][mc] = True
+        try:
+            for dr, dc in KNIGHT_MOVES:
+                ur, uc = r + dr, c + dc
+                if (ur, uc) != move and 0 <= ur < n and 0 <= uc < n and not visited[ur][uc]:
+                    if self._degree(ur, uc, n, visited) == 0:
+                        return True
+            return False
+        finally:
+            visited[mr][mc] = False
 
     def _dist_from_center(self, r: int, c: int, n: int) -> float:
         """Calculate squared Euclidean distance from the board center.
@@ -92,11 +114,31 @@ class BacktrackingSolver:
             if 0 <= nr < n and 0 <= nc < n and not visited[nr][nc]:
                 candidates.append((nr, nc))
 
-        if not candidates or self.mode == "plain":
-            return candidates
-
         total_squares = n * n
         is_last_step = (step == total_squares - 1)
+
+        if self.closed and candidates:
+            sr, sc = start_square
+            if is_last_step:
+                candidates = [m for m in candidates if is_knight_move(m[0], m[1], sr, sc)]
+            else:
+                free_near_start = [
+                    (sr + dr, sc + dc)
+                    for dr, dc in KNIGHT_MOVES
+                    if 0 <= sr + dr < n and 0 <= sc + dc < n and not visited[sr + dr][sc + dc]
+                ]
+                if not free_near_start:
+                    return []
+                if len(free_near_start) == 1:
+                    candidates = [m for m in candidates if m != free_near_start[0]]
+                if total_squares - (step + 1) > 1:
+                    candidates = [
+                        m for m in candidates
+                        if not self._strands_neighbor(curr_r, curr_c, m, n, visited)
+                    ]
+
+        if not candidates or self.mode == "plain":
+            return candidates
 
         scored_candidates = []
         for nr, nc in candidates:
@@ -169,27 +211,42 @@ class BacktrackingSolver:
         self.start_time = time.perf_counter()
         self.timed_out = False
         self.node_limit_reached = False
+        self.cancelled = False
         self.best_path = []
 
         total_squares = n * n
-        visited = [[False] * n for _ in range(n)]
 
         required_recursion_depth = total_squares + 50
         prev_recursion_limit = sys.getrecursionlimit()
         if required_recursion_depth > prev_recursion_limit:
             sys.setrecursionlimit(required_recursion_depth)
 
-        path: List[Tuple[int, int]] = []
+        if self.closed:
+            anchors = [start] + sorted(
+                ((r, c) for r in range(n) for c in range(n) if (r, c) != start),
+                key=lambda sq: (min(sq[0], n - 1 - sq[0]) + min(sq[1], n - 1 - sq[1]) == 0, sq),
+            )
+            per_anchor = max(2_000, min(self.max_nodes, 20 * total_squares))
+        else:
+            anchors = [start]
+            per_anchor = self.max_nodes
 
+        success = False
+        path: List[Tuple[int, int]] = []
         try:
-            if iterative:
-                success = self._solve_iterative(n, start, total_squares, path, step_callback)
-            else:
-                visited[start[0]][start[1]] = True
-                path.append(start)
-                if step_callback:
-                    step_callback(start[0], start[1], 1)
-                success = self._solve_recursive(n, start, 1, total_squares, visited, path, start, step_callback)
+            for anchor in anchors:
+                self._anchor_limit = self.nodes_explored + per_anchor
+                self._anchor_stop = False
+                self._track_best = anchor == start
+                path = self._search(n, anchor, total_squares, iterative, step_callback)
+                if path:
+                    success = True
+                    if anchor != start:
+                        k = path.index(start)
+                        path = path[k:] + path[:k]
+                    break
+                if self.timed_out or self.node_limit_reached:
+                    break
         finally:
             sys.setrecursionlimit(prev_recursion_limit)
 
@@ -198,6 +255,8 @@ class BacktrackingSolver:
         final_path = path if success else self.best_path
         if success:
             msg = f"Complete {'closed' if self.closed else 'open'} tour found."
+        elif self.cancelled:
+            msg = "Search cancelled."
         elif self.timed_out:
             msg = f"Search timed out after {elapsed:.2f}s (explored {self.nodes_explored:,} nodes)."
         elif self.node_limit_reached:
@@ -217,6 +276,27 @@ class BacktrackingSolver:
             message=msg,
         )
 
+    def _search(
+        self,
+        n: int,
+        start: Tuple[int, int],
+        total_squares: int,
+        iterative: bool,
+        step_callback: Optional[Callable[[int, int, int], None]],
+    ) -> List[Tuple[int, int]]:
+        """Run one DFS from `start`; return the full tour, or [] if none was found."""
+        path: List[Tuple[int, int]] = []
+        if iterative:
+            ok = self._solve_iterative(n, start, total_squares, path, step_callback)
+        else:
+            visited = [[False] * n for _ in range(n)]
+            visited[start[0]][start[1]] = True
+            path.append(start)
+            if step_callback:
+                step_callback(start[0], start[1], 1)
+            ok = self._solve_recursive(n, start, 1, total_squares, visited, path, start, step_callback)
+        return path if ok else []
+
     def _check_limits(self) -> bool:
         """Verify execution time and node expansion limits."""
         self.nodes_explored += 1
@@ -225,8 +305,16 @@ class BacktrackingSolver:
             self.node_limit_reached = True
             return True
 
+        if self.nodes_explored >= self._anchor_limit:
+            self._anchor_stop = True
+            return True
+
         if (self.nodes_explored & 511) == 0:
             if (time.perf_counter() - self.start_time) >= self.timeout:
+                self.timed_out = True
+                return True
+            if self.should_stop is not None and self.should_stop():
+                self.cancelled = True
                 self.timed_out = True
                 return True
 
@@ -244,7 +332,7 @@ class BacktrackingSolver:
         step_callback: Optional[Callable[[int, int, int], None]],
     ) -> bool:
         """Recursive DFS implementation with backtracking."""
-        if len(path) > len(self.best_path):
+        if self._track_best and len(path) > len(self.best_path):
             self.best_path = list(path)
 
         if step == total_squares:
@@ -269,7 +357,7 @@ class BacktrackingSolver:
             visited[nr][nc] = False
             path.pop()
 
-            if self.timed_out or self.node_limit_reached:
+            if self.timed_out or self.node_limit_reached or self._anchor_stop:
                 return False
 
         return False
@@ -294,7 +382,7 @@ class BacktrackingSolver:
             step_callback(start[0], start[1], 1)
 
         while stack:
-            if len(path) > len(self.best_path):
+            if self._track_best and len(path) > len(self.best_path):
                 self.best_path = list(path)
 
             curr, step, moves, idx = stack[-1]
@@ -338,6 +426,7 @@ def solve(
     closed: bool = False,
     iterative: bool = False,
     step_callback: Optional[Callable[[int, int, int], None]] = None,
+    should_stop: Optional[Callable[[], bool]] = None,
 ) -> Result:
     """Convenience functional interface for solving the Knight's Tour."""
     solver = BacktrackingSolver(
@@ -346,5 +435,6 @@ def solve(
         timeout=timeout,
         max_nodes=max_nodes,
         closed=closed,
+        should_stop=should_stop,
     )
     return solver.solve(n=n, start=start, iterative=iterative, step_callback=step_callback)
