@@ -5,7 +5,7 @@ Assigned to: Member 3 (MA Lead)
 
 import random
 import time
-from typing import Tuple, List
+from typing import Callable, List, Optional, Tuple
 from src.board import check_tour_feasibility, is_valid_position
 from src.ga import GeneticAlgorithmSolver
 from src.local_search import apply_local_search
@@ -29,6 +29,7 @@ class MemeticAlgorithmSolver:
         crossover_type: str = "two_point",
         local_search_strategy: str = "repair",
         learning_mode: str = "lamarckian",
+        should_stop: Optional[Callable[[], bool]] = None,
     ) -> None:
         self.population_size = population_size
         self.generations = generations
@@ -41,7 +42,10 @@ class MemeticAlgorithmSolver:
         self.selection = selection.lower()
         self.local_search_strategy = local_search_strategy.lower()
         self.learning_mode = learning_mode.lower()
+        self.should_stop = should_stop
 
+        if self.selection not in ("tournament", "top_pool", "roulette"):
+            raise ValueError(f"Unknown MA selection: {selection!r}")
         if self.learning_mode not in ("lamarckian", "baldwinian"):
             raise ValueError(f"Unknown learning_mode: {learning_mode}")
 
@@ -53,7 +57,7 @@ class MemeticAlgorithmSolver:
             tournament_size=self.tournament_size,
             elitism_count=self.elitism_count,
             skip_invalid=self.skip_invalid,
-            selection=self.selection,
+            selection="tournament" if self.selection == "roulette" else self.selection,
             crossover_type=crossover_type,
         )
 
@@ -128,6 +132,8 @@ class MemeticAlgorithmSolver:
             fitness_history.append(best_fit)
 
             if best_fit == target:
+                break
+            if self.should_stop is not None and self.should_stop():
                 break
 
             ranked_chroms = [ch for ch, _ in scored_pop]

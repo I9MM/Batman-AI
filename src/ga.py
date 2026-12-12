@@ -5,7 +5,8 @@ Assigned to: Member 2 (GA Lead)
  
 import random
 import time
-from typing import Tuple, List
+from typing import Callable, List, Optional, Tuple
+from src.board import check_tour_feasibility
 from src.result import Result
  
 KNIGHT_MOVES = [
@@ -30,16 +31,24 @@ class GeneticAlgorithmSolver:
         skip_invalid: bool = True,
         selection: str = "tournament",
         crossover_type: str = "two_point",
+        should_stop: Optional[Callable[[], bool]] = None,
     ) -> None:
+        if population_size < 2:
+            raise ValueError(f"population_size must be at least 2, got {population_size}")
+        if selection not in ("tournament", "top_pool"):
+            raise ValueError(f"Unknown GA selection: {selection!r} (use 'tournament' or 'top_pool')")
+        if crossover_type not in ("one_point", "two_point"):
+            raise ValueError(f"Unknown crossover_type: {crossover_type!r}")
         self.population_size = population_size
         self.generations = generations
         self.crossover_rate = crossover_rate
         self.mutation_rate = mutation_rate
-        self.tournament_size = tournament_size
-        self.elitism_count = elitism_count
+        self.tournament_size = max(1, min(tournament_size, population_size))
+        self.elitism_count = max(0, min(elitism_count, population_size))
         self.skip_invalid = skip_invalid
         self.selection = selection
         self.crossover_type = crossover_type
+        self.should_stop = should_stop
 
  
  
@@ -93,6 +102,19 @@ class GeneticAlgorithmSolver:
         return child
  
     def solve(self, n: int, start: Tuple[int, int] = (0, 0)) -> Result:
+        feasible, reason = check_tour_feasibility(n, start=start, closed=False)
+        if not feasible:
+            return Result(
+                path=[],
+                success=False,
+                time_taken=0.0,
+                iterations=0,
+                algorithm="Genetic Algorithm (GA)",
+                board_size=n,
+                start_square=start,
+                message=reason,
+            )
+
         t0 = time.perf_counter()
         target = n * n - 1
 
@@ -106,6 +128,8 @@ class GeneticAlgorithmSolver:
             best_fit = self._fitness(population[0], n, start)
             fitness_history.append(best_fit)
             if best_fit == target:
+                break
+            if self.should_stop is not None and self.should_stop():
                 break
             new_pop = [ch[:] for ch in population[:self.elitism_count]]
             while len(new_pop) < self.population_size:

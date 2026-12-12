@@ -83,6 +83,10 @@ def main() -> None:
         print(f"Invalid --start argument: '{args.start}'. Expected 'row,col', e.g. '0,0'")
         sys.exit(1)
 
+    if args.closed and args.algo in ("ga", "ma"):
+        print("--closed is only supported by the backtracking algorithms (warnsdorff, plain).")
+        sys.exit(1)
+
     print("=" * 60)
     print(f"Knight's Tour Solver | Board: {args.size}x{args.size} | Start: {start_coord}")
     print(f"Algorithm: {args.algo.upper()} | Closed: {args.closed}")
