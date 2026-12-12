@@ -36,7 +36,7 @@ def check_tour_feasibility(n: int, start: Optional[Tuple[int, int]] = None, clos
     """Verify mathematical feasibility of a knight's tour on an n x n board.
 
     Applies established combinatorial graph theory theorems (Schwenk 1991, Cull & De Curtins 1978):
-    1. n = 1: Trivial tour.
+    1. n = 1: Trivial tour for open; impossible for closed.
     2. n in {2, 3, 4}: No knight's tour exists (Euler / Schwenk).
     3. Closed tour on odd n: Impossible (bipartite graph with odd vertex count has no Hamiltonian cycle).
     4. n = 5: Open tour exists only if start square has the same parity as corners ((r + c) % 2 == 0).
@@ -51,6 +51,8 @@ def check_tour_feasibility(n: int, start: Optional[Tuple[int, int]] = None, clos
             return False, f"Start square ({r}, {c}) is out of bounds for {n}x{n} board."
 
     if n == 1:
+        if closed:
+            return False, "Closed knight's tour is impossible for n=1 (requires re-entrant move)."
         return True, "Trivial single-cell tour."
 
     if n in (2, 3, 4):
@@ -84,6 +86,8 @@ def validate_tour(path: List[Tuple[int, int]], n: int, closed: bool = False) -> 
 
     if n == 1:
         if len(path) == 1 and is_valid_position(path[0][0], path[0][1], 1):
+            if closed:
+                return False, "Closed tour impossible for 1x1 board."
             return True, "Valid trivial 1x1 tour."
         return False, f"Invalid path for 1x1 board: {path}."
 

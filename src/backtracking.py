@@ -31,16 +31,6 @@ class BacktrackingSolver:
         closed: bool = False,
         should_stop: Optional[Callable[[], bool]] = None,
     ) -> None:
-        """Initialize the solver configuration.
-
-        Args:
-            mode: 'warnsdorff' for heuristic-ordered DFS, or 'plain' for unordered DFS.
-            tie_breaker: Strategy for breaking Warnsdorff ties:
-                         'distance_from_center', 'secondary_degree', or 'none'.
-            timeout: Maximum allowed search duration in seconds.
-            max_nodes: Maximum node/state expansions before stopping.
-            closed: If True, search specifically for a closed (re-entrant) tour.
-        """
         self.mode = mode.lower()
         self.tie_breaker = tie_breaker.lower()
         self.timeout = timeout
@@ -93,10 +83,7 @@ class BacktrackingSolver:
             visited[mr][mc] = False
 
     def _dist_from_center(self, r: int, c: int, n: int) -> float:
-        """Calculate squared Euclidean distance from the board center.
-
-        Higher distance means the square is closer to corners/edges.
-        """
+        """Calculate squared Euclidean distance from the board center."""
         center = (n - 1) / 2.0
         return (r - center) ** 2 + (c - center) ** 2
 
@@ -109,7 +96,6 @@ class BacktrackingSolver:
         step: int,
         start_square: Tuple[int, int],
     ) -> List[Tuple[int, int]]:
-        """Retrieve and order available moves according to the selected mode and heuristic."""
         candidates: List[Tuple[int, int]] = []
         for dr, dc in KNIGHT_MOVES:
             nr, nc = curr_r + dr, curr_c + dc
@@ -171,17 +157,6 @@ class BacktrackingSolver:
         iterative: bool = False,
         step_callback: Optional[Callable[[int, int, int], None]] = None,
     ) -> Result:
-        """Execute the backtracking search for a knight's tour.
-
-        Args:
-            n: Board size (n x n).
-            start: Starting square as (row, col).
-            iterative: Use explicit stack-based DFS if True, else recursive DFS.
-            step_callback: Optional callback invoked on each step (r, c, step_number).
-
-        Returns:
-            Result instance with path, timings, and status metrics.
-        """
         feasible, reason = check_tour_feasibility(n, start=start, closed=self.closed)
         if not feasible:
             return Result(
@@ -197,6 +172,18 @@ class BacktrackingSolver:
             )
 
         if n == 1:
+            if self.closed:
+                return Result(
+                    path=[],
+                    success=False,
+                    time_taken=0.0,
+                    iterations=0,
+                    algorithm=f"Backtracking ({self.mode.capitalize()})",
+                    board_size=1,
+                    start_square=start,
+                    closed=self.closed,
+                    message="Closed knight's tour is impossible for n=1.",
+                )
             return Result(
                 path=[start],
                 success=True,
@@ -286,13 +273,13 @@ class BacktrackingSolver:
         iterative: bool,
         step_callback: Optional[Callable[[int, int, int], None]],
     ) -> List[Tuple[int, int]]:
-        """Run one DFS from `start`; return the full tour, or [] if none was found."""
         path: List[Tuple[int, int]] = []
         if iterative:
             ok = self._solve_iterative(n, start, total_squares, path, step_callback)
         else:
             visited = [[False] * n for _ in range(n)]
             visited[start[0]][start[1]] = True
+            self.nodes_explored += 1
             path.append(start)
             if step_callback:
                 step_callback(start[0], start[1], 1)
@@ -300,7 +287,6 @@ class BacktrackingSolver:
         return path if ok else []
 
     def _check_limits(self) -> bool:
-        """Verify execution time and node expansion limits."""
         self.nodes_explored += 1
 
         if self.nodes_explored >= self.max_nodes:
@@ -333,7 +319,6 @@ class BacktrackingSolver:
         start_square: Tuple[int, int],
         step_callback: Optional[Callable[[int, int, int], None]],
     ) -> bool:
-        """Recursive DFS implementation with backtracking."""
         if self._track_best and len(path) > len(self.best_path):
             self.best_path = list(path)
 
@@ -342,12 +327,12 @@ class BacktrackingSolver:
                 return is_knight_move(curr[0], curr[1], start_square[0], start_square[1])
             return True
 
-        if self._check_limits():
-            return False
-
         moves = self._get_ordered_moves(curr[0], curr[1], n, visited, step, start_square)
 
         for nr, nc in moves:
+            if self._check_limits():
+                return False
+
             visited[nr][nc] = True
             path.append((nr, nc))
             if step_callback:
@@ -372,9 +357,9 @@ class BacktrackingSolver:
         path: List[Tuple[int, int]],
         step_callback: Optional[Callable[[int, int, int], None]],
     ) -> bool:
-        """Explicit stack-based DFS solver to bypass recursion limits."""
         visited = [[False] * n for _ in range(n)]
         visited[start[0]][start[1]] = True
+        self.nodes_explored += 1
         path.append(start)
 
         initial_moves = self._get_ordered_moves(start[0], start[1], n, visited, 1, start)
@@ -396,14 +381,13 @@ class BacktrackingSolver:
                 else:
                     return True
 
-            if self._check_limits():
-                return False
-
             if idx < len(moves):
                 nr, nc = moves[idx]
                 stack[-1] = (curr, step, moves, idx + 1)
 
                 if not visited[nr][nc]:
+                    if self._check_limits():
+                        return False
                     visited[nr][nc] = True
                     path.append((nr, nc))
                     if step_callback:
@@ -430,7 +414,6 @@ def solve(
     step_callback: Optional[Callable[[int, int, int], None]] = None,
     should_stop: Optional[Callable[[], bool]] = None,
 ) -> Result:
-    """Convenience functional interface for solving the Knight's Tour."""
     solver = BacktrackingSolver(
         mode=mode,
         tie_breaker=tie_breaker,

@@ -285,37 +285,25 @@ class KnightsTourApp(ctk.CTk):
         )
         self.status_lbl.grid(row=1, column=0, sticky="ew", pady=(8, 0))
 
-
     def _add_param_entry(self, key: str, label: str, default: str) -> None:
-        """Helper to add a labeled input row inside params_frame."""
         row = ctk.CTkFrame(self.params_frame, fg_color="transparent")
         row.pack(fill="x", padx=10, pady=4)
-        ctk.CTkLabel(row, text=label, font=ctk.CTkFont(size=12)).pack(
-            side="left"
-        )
+        ctk.CTkLabel(row, text=label, font=ctk.CTkFont(size=12)).pack(side="left")
         entry = ctk.CTkEntry(row, width=90, height=26)
         entry.insert(0, default)
         entry.pack(side="right")
         self._param_entries[key] = entry
 
-    def _add_param_menu(
-        self, key: str, label: str, values: List[str], default: str
-    ) -> None:
-        """Helper to add a labeled dropdown inside params_frame."""
+    def _add_param_menu(self, key: str, label: str, values: List[str], default: str) -> None:
         row = ctk.CTkFrame(self.params_frame, fg_color="transparent")
         row.pack(fill="x", padx=10, pady=4)
-        ctk.CTkLabel(row, text=label, font=ctk.CTkFont(size=12)).pack(
-            side="left"
-        )
+        ctk.CTkLabel(row, text=label, font=ctk.CTkFont(size=12)).pack(side="left")
         var = ctk.StringVar(value=default)
-        menu = ctk.CTkOptionMenu(
-            row, values=values, variable=var, width=130, height=26
-        )
+        menu = ctk.CTkOptionMenu(row, values=values, variable=var, width=130, height=26)
         menu.pack(side="right")
         self._param_entries[key] = var
 
     def _rebuild_params_panel(self, algo_name: str) -> None:
-        """Rebuild parameter inputs to match the selected algorithm."""
         for widget in self.params_frame.winfo_children():
             widget.destroy()
         self._param_entries.clear()
@@ -347,15 +335,29 @@ class KnightsTourApp(ctk.CTk):
 
             if algo_name == "Genetic Algorithm (GA)":
                 self._add_param_menu(
-                    "crossover_type",
-                    "Crossover:",
-                    ["two_point", "single_point"],
-                    "two_point",
+                    "selection",
+                    "Selection:",
+                    ["tournament", "top_pool"],
+                    "tournament",
                 )
             else:
-                self._add_param_entry(
-                    "local_search_budget", "LS Budget:", "20"
+                self._add_param_menu(
+                    "selection",
+                    "Selection:",
+                    ["tournament", "top_pool", "roulette"],
+                    "tournament",
                 )
+
+            # Bug 7 Fix: Using 'one_point' instead of 'single_point'
+            self._add_param_menu(
+                "crossover_type",
+                "Crossover:",
+                ["two_point", "one_point"],
+                "two_point",
+            )
+
+            if algo_name == "Memetic Algorithm (MA)":
+                self._add_param_entry("local_search_budget", "LS Budget:", "20")
                 self._add_param_menu(
                     "local_search_strategy",
                     "LS Strategy:",
@@ -369,24 +371,15 @@ class KnightsTourApp(ctk.CTk):
                     "lamarckian",
                 )
 
-        ctk.CTkFrame(
-            self.params_frame, height=4, fg_color="transparent"
-        ).pack()
+        ctk.CTkFrame(self.params_frame, height=4, fg_color="transparent").pack()
 
-    def _parse_algo_params(
-        self, algo_name: str
-    ) -> Tuple[bool, str, Dict[str, Any]]:
-        """Parse and validate algorithm-specific parameter fields."""
+    def _parse_algo_params(self, algo_name: str) -> Tuple[bool, str, Dict[str, Any]]:
         try:
             if algo_name.startswith("Backtracking"):
                 timeout = float(self._param_entries["timeout"].get().strip())
                 max_nodes = int(self._param_entries["max_nodes"].get().strip())
                 if timeout <= 0 or max_nodes < 1:
-                    return (
-                        False,
-                        "Error: Timeout must be > 0 and Max Nodes >= 1.",
-                        {},
-                    )
+                    return False, "Error: Timeout must be > 0 and Max Nodes >= 1.", {}
                 params: Dict[str, Any] = {
                     "mode": "warnsdorff" if "Warnsdorff" in algo_name else "plain",
                     "timeout": timeout,
@@ -395,9 +388,7 @@ class KnightsTourApp(ctk.CTk):
                     "iterative": True,
                 }
                 if "tie_breaker" in self._param_entries:
-                    params["tie_breaker"] = self._param_entries[
-                        "tie_breaker"
-                    ].get()
+                    params["tie_breaker"] = self._param_entries["tie_breaker"].get()
                 return True, "", params
 
             pop = int(self._param_entries["population_size"].get().strip())
@@ -408,29 +399,13 @@ class KnightsTourApp(ctk.CTk):
             elite = int(self._param_entries["elitism_count"].get().strip())
 
             if pop < 2 or gens < 1:
-                return (
-                    False,
-                    "Error: Population must be >= 2 and Generations >= 1.",
-                    {},
-                )
+                return False, "Error: Population must be >= 2 and Generations >= 1.", {}
             if not (0.0 <= cx <= 1.0 and 0.0 <= mut <= 1.0):
-                return (
-                    False,
-                    "Error: Crossover and Mutation rates must be in [0, 1].",
-                    {},
-                )
+                return False, "Error: Crossover and Mutation rates must be in [0, 1].", {}
             if not (1 <= tourn <= pop):
-                return (
-                    False,
-                    "Error: Tournament Size must be between 1 and Population Size.",
-                    {},
-                )
+                return False, "Error: Tournament Size must be between 1 and Population Size.", {}
             if not (0 <= elite < pop):
-                return (
-                    False,
-                    "Error: Elitism Count must be between 0 and Population - 1.",
-                    {},
-                )
+                return False, "Error: Elitism Count must be between 0 and Population - 1.", {}
 
             params = {
                 "population_size": pop,
@@ -439,34 +414,24 @@ class KnightsTourApp(ctk.CTk):
                 "mutation_rate": mut,
                 "tournament_size": tourn,
                 "elitism_count": elite,
+                "selection": self._param_entries["selection"].get(),
+                "crossover_type": self._param_entries["crossover_type"].get(),
             }
 
-            if algo_name == "Genetic Algorithm (GA)":
-                params["crossover_type"] = self._param_entries[
-                    "crossover_type"
-                ].get()
-            else:
-                ls_budget = int(
-                    self._param_entries["local_search_budget"].get().strip()
-                )
+            if algo_name == "Memetic Algorithm (MA)":
+                ls_budget = int(self._param_entries["local_search_budget"].get().strip())
                 if ls_budget < 1:
                     return False, "Error: LS Budget must be >= 1.", {}
                 params["local_search_budget"] = ls_budget
-                params["local_search_strategy"] = self._param_entries[
-                    "local_search_strategy"
-                ].get()
-                params["learning_mode"] = self._param_entries[
-                    "learning_mode"
-                ].get()
+                params["local_search_strategy"] = self._param_entries["local_search_strategy"].get()
+                params["learning_mode"] = self._param_entries["learning_mode"].get()
 
             return True, "", params
 
         except ValueError:
             return False, "Error: Check that all parameter values are numbers.", {}
 
-
     def _get_delay_ms(self) -> int:
-        """Convert slider value (1..100) into animation delay in milliseconds."""
         speed = self.speed_slider.get()
         return int(600 - (speed - 1) * (585 / 99))
 
@@ -475,7 +440,6 @@ class KnightsTourApp(ctk.CTk):
         self.speed_lbl.configure(text=f"Speed: {int(value)}% ({delay} ms)")
 
     def _set_status(self, message: str, status_type: str = "info") -> None:
-        """Update status bar text with color coding."""
         colors = {
             "info": ("gray20", "gray85"),
             "success": "#4ADE80",
@@ -487,7 +451,6 @@ class KnightsTourApp(ctk.CTk):
         )
 
     def _set_metrics_text(self, text: str) -> None:
-        """Display formatted solver metrics in the sidebar textbox."""
         self.metrics_box.configure(state="normal")
         self.metrics_box.delete("1.0", "end")
         self.metrics_box.insert("1.0", text)
@@ -499,7 +462,6 @@ class KnightsTourApp(ctk.CTk):
             self._anim_job = None
 
     def _set_solving_ui(self, solving: bool) -> None:
-        """Enable/disable controls while a background solver thread runs."""
         self._is_solving = solving
         self.solve_btn.configure(state="disabled" if solving else "normal")
         self.compare_btn.configure(state="disabled" if solving else "normal")
@@ -507,9 +469,7 @@ class KnightsTourApp(ctk.CTk):
         self.algo_menu.configure(state="disabled" if solving else "normal")
         self.cancel_btn.configure(state="normal" if solving else "disabled")
 
-
     def _on_board_click(self, row: int, col: int) -> None:
-        """Sync input boxes and stop animation when user clicks a square."""
         if self._is_solving:
             return
         self._stop_playback()
@@ -520,7 +480,6 @@ class KnightsTourApp(ctk.CTk):
         self._set_status(f"Start square selected: ({row}, {col})", "info")
 
     def _apply_board_settings(self) -> None:
-        """Validate inputs and refresh the board if valid."""
         algo = self.algo_var.get()
         use_closed = self.closed_var.get() and algo.startswith("Backtracking")
 
@@ -549,9 +508,7 @@ class KnightsTourApp(ctk.CTk):
                 "success",
             )
 
-
     def _start_solve(self) -> None:
-        """Validate inputs and launch the selected solver in a background thread."""
         algo = self.algo_var.get()
         closed_requested = self.closed_var.get()
 
@@ -604,7 +561,6 @@ class KnightsTourApp(ctk.CTk):
         start: Tuple[int, int],
         params: Dict[str, Any],
     ) -> None:
-        """Run the chosen solver off the main GUI thread."""
         params = dict(params, should_stop=lambda: job_id != self._active_job_id)
         try:
             if algo.startswith("Backtracking"):
@@ -618,7 +574,6 @@ class KnightsTourApp(ctk.CTk):
             self._result_queue.put((job_id, None, str(exc)))
 
     def _poll_solver_queue(self) -> None:
-        """Check if the background solver finished without blocking the UI."""
         try:
             job_id, result, error_msg = self._result_queue.get_nowait()
         except queue.Empty:
@@ -657,7 +612,6 @@ class KnightsTourApp(ctk.CTk):
             self._set_status(result.message or "No path returned.", "warning")
 
     def _cancel_solve(self) -> None:
-        """Cancel the current solve/compare operation and immediately unlock the UI."""
         if not self._is_solving:
             return
         self._active_job_id += 1
@@ -665,9 +619,7 @@ class KnightsTourApp(ctk.CTk):
         self._set_status("Operation cancelled by user.", "warning")
         self._set_metrics_text("Operation cancelled.")
 
-
     def _start_compare_all(self) -> None:
-        """Run Backtracking (Warnsdorff), GA, and MA on the same n and start."""
         is_valid, msg, parsed = validate_inputs(
             self.size_entry.get(),
             self.row_entry.get(),
@@ -705,7 +657,6 @@ class KnightsTourApp(ctk.CTk):
     def _compare_worker(
         self, job_id: int, n: int, start: Tuple[int, int]
     ) -> None:
-        """Execute all three algorithms sequentially off the main GUI thread."""
         try:
             results: List[Result] = []
             stop = lambda: job_id != self._active_job_id
@@ -726,7 +677,6 @@ class KnightsTourApp(ctk.CTk):
             self._compare_queue.put((job_id, None, None, str(exc)))
 
     def _poll_compare_queue(self) -> None:
-        """Check if the Compare All background worker has finished."""
         try:
             job_id, results, meta, error_msg = self._compare_queue.get_nowait()
         except queue.Empty:
@@ -755,7 +705,6 @@ class KnightsTourApp(ctk.CTk):
             )
 
     def _view_compared_result(self, result: Result) -> None:
-        """Switch to Board tab and animate a selected result from Compare All."""
         self._last_result = result
         self._set_metrics_text(result.summary())
         self.convergence_plot.update_plot(result)
@@ -763,9 +712,7 @@ class KnightsTourApp(ctk.CTk):
         if result.path:
             self.start_animation(result.path)
 
-
     def start_animation(self, path: List[Tuple[int, int]]) -> None:
-        """Load a path and begin animating it step by step."""
         self._cancel_scheduled_frame()
         if not path:
             return
@@ -789,7 +736,6 @@ class KnightsTourApp(ctk.CTk):
             self._finish_animation()
 
     def _advance_frame(self) -> None:
-        """Move the knight one step forward and schedule the next frame."""
         self._anim_job = None
         if not self._is_playing:
             return
@@ -810,7 +756,6 @@ class KnightsTourApp(ctk.CTk):
             self._finish_animation()
 
     def _finish_animation(self) -> None:
-        """Mark playback complete once the final square is reached."""
         self._is_playing = False
         self._cancel_scheduled_frame()
         self.pause_btn.configure(state="disabled", text="Pause")
@@ -829,7 +774,6 @@ class KnightsTourApp(ctk.CTk):
             )
 
     def _toggle_pause(self) -> None:
-        """Pause or resume the active animation."""
         if not self._current_path:
             return
 
@@ -850,7 +794,6 @@ class KnightsTourApp(ctk.CTk):
                 )
 
     def _step_once(self) -> None:
-        """Pause automatic playback and move exactly one step forward."""
         if not self._current_path:
             return
 
@@ -870,7 +813,6 @@ class KnightsTourApp(ctk.CTk):
                 self._finish_animation()
 
     def _stop_playback(self) -> None:
-        """Stop animation and disable playback buttons."""
         self._is_playing = False
         self._cancel_scheduled_frame()
         self._current_path = []
@@ -879,7 +821,6 @@ class KnightsTourApp(ctk.CTk):
         self.step_btn.configure(state="disabled")
 
     def _reset_animation(self) -> None:
-        """Clear the path and reset the board back to the start square."""
         if self._is_solving:
             self._cancel_solve()
         self._stop_playback()
