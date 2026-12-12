@@ -1,0 +1,65 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="batman-block" name="Block Diagram">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="&lt;b&gt;Batman AI: System Block Diagram&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="560" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="input" value="&lt;b&gt;1. User Input&lt;/b&gt;&lt;br&gt;&lt;br&gt;GUI (app.py) or CLI (main.py)&lt;br&gt;board size n&lt;br&gt;start square (r, c)&lt;br&gt;open / closed tour&lt;br&gt;algorithm + parameters" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#404040;fontSize=12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="120" width="210" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="validate" value="&lt;b&gt;2. Input Validation&lt;/b&gt;&lt;br&gt;&lt;br&gt;validator.py / board.py&lt;br&gt;numeric + range checks&lt;br&gt;start on the board&lt;br&gt;existence rules:&lt;br&gt;n = 2, 3, 4 rejected,&lt;br&gt;closed only for even n &amp;gt;= 6,&lt;br&gt;5x5 colour rule" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#404040;fontSize=12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="270" y="120" width="210" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="algo" value="&lt;b&gt;3. AI Algorithm&lt;/b&gt;&lt;br&gt;(background thread)&lt;br&gt;&lt;br&gt;&lt;b&gt;Backtracking:&lt;/b&gt; plain DFS or&lt;br&gt;Warnsdorff-ordered DFS&lt;br&gt;&lt;br&gt;&lt;b&gt;Genetic Algorithm:&lt;/b&gt;&lt;br&gt;selection, crossover, mutation&lt;br&gt;&lt;br&gt;&lt;b&gt;Memetic Algorithm:&lt;/b&gt;&lt;br&gt;GA + repair / hill climbing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#404040;fontSize=12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="520" y="90" width="260" height="290" as="geometry" />
+        </mxCell>
+
+        <mxCell id="solval" value="&lt;b&gt;4. Solution Validation&lt;/b&gt;&lt;br&gt;&lt;br&gt;only legal, unvisited&lt;br&gt;moves accepted;&lt;br&gt;is_valid_tour in&lt;br&gt;CLI, benchmark&lt;br&gt;and tests" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#404040;fontSize=12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="120" width="190" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="results" value="&lt;b&gt;5. Results&lt;/b&gt;&lt;br&gt;&lt;br&gt;Result object:&lt;br&gt;path, success,&lt;br&gt;time, iterations,&lt;br&gt;coverage,&lt;br&gt;fitness history" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#404040;fontSize=12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="120" width="170" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="error" value="Error message to user&lt;br&gt;(no search is started)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#404040;dashed=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="285" y="430" width="180" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="present" value="&lt;b&gt;6. Presentation (GUI / CLI)&lt;/b&gt;&lt;br&gt;&lt;br&gt;board animation: Play, Pause, Step, Reset&lt;br&gt;metrics card, convergence plot (GA/MA)&lt;br&gt;Compare All table and chart&lt;br&gt;CSV export in experiments/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#404040;fontSize=12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="900" y="440" width="320" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="shared" value="Shared modules: board.py (moves, feasibility, validation), result.py (unified Result),&lt;br&gt;local_search.py (repair, hill climbing), ga.py / ma.py / backtracking.py" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="550" width="700" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#404040;strokeWidth=2;" edge="1" parent="1" source="input" target="validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#404040;strokeWidth=2;fontStyle=2;" edge="1" parent="1" source="validate" target="algo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="path" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#404040;strokeWidth=2;fontStyle=2;" edge="1" parent="1" source="algo" target="solval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#404040;strokeWidth=2;" edge="1" parent="1" source="solval" target="results">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="invalid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#404040;strokeWidth=2;fontStyle=2;" edge="1" parent="1" source="validate" target="error">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#404040;strokeWidth=2;" edge="1" parent="1" source="results" target="present">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

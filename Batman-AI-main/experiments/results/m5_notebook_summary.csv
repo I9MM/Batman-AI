@@ -1,0 +1,5 @@
+algorithm,board_size,runs,success_rate,mean_time_seconds,std_time_seconds,mean_iterations,mean_coverage_percentage
+Backtracking (Plain),5,1,1.0,0.0134364999994431,,5009.0,100.0
+Backtracking (Warnsdorff),5,1,1.0,0.0002841999994416,,24.0,100.0
+Genetic Algorithm (GA),5,1,0.0,0.0017655999999988,,3.0,56.0
+Memetic Algorithm (MA),5,1,1.0,0.0023042000011628,,3.0,100.0
