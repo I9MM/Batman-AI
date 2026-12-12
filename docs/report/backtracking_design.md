@@ -16,6 +16,8 @@ The Backtracking solver searches for an ordered sequence of $(r_k, c_k)_{k=1}^{n
 4. If `closed=True`, the final cell must be able to return to start:
    $$(r_{n^2}, c_{n^2}) \to (r_1, c_1) \text{ is a valid knight move.}$$
 
+**Closed-tour search.** One unvisited neighbour of the start is always kept free until the last move, moves that would leave a neighbouring square with no exit are skipped, and if the search from the start exhausts its node budget it is repeated from other anchor squares; the closed cycle found is then rotated so that it begins at the requested start.
+
 ---
 
 ## 2. Warnsdorff's Heuristic & Tie-Breaking
