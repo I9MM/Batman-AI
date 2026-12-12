@@ -6,7 +6,6 @@ and launching the interactive visualizer.
 
 import argparse
 import sys
-import unittest
 from src.board import format_board, is_valid_tour
 from src.result import Result
 import src.backtracking as backtracking
@@ -64,17 +63,26 @@ def main() -> None:
             sys.exit(1)
 
     if args.benchmark:
-        from experiments.benchmark import run_benchmark
-
-        run_benchmark()
+        try:
+            from experiments.run_m5_benchmarks import main as run_benchmarks
+            run_benchmarks()
+        except ImportError:
+            from experiments.benchmark import run_benchmark
+            run_benchmark()
         return
 
     if args.test:
-        loader = unittest.TestLoader()
-        suite = loader.discover("tests")
-        runner = unittest.TextTestRunner(verbosity=2)
-        test_result = runner.run(suite)
-        sys.exit(0 if test_result.wasSuccessful() else 1)
+        # Bug 8 Fix: Run the complete test suite including pytest-style tests
+        try:
+            import pytest
+            sys.exit(pytest.main(["tests", "-v"]))
+        except ImportError:
+            import unittest
+            loader = unittest.TestLoader()
+            suite = loader.discover("tests")
+            runner = unittest.TextTestRunner(verbosity=2)
+            test_result = runner.run(suite)
+            sys.exit(0 if test_result.wasSuccessful() else 1)
 
     try:
         parts = args.start.split(",")

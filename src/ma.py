@@ -174,6 +174,13 @@ class MemeticAlgorithmSolver:
 
             scored_pop = new_scored_pop
 
+        # Bug 9 Fix: Update the final generation's best fitness
+        if best_fit_overall > (fitness_history[-1] if fitness_history else -1):
+            if fitness_history:
+                fitness_history[-1] = best_fit_overall
+            else:
+                fitness_history.append(best_fit_overall)
+
         best_path = self.ga._decode(best_chrom_overall, n, start)
         success = len(best_path) == n * n
 

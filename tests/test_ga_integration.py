@@ -30,7 +30,7 @@ def test_decode_returns_valid_partial_path():
 def test_crossover_preserves_length_and_gene_range():
     solver = GeneticAlgorithmSolver()
     n = 6
-    for ctype in ("single_point", "two_point"):
+    for ctype in ("one_point", "two_point"):
         solver.crossover_type = ctype
         for _ in range(50):
             p1 = solver._random_chromosome(n)
