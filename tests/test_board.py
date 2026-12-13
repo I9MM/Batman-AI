@@ -98,6 +98,20 @@ class TestBoardUtils(unittest.TestCase):
         removed = board.remove_last()
         self.assertEqual(removed, (1, 2))
         self.assertEqual(len(board.path), 1)
+    def test_odd_board_parity_and_n1_closed(self):
+        feasible, _ = check_tour_feasibility(1, closed=True)
+        self.assertFalse(feasible)
+
+        for n in (7, 9, 11):
+            ok_even, _ = check_tour_feasibility(n, start=(0, 0), closed=False)
+            self.assertTrue(ok_even)
+            ok_even2, _ = check_tour_feasibility(n, start=(2, 2), closed=False)
+            self.assertTrue(ok_even2)
+
+            ok_odd, _ = check_tour_feasibility(n, start=(0, 1), closed=False)
+            self.assertFalse(ok_odd)
+            ok_odd2, _ = check_tour_feasibility(n, start=(1, 2), closed=False)
+            self.assertFalse(ok_odd2)
 
 class TestTourValidation(unittest.TestCase):
     """Test suite for the is_valid_tour and validate_tour functions."""
@@ -130,5 +144,36 @@ class TestTourValidation(unittest.TestCase):
         self.assertFalse(valid)
         self.assertIn("Illegal knight move", reason)
 
+    def test_closed_tour_validation(self):
+        valid_n1, reason_n1 = validate_tour([(0, 0)], 1, closed=True)
+        self.assertFalse(valid_n1)
+        self.assertTrue(len(reason_n1) > 0)
+        self.assertFalse(is_valid_tour([(0, 0)], 1, closed=True))
+
+        
+        open_5x5 = [
+            (0, 0), (1, 2), (0, 4), (2, 3), (4, 4),
+            (3, 2), (4, 0), (2, 1), (0, 2), (1, 0),
+            (3, 1), (4, 3), (2, 4), (0, 3), (1, 1),
+            (3, 0), (4, 2), (3, 4), (1, 3), (0, 1),
+            (2, 0), (4, 1), (3, 3), (1, 4), (2, 2),
+        ]
+        self.assertTrue(is_valid_tour(open_5x5, 5, closed=False))
+        valid_closed_5, reason_5 = validate_tour(open_5x5, 5, closed=True)
+        self.assertFalse(valid_closed_5)
+        self.assertTrue(len(reason_5) > 0)
+        self.assertFalse(is_valid_tour(open_5x5, 5, closed=True))
+
+        
+        half = [
+            (0, 0), (1, 2), (0, 4), (2, 5), (4, 4), (5, 2),
+            (4, 0), (3, 2), (1, 3), (0, 5), (2, 4), (4, 5),
+            (5, 3), (4, 1), (2, 0), (0, 1), (2, 2), (3, 4),
+        ]
+        closed_6x6 = half + [(5 - r, 5 - c) for r, c in half]
+        valid_closed_6, _ = validate_tour(closed_6x6, 6, closed=True)
+        self.assertTrue(valid_closed_6)
+        self.assertTrue(is_valid_tour(closed_6x6, 6, closed=True))
+        
 if __name__ == "__main__":
     unittest.main()

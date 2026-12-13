@@ -13,7 +13,7 @@ The M5 test suite checks board move generation, tour validation, result-metric c
 
 `python -m pytest -q`
 
-**Observed result:** 46 tests passed and 18 subtests passed. This statement refers to the test run performed while preparing this M5 package; it is not a guarantee about a different machine or later code revision.
+**Observed result:** 86 tests passed and 18 subtests passed. This statement refers to the test run performed while preparing this M5 package; it is not a guarantee about a different machine or later code revision.
 
 The benchmark runner independently validates returned partial paths for bounds, unique squares, correct start position, and legal consecutive knight moves. A solver that reports success with an invalid complete tour causes the benchmark to stop with an assertion error.
 

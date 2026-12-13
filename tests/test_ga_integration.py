@@ -1,76 +1,90 @@
-from src.ga import GeneticAlgorithmSolver
+import random
+import pytest
+
+from src import backtracking, board, ga, ma
+from src.gui.validator import validate_inputs
+from src.result import Result
 
 
-def test_random_chromosome_length_and_gene_range():
-    solver = GeneticAlgorithmSolver()
-    for n in (5, 6, 8):
-        chrom = solver._random_chromosome(n)
-        assert len(chrom) == n * n - 1
-        assert all(0 <= gene <= 7 for gene in chrom)
-
-def is_knight_move(a, b):
-    dr = abs(a[0] - b[0])
-    dc = abs(a[1] - b[1])
-    return (dr, dc) in ((1, 2), (2, 1))
+def test_knight_moves_consistent():
+    assert len(ga.KNIGHT_MOVES) == 8
+    assert set(ga.KNIGHT_MOVES) == set(board.KNIGHT_MOVES)
 
 
-def test_decode_returns_valid_partial_path():
-    solver = GeneticAlgorithmSolver()
-    n, start = 5, (0, 0)
-    for _ in range(50):
-        chrom = solver._random_chromosome(n)
-        path = solver._decode(chrom, n, start)
+def test_all_solvers_return_valid_result_and_moves():
+    random.seed(42)
+    results = [
+        backtracking.solve(n=5, start=(0, 0), mode="warnsdorff"),
+        ga.solve(n=5, start=(0, 0), population_size=20, generations=10),
+        ma.solve(n=5, start=(0, 0), population_size=20, generations=20),
+    ]
 
-        assert path[0] == start
-        assert len(path) == len(set(path))
-        assert all(0 <= r < n and 0 <= c < n for r, c in path)
-        assert all(is_knight_move(path[i], path[i + 1])
-                   for i in range(len(path) - 1))
+    for res in results:
+        assert isinstance(res, Result)
+        assert res.board_size == 5
+        assert res.start_square == (0, 0)
+        assert res.time_taken >= 0.0
+        assert res.iterations >= 1
+        assert res.path and res.path[0] == (0, 0)
+        assert len(set(res.path)) == len(res.path)
 
-def test_crossover_preserves_length_and_gene_range():
-    solver = GeneticAlgorithmSolver()
-    n = 6
-    for ctype in ("one_point", "two_point"):
-        solver.crossover_type = ctype
-        for _ in range(50):
-            p1 = solver._random_chromosome(n)
-            p2 = solver._random_chromosome(n)
-            child = solver._crossover(p1, p2)
-            assert len(child) == n * n - 1
-            assert all(0 <= gene <= 7 for gene in child)
+        for (r1, c1), (r2, c2) in zip(res.path, res.path[1:]):
+            assert 0 <= r2 < 5 and 0 <= c2 < 5
+            assert (r2 - r1, c2 - c1) in board.KNIGHT_MOVES
 
 
-def test_mutate_preserves_length_range_and_parent():
-    solver = GeneticAlgorithmSolver()
-    n = 6
-    for _ in range(50):
-        chrom = solver._random_chromosome(n)
-        original = chrom[:]
-        mutated = solver._mutate(chrom)
-        assert len(mutated) == len(original)
-        assert all(0 <= gene <= 7 for gene in mutated)
-        assert chrom == original
-
-def test_solve_returns_consistent_result():
-    solver = GeneticAlgorithmSolver(population_size=30, generations=20)
-    n, start = 5, (0, 0)
-    result = solver.solve(n, start)
-
-    assert result.board_size == n
-    assert result.start_square == start
-    assert result.path[0] == start
-    assert len(result.path) == len(set(result.path))
-    assert all(is_knight_move(result.path[i], result.path[i + 1])
-               for i in range(len(result.path) - 1))
-
-    assert len(result.fitness_history) == result.iterations
-    hist = result.fitness_history
-    assert all(hist[i] <= hist[i + 1] for i in range(len(hist) - 1))
+def test_ma_tour_passes_board_validator():
+    random.seed(42)
+    res = ma.solve(n=5, start=(0, 0), population_size=30, generations=50)
+    assert res.success
+    assert board.is_valid_tour(res.path, 5, closed=False)
 
 
-def test_solve_trivial_board_n1():
-    result = GeneticAlgorithmSolver().solve(1, (0, 0))
-    assert result.success
-    assert result.path == [(0, 0)]
+def test_ga_and_ma_fitness_history():
+    random.seed(42)
+    for run in (ga.solve, ma.solve):
+        res = run(n=5, start=(0, 0), population_size=20, generations=15)
+        assert len(res.fitness_history) >= 1
+        assert all(0 <= fit <= 24 for fit in res.fitness_history)
 
-    
+
+@pytest.mark.parametrize(
+    "n, r, c, closed",
+    [
+        (1, 0, 0, False),
+        (1, 0, 0, True),
+        (3, 0, 0, False),
+        (4, 0, 0, False),
+        (5, 0, 0, False),
+        (5, 0, 1, False),
+        (5, 0, 0, True),
+        (7, 0, 0, False),
+        (7, 0, 1, False),
+        (9, 1, 2, False),
+        (6, 0, 0, True),
+        (8, 3, 4, True),
+    ],
+)
+def test_gui_validator_matches_board_rules(n, r, c, closed):
+    expected, _ = board.check_tour_feasibility(n, start=(r, c), closed=closed)
+    ok, _, parsed = validate_inputs(str(n), str(r), str(c), closed=closed)
+    assert ok is expected
+    assert parsed == ((n, r, c) if expected else None)
+
+
+@pytest.mark.parametrize(
+    "size_str, row_str, col_str",
+    [
+        ("abc", "0", "0"),
+        ("8", "x", "0"),
+        ("0", "0", "0"),
+        ("21", "0", "0"),
+        ("8", "-1", "0"),
+        ("8", "8", "0"),
+    ],
+)
+def test_gui_validator_rejects_bad_inputs(size_str, row_str, col_str):
+    ok, msg, parsed = validate_inputs(size_str, row_str, col_str)
+    assert not ok
+    assert parsed is None
+    assert msg
