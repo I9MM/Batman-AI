@@ -25,7 +25,7 @@ def test_existing_benchmark_csv_has_expected_schema_and_rows():
     p=Path(__file__).resolve().parents[1]/'experiments'/'results'/'m5_algorithm_benchmark.csv'
     if not p.exists(): return
     with p.open(newline='',encoding='utf-8') as f: rows=list(csv.DictReader(f))
-    assert len(rows)==60
+    assert len(rows)==220
     required={'algorithm','board_size','start_position','random_seed','success','tour_valid','execution_time','iterations','coverage_percentage'}
     assert required.issubset(rows[0])
     assert all(0 < float(r['coverage_percentage']) <= 100 for r in rows)
