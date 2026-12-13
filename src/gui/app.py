@@ -61,6 +61,7 @@ class KnightsTourApp(ctk.CTk):
             ]
         ] = queue.Queue()
         self._last_result: Optional[Result] = None
+        self._compare_closed_ignored: bool = False
 
         self._param_entries: Dict[str, Any] = {}
 
@@ -468,6 +469,7 @@ class KnightsTourApp(ctk.CTk):
         self.update_btn.configure(state="disabled" if solving else "normal")
         self.algo_menu.configure(state="disabled" if solving else "normal")
         self.cancel_btn.configure(state="normal" if solving else "disabled")
+        self.board_canvas.interaction_enabled = not solving
 
     def _on_board_click(self, row: int, col: int) -> None:
         if self._is_solving:
@@ -602,7 +604,7 @@ class KnightsTourApp(ctk.CTk):
 
         if result.path:
             self.tabview.set("Board")
-            self.start_animation(result.path)
+            self.start_animation(result.path, closed=result.closed and result.is_closed)
             if not result.success:
                 self._set_status(
                     f"Partial path ({result.visited_count}/{result.total_squares}) - {result.message}",
@@ -635,16 +637,25 @@ class KnightsTourApp(ctk.CTk):
         self.board_canvas.set_board_size(n)
         self.board_canvas.set_start_square(r, c)
 
+        self._compare_closed_ignored = self.closed_var.get()
         self._active_job_id += 1
         job_id = self._active_job_id
         self._set_solving_ui(True)
         self.tabview.set("Compare All")
         self.compare_panel.show_empty(
-            f"Running Backtracking, GA, and MA on {n}x{n} from ({r}, {c})..."
+            f"Running Backtracking, GA, and MA on {n}x{n} from ({r}, {c}) (Open Tour, default settings)..."
         )
-        self._set_status(
-            f"Comparing all 3 algorithms on {n}x{n} from ({r}, {c})...", "info"
-        )
+        if self._compare_closed_ignored:
+            self._set_status(
+                f"Comparing on {n}x{n} as Open Tour with default settings "
+                "(Closed Tour ignored: GA/MA only support Open Tours)...",
+                "warning",
+            )
+        else:
+            self._set_status(
+                f"Comparing all 3 algorithms on {n}x{n} from ({r}, {c}) (Open Tour, default settings)...",
+                "info",
+            )
 
         worker = threading.Thread(
             target=self._compare_worker,
@@ -699,20 +710,40 @@ class KnightsTourApp(ctk.CTk):
         if results is not None and meta is not None:
             n, start = meta
             self.compare_panel.update_results(results, n, start)
-            self._set_status(
-                f"Comparison finished on {n}x{n} from {start}. Click 'Animate' to view any path.",
-                "success",
-            )
+            if self._compare_closed_ignored:
+                self._set_status(
+                    f"Comparison finished on {n}x{n} from {start} "
+                    "(Open Tour, default settings — Closed Tour ignored for GA/MA).",
+                    "warning",
+                )
+            else:
+                self._set_status(
+                    f"Comparison finished on {n}x{n} from {start} (Open Tour, default settings). Click 'Animate' to view any path.",
+                    "success",
+                )
 
     def _view_compared_result(self, result: Result) -> None:
+        if self._is_solving:
+            return
+        self._stop_playback()
         self._last_result = result
+
+        self.size_entry.delete(0, "end")
+        self.size_entry.insert(0, str(result.board_size))
+        self.row_entry.delete(0, "end")
+        self.row_entry.insert(0, str(result.start_square[0]))
+        self.col_entry.delete(0, "end")
+        self.col_entry.insert(0, str(result.start_square[1]))
+
+        self.board_canvas.set_board_size(result.board_size)
+        self.board_canvas.set_start_square(*result.start_square)
         self._set_metrics_text(result.summary())
         self.convergence_plot.update_plot(result)
         self.tabview.set("Board")
         if result.path:
-            self.start_animation(result.path)
+            self.start_animation(result.path, closed=result.closed and result.is_closed)
 
-    def start_animation(self, path: List[Tuple[int, int]]) -> None:
+    def start_animation(self, path: List[Tuple[int, int]], closed: bool = False) -> None:
         self._cancel_scheduled_frame()
         if not path:
             return
@@ -721,7 +752,7 @@ class KnightsTourApp(ctk.CTk):
         self._anim_index = 0
         self._is_playing = True
 
-        self.board_canvas.set_path(self._current_path)
+        self.board_canvas.set_path(self._current_path, closed=closed)
         self.pause_btn.configure(state="normal", text="Pause")
         self.step_btn.configure(state="normal")
         self._set_status(

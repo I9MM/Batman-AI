@@ -16,7 +16,7 @@ $$\text{MA} = \text{Genetic Algorithm (Global Search)} + \text{Local Search (Ind
 2. **Fitness Function:** The fitness of a chromosome $C$ is the number of valid knight moves executed from `start`:
    $$f(C) = |\text{Decode}(C)| - 1, \quad f_{\max} = n^2 - 1$$
 3. **Hybrid Evolution Loop:** After parent selection (`tournament`, `top_pool`, or `roulette` for paper-baseline experiments), crossover (`two_point` or `one_point`), and mutation produce a `child`, local search refines `child` before the next generation is formed.
-
+"Our memetic framework aligns with modern Hamiltonian graph search memetic approaches [7].
 ---
 
 ## 2. Local Search Strategies & Design Choices

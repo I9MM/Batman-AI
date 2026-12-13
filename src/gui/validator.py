@@ -1,6 +1,7 @@
 """Input validation and mathematical feasibility checks for Knight's Tour."""
 
 from typing import Optional, Tuple
+from src.board import check_tour_feasibility
 
 
 def validate_inputs(
@@ -39,27 +40,9 @@ def validate_inputs(
             None,
         )
 
-    if n in (2, 3, 4):
-        return (
-            False,
-            f"No tour exists for n = {n}. Try n >= 5 (or n = 1).",
-            None,
-        )
-
-    if closed:
-        if n % 2 != 0 or n < 6:
-            return (
-                False,
-                f"No closed tour exists for n = {n}. Closed tours need an even n >= 6.",
-                None,
-            )
-    else:
-        if n == 5 and (r + c) % 2 != 0:
-            return (
-                False,
-                "For n = 5, start must be a corner-colored square (row + col must be even, e.g. (0,0) or (2,2)).",
-                None,
-            )
+    feasible, reason = check_tour_feasibility(n, start=(r, c), closed=closed)
+    if not feasible:
+        return False, reason, None
 
     if n == 1:
         return True, "1x1 board is a trivial tour.", (n, r, c)
