@@ -14,6 +14,7 @@ class BoardCanvas(tk.Canvas):
     START_HIGHLIGHT = "#F6F669"
     CURRENT_HIGHLIGHT = "#F59E0B"
     PATH_LINE_COLOR = "#DC2626"
+    CLOSED_LINE_COLOR = "#2563EB"
     STEP_TEXT_COLOR = "#1E293B"
     KNIGHT_COLOR = "#1A1A1A"
 
@@ -37,6 +38,8 @@ class BoardCanvas(tk.Canvas):
 
         self.path: List[Tuple[int, int]] = []
         self.current_step: int = -1
+        self.is_closed: bool = False
+        self.interaction_enabled: bool = True
 
         self._cell_size: float = 0.0
         self._offset_x: float = 0.0
@@ -56,6 +59,7 @@ class BoardCanvas(tk.Canvas):
         self.board_size = n
         self.path = []
         self.current_step = -1
+        self.is_closed = False
         r, c = self.start_square
         if r >= n or c >= n:
             self.start_square = (0, 0)
@@ -67,12 +71,14 @@ class BoardCanvas(tk.Canvas):
             self.start_square = (row, col)
             self.path = []
             self.current_step = -1
+            self.is_closed = False
             self.draw_board()
 
-    def set_path(self, path: List[Tuple[int, int]]) -> None:
+    def set_path(self, path: List[Tuple[int, int]], closed: bool = False) -> None:
         """Load a tour path and reset animation to the first square (index 0)."""
         self.path = list(path)
         self.current_step = 0 if self.path else -1
+        self.is_closed = closed
         if self.path:
             self.start_square = self.path[0]
         self.draw_board()
@@ -95,7 +101,7 @@ class BoardCanvas(tk.Canvas):
 
     def _on_click(self, event: tk.Event) -> None:
         """Convert pixel coordinates (x, y) into board coordinates (row, col)."""
-        if self._cell_size <= 0:
+        if not self.interaction_enabled or self._cell_size <= 0:
             return
 
         col = int((event.x - self._offset_x) // self._cell_size)
@@ -177,7 +183,19 @@ class BoardCanvas(tk.Canvas):
                     width=line_width,
                     capstyle=tk.ROUND,
                 )
-
+            if self.is_closed and self.current_step == len(self.path) - 1:
+                lx, ly = self._square_center(*visible_path[-1])
+                sx, sy = self._square_center(*visible_path[0])
+                self.create_line(
+                    lx,
+                    ly,
+                    sx,
+                    sy,
+                    fill=self.CLOSED_LINE_COLOR,
+                    width=max(2.0, line_width * 1.2),
+                    dash=(6, 4),
+                    capstyle=tk.ROUND,
+                )
             for r, c in visible_path[:-1]:
                 cx, cy = self._square_center(r, c)
                 self.create_oval(
