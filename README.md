@@ -74,18 +74,18 @@ python main.py --benchmark
 
 ## Quick Benchmark Overview
 
-Sample open-tour results starting from `(0, 0)` (exact times depend on the machine; report benchmark settings use `pop=50`, `gen=200`, 3 seeded trials for GA/MA, and `n = 20` from solver tests, while solver/GUI defaults are `pop=100`, `gen=500`, `crossover_rate=0.8`, `mutation_rate=0.05`, `tournament_size=5`, `elitism_count=2`, `local_search_budget=20`; full CSVs and parameter studies are in `experiments/results/`):
+Sample open-tour results starting from `(0, 0)` (exact times depend on the machine; the CSV benchmark in `experiments/results/m5_algorithm_benchmark.csv` and `m5_summary.csv` uses 20 trials per configuration on board sizes 5, 6, and 8 with `pop=100` and `gen=500` for GA/MA, while `16x16` and `20x20` entries reflect additional solver runs; full CSVs and parameter studies are in `experiments/results/`):
 
 | Algorithm | Board | Success | Avg. Time | Nodes / Generations |
 | :--- | :---: | :---: | :---: | :---: |
-| Warnsdorff Backtracking | 5x5 | 100% | ~0.0004 s | 25 nodes |
-| Plain Backtracking | 5x5 | 100% | ~0.018 s | 5,010 nodes |
-| Warnsdorff Backtracking | 6x6 | 100% | ~0.0005 s | 36 nodes |
-| Plain Backtracking | 6x6 | 100% | ~0.79 s | 183,635 nodes |
-| Warnsdorff Backtracking | 8x8 | 100% | ~0.0016 s | 64 nodes |
-| Genetic Algorithm (GA) | 8x8 | 0% | ~0.59 s | 200 gen (~62% coverage) |
-| Memetic Algorithm (MA) | 8x8 | 100% | ~0.039 s | 4–6 gen (avg 5) |
-| Warnsdorff Backtracking | 16x16 | 100% | ~0.0027 s | 256 nodes |
+| Warnsdorff Backtracking | 5x5 | 100% | ~0.0005 s | 25 nodes |
+| Plain Backtracking | 5x5 | 100% | ~0.019 s | 5,010 nodes |
+| Warnsdorff Backtracking | 6x6 | 100% | ~0.0006 s | 36 nodes |
+| Plain Backtracking | 6x6 | 100% | ~0.31 s | 183,635 nodes |
+| Warnsdorff Backtracking | 8x8 | 100% | ~0.0005 s | 64 nodes |
+| Genetic Algorithm (GA) | 8x8 | 0% | ~1.59 s | 500 gen (~66.8% coverage) |
+| Memetic Algorithm (MA) | 8x8 | 100% | ~0.077 s | ~2.9 gen |
+| Warnsdorff Backtracking | 16x16 | 100% | ~0.003 s | 256 nodes |
 | Warnsdorff Backtracking | 20x20 | 100% | ~0.004 s | 400 nodes |
 
 In short: Warnsdorff backtracking solves every feasible board we tested in milliseconds without backtracking, pure GA plateaus on partial paths because random crossover breaks valid move prefixes, and adding Lamarckian Warnsdorff repair (MA) solves up to 8x8 consistently (and up to 12x12 reliably with a larger repair budget).

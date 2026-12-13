@@ -1,18 +1,18 @@
 # M5 QA Audit and Remaining Limitations
 
 ## Verified in the supplied project snapshot
-- `python -m pytest -q`: 84 passed, 18 subtests passed.
-- The benchmark CSV contains 60 records.
-- Each algorithm/board-size group in the CSV contains 3 records.
-- The dataset uses start square (0,0); board sizes are 5, 6, 8, 10, 12, and 16.
+- `python -m pytest -q`: 102 passed, 18 subtests passed.
+- The benchmark CSV contains 220 records.
+- Each algorithm/board-size group in the CSV contains 20 records.
+- The dataset uses start square (0,0); board sizes are 5, 6, and 8.
 - Existing plots include execution time, success rate, and mean coverage.
 - The current raw benchmark CSV does not include per-generation fitness history.
 
 ## QA cautions
-1. The project plan calls for 20–30 runs per stochastic configuration and 3+ start squares. The supplied results report documents 3 trials and a single start square, so label these results as pilot experiments.
-2. The experiment protocol's defaults (20 trials, population 100, 500 generations, board sizes 5/6/8) differ from the stored result report's settings (3 trials, population 50, 200 generations, sizes 5/6/8/10/12/16). Preserve this distinction and update the final report to the actual run configuration.
+1. The project plan calls for 20–30 runs per stochastic configuration and 3+ start squares. The current benchmark CSV provides 20 trials per configuration from a single start square `(0,0)` on board sizes `5`, `6`, and `8`, so expand across multiple start squares and broader board sizes for a fuller study.
+2. The current benchmark CSV and summary match the experiment protocol defaults (20 trials, population 100, 500 generations, board sizes 5/6/8). Ensure the final report and narrative tables are reconciled to this actual run configuration rather than older pilot settings.
 3. Convergence plots cannot be truthfully generated from the existing aggregate CSV. The separate convergence runner was executed and its new raw histories and plots are included in this package.
-4. Do not describe the three-trial sample as statistically conclusive. The supplementary summary reports descriptive statistics and Wilson intervals for success proportions; intervals will be wide at n=3.
+4. Do not describe the 20-trial single-start sample as statistically conclusive. The supplementary summary reports descriptive statistics and Wilson intervals for success proportions without formal hypothesis testing.
 5. The benchmark's GA/MA `iterations` field is generations, while Backtracking's `iterations` field is the solver's search-iteration/node-expansion count. Do not compare these as if they were the same unit.
 6. GUI responsiveness, cancellation behavior, and clean-machine installation require manual integration checks on the final merged application; the unit tests alone do not prove these GUI behaviors.
 
