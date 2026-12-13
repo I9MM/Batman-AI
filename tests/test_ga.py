@@ -60,7 +60,6 @@ def test_mutate_preserves_length_range_and_parent():
         assert all(0 <= gene <= 7 for gene in mutated)
         assert chrom == original
 
-
 def test_solve_returns_consistent_result():
     solver = GeneticAlgorithmSolver(population_size=30, generations=20)
     n, start = 5, (0, 0)

@@ -1,61 +1,221 @@
 algorithm,board_size,start_position,random_seed,run_id,success,tour_valid,execution_time,iterations,nodes_expanded,generations,fitness,best_fitness,visited_count,coverage_percentage,message
-Backtracking (Warnsdorff),5,"(0,0)",42501,1,True,True,0.00042940000093949493,24,24,,24,24,25,100.0,Complete open tour found.
-Backtracking (Warnsdorff),5,"(0,0)",42502,2,True,True,0.00032020000071497634,24,24,,24,24,25,100.0,Complete open tour found.
-Backtracking (Warnsdorff),5,"(0,0)",42503,3,True,True,0.0003133999998681247,24,24,,24,24,25,100.0,Complete open tour found.
-Backtracking (Plain),5,"(0,0)",42501,1,True,True,0.012705799999821465,5009,5009,,24,24,25,100.0,Complete open tour found.
-Backtracking (Plain),5,"(0,0)",42502,2,True,True,0.02052459999868006,5009,5009,,24,24,25,100.0,Complete open tour found.
-Backtracking (Plain),5,"(0,0)",42503,3,True,True,0.020268700000087847,5009,5009,,24,24,25,100.0,Complete open tour found.
-Genetic Algorithm (GA),5,"(0,0)",42501,1,False,False,0.34635720000005676,200,,200,16,16,17,68.0,No complete tour; best partial path visited 17/25 squares.
-Genetic Algorithm (GA),5,"(0,0)",42502,2,False,False,0.44962149999992107,200,,200,16,16,17,68.0,No complete tour; best partial path visited 17/25 squares.
-Genetic Algorithm (GA),5,"(0,0)",42503,3,False,False,0.4257097999998223,200,,200,17,17,18,72.0,No complete tour; best partial path visited 18/25 squares.
-Memetic Algorithm (MA),5,"(0,0)",42501,1,True,True,0.015172199999142322,2,,2,24,24,25,100.0,Complete tour found.
-Memetic Algorithm (MA),5,"(0,0)",42502,2,True,True,0.02060440000059316,2,,2,24,24,25,100.0,Complete tour found.
-Memetic Algorithm (MA),5,"(0,0)",42503,3,True,True,0.016044500000134576,2,,2,24,24,25,100.0,Complete tour found.
-Backtracking (Warnsdorff),6,"(0,0)",42601,1,True,True,0.000716900000043097,35,35,,35,35,36,100.0,Complete open tour found.
-Backtracking (Warnsdorff),6,"(0,0)",42602,2,True,True,0.0003020000003743917,35,35,,35,35,36,100.0,Complete open tour found.
-Backtracking (Warnsdorff),6,"(0,0)",42603,3,True,True,0.0005677000008290634,35,35,,35,35,36,100.0,Complete open tour found.
-Backtracking (Plain),6,"(0,0)",42601,1,True,True,0.862786399999095,183634,183634,,35,35,36,100.0,Complete open tour found.
-Backtracking (Plain),6,"(0,0)",42602,2,True,True,0.7237939999995433,183634,183634,,35,35,36,100.0,Complete open tour found.
-Backtracking (Plain),6,"(0,0)",42603,3,True,True,0.7711618000012095,183634,183634,,35,35,36,100.0,Complete open tour found.
-Genetic Algorithm (GA),6,"(0,0)",42601,1,False,False,0.5270829000000958,200,,200,24,24,25,69.4444,No complete tour; best partial path visited 25/36 squares.
-Genetic Algorithm (GA),6,"(0,0)",42602,2,False,False,0.5293058999995992,200,,200,23,23,24,66.6667,No complete tour; best partial path visited 24/36 squares.
-Genetic Algorithm (GA),6,"(0,0)",42603,3,False,False,0.5263046999989456,200,,200,22,22,23,63.8889,No complete tour; best partial path visited 23/36 squares.
-Memetic Algorithm (MA),6,"(0,0)",42601,1,True,True,0.04173869999976887,3,,3,35,35,36,100.0,Complete tour found.
-Memetic Algorithm (MA),6,"(0,0)",42602,2,True,True,0.0204570000005333,2,,2,35,35,36,100.0,Complete tour found.
-Memetic Algorithm (MA),6,"(0,0)",42603,3,True,True,0.040394300000116345,3,,3,35,35,36,100.0,Complete tour found.
-Backtracking (Warnsdorff),8,"(0,0)",42801,1,True,True,0.002241199999843957,63,63,,63,63,64,100.0,Complete open tour found.
-Backtracking (Warnsdorff),8,"(0,0)",42802,2,True,True,0.0012580000002344605,63,63,,63,63,64,100.0,Complete open tour found.
-Backtracking (Warnsdorff),8,"(0,0)",42803,3,True,True,0.00127509999947506,63,63,,63,63,64,100.0,Complete open tour found.
-Genetic Algorithm (GA),8,"(0,0)",42801,1,False,False,0.7455131000006077,200,,200,40,40,41,64.0625,No complete tour; best partial path visited 41/64 squares.
-Genetic Algorithm (GA),8,"(0,0)",42802,2,False,False,0.6479417999998986,200,,200,38,38,39,60.9375,No complete tour; best partial path visited 39/64 squares.
-Genetic Algorithm (GA),8,"(0,0)",42803,3,False,False,0.3852186999993137,200,,200,38,38,39,60.9375,No complete tour; best partial path visited 39/64 squares.
-Memetic Algorithm (MA),8,"(0,0)",42801,1,True,True,0.057664500000100816,6,,6,63,63,64,100.0,Complete tour found.
-Memetic Algorithm (MA),8,"(0,0)",42802,2,True,True,0.030077800000071875,4,,4,63,63,64,100.0,Complete tour found.
-Memetic Algorithm (MA),8,"(0,0)",42803,3,True,True,0.028943499999513733,5,,5,63,63,64,100.0,Complete tour found.
-Backtracking (Warnsdorff),10,"(0,0)",43001,1,True,True,0.0007863999999244697,99,99,,99,99,100,100.0,Complete open tour found.
-Backtracking (Warnsdorff),10,"(0,0)",43002,2,True,True,0.0008522999996785074,99,99,,99,99,100,100.0,Complete open tour found.
-Backtracking (Warnsdorff),10,"(0,0)",43003,3,True,True,0.0007057999991957331,99,99,,99,99,100,100.0,Complete open tour found.
-Genetic Algorithm (GA),10,"(0,0)",43001,1,False,False,0.7345761000015045,200,,200,64,64,65,65.0,No complete tour; best partial path visited 65/100 squares.
-Genetic Algorithm (GA),10,"(0,0)",43002,2,False,False,0.808400600000823,200,,200,59,59,60,60.0,No complete tour; best partial path visited 60/100 squares.
-Genetic Algorithm (GA),10,"(0,0)",43003,3,False,False,0.6177073999988352,200,,200,61,61,62,62.0,No complete tour; best partial path visited 62/100 squares.
-Memetic Algorithm (MA),10,"(0,0)",43001,1,False,False,2.10092799999984,200,,200,98,98,99,99.0,No complete tour; best partial path visited 99/100 squares.
-Memetic Algorithm (MA),10,"(0,0)",43002,2,True,True,0.07164129999910074,6,,6,99,99,100,100.0,Complete tour found.
-Memetic Algorithm (MA),10,"(0,0)",43003,3,True,True,0.07411430000138353,5,,5,99,99,100,100.0,Complete tour found.
-Backtracking (Warnsdorff),12,"(0,0)",43201,1,True,True,0.0022207000001799315,143,143,,143,143,144,100.0,Complete open tour found.
-Backtracking (Warnsdorff),12,"(0,0)",43202,2,True,True,0.0013247000006231247,143,143,,143,143,144,100.0,Complete open tour found.
-Backtracking (Warnsdorff),12,"(0,0)",43203,3,True,True,0.0016739999991841614,143,143,,143,143,144,100.0,Complete open tour found.
-Genetic Algorithm (GA),12,"(0,0)",43201,1,False,False,0.6532827999999427,200,,200,87,87,88,61.1111,No complete tour; best partial path visited 88/144 squares.
-Genetic Algorithm (GA),12,"(0,0)",43202,2,False,False,0.739614399999482,200,,200,87,87,88,61.1111,No complete tour; best partial path visited 88/144 squares.
-Genetic Algorithm (GA),12,"(0,0)",43203,3,False,False,0.7483509999983653,200,,200,85,85,86,59.7222,No complete tour; best partial path visited 86/144 squares.
-Memetic Algorithm (MA),12,"(0,0)",43201,1,False,False,3.2019999000003736,200,,200,139,139,140,97.2222,No complete tour; best partial path visited 140/144 squares.
-Memetic Algorithm (MA),12,"(0,0)",43202,2,True,True,0.12260860000060347,7,,7,143,143,144,100.0,Complete tour found.
-Memetic Algorithm (MA),12,"(0,0)",43203,3,True,True,0.08241190000080678,6,,6,143,143,144,100.0,Complete tour found.
-Backtracking (Warnsdorff),16,"(0,0)",43601,1,True,True,0.0024885000002541346,255,255,,255,255,256,100.0,Complete open tour found.
-Backtracking (Warnsdorff),16,"(0,0)",43602,2,True,True,0.0021295999995345483,255,255,,255,255,256,100.0,Complete open tour found.
-Backtracking (Warnsdorff),16,"(0,0)",43603,3,True,True,0.0034113999990950106,255,255,,255,255,256,100.0,Complete open tour found.
-Genetic Algorithm (GA),16,"(0,0)",43601,1,False,False,1.227553299999272,200,,200,155,155,156,60.9375,No complete tour; best partial path visited 156/256 squares.
-Genetic Algorithm (GA),16,"(0,0)",43602,2,False,False,1.5151690999991843,200,,200,152,152,153,59.7656,No complete tour; best partial path visited 153/256 squares.
-Genetic Algorithm (GA),16,"(0,0)",43603,3,False,False,1.3844296999996004,200,,200,149,149,150,58.5938,No complete tour; best partial path visited 150/256 squares.
-Memetic Algorithm (MA),16,"(0,0)",43601,1,False,False,4.456491200000528,200,,200,228,228,229,89.4531,No complete tour; best partial path visited 229/256 squares.
-Memetic Algorithm (MA),16,"(0,0)",43602,2,False,False,4.103808500000014,200,,200,241,241,242,94.5312,No complete tour; best partial path visited 242/256 squares.
-Memetic Algorithm (MA),16,"(0,0)",43603,3,False,False,5.979633599999943,200,,200,243,243,244,95.3125,No complete tour; best partial path visited 244/256 squares.
+Backtracking (Warnsdorff),5,"(0,0)",42501,1,True,True,0.00023800000053597614,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42502,2,True,True,0.00019290000000182772,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42503,3,True,True,0.00021010000000387663,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42504,4,True,True,0.00039569999989907956,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42505,5,True,True,0.0007329000000027008,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42506,6,True,True,0.0004828000000998145,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42507,7,True,True,0.0005307999999786261,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42508,8,True,True,0.0004299000001992681,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42509,9,True,True,0.0004205999994155718,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42510,10,True,True,0.0004092999997737934,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42511,11,True,True,0.00040360000002692686,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42512,12,True,True,0.0005308999998305808,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42513,13,True,True,0.0004407999995237333,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42514,14,True,True,0.0004944000002069515,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42515,15,True,True,0.00040410000019619474,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42516,16,True,True,0.0003876999999192776,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42517,17,True,True,0.0009587000004103174,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42518,18,True,True,0.0005934000000706874,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42519,19,True,True,0.0004392000000734697,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Warnsdorff),5,"(0,0)",42520,20,True,True,0.0006236999997781822,25,25,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42501,1,True,True,0.021671999999853142,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42502,2,True,True,0.015467100000023493,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42503,3,True,True,0.017628599999625294,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42504,4,True,True,0.017936300000656047,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42505,5,True,True,0.0153731999998854,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42506,6,True,True,0.016483100000186823,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42507,7,True,True,0.021306300000105693,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42508,8,True,True,0.027518099999724654,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42509,9,True,True,0.01889350000055856,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42510,10,True,True,0.025409400000171445,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42511,11,True,True,0.020478800000091724,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42512,12,True,True,0.030258300000241434,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42513,13,True,True,0.020029000000249653,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42514,14,True,True,0.013947399999779009,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42515,15,True,True,0.01969219999955385,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42516,16,True,True,0.0091299000005165,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42517,17,True,True,0.025362899999890942,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42518,18,True,True,0.025159400000120513,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42519,19,True,True,0.012923899999805144,5010,5010,,24,24,25,100.0,Complete open tour found.
+Backtracking (Plain),5,"(0,0)",42520,20,True,True,0.013077700000394543,5010,5010,,24,24,25,100.0,Complete open tour found.
+Genetic Algorithm (GA),5,"(0,0)",42501,1,False,False,1.409124000000702,500,,500,14,14,15,60.0,No complete tour; best partial path visited 15/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42502,2,False,False,1.096621700000469,500,,500,14,14,15,60.0,No complete tour; best partial path visited 15/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42503,3,False,False,0.9779000999997152,500,,500,19,19,20,80.0,No complete tour; best partial path visited 20/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42504,4,False,False,1.0756073000002289,500,,500,14,14,15,60.0,No complete tour; best partial path visited 15/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42505,5,False,False,0.9393011999991359,500,,500,16,16,17,68.0,No complete tour; best partial path visited 17/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42506,6,False,False,1.728124199999911,500,,500,18,18,19,76.0,No complete tour; best partial path visited 19/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42507,7,False,False,1.2072699000000284,500,,500,17,17,18,72.0,No complete tour; best partial path visited 18/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42508,8,False,False,1.2387118999995437,500,,500,16,16,17,68.0,No complete tour; best partial path visited 17/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42509,9,False,False,1.3644530999999915,500,,500,17,17,18,72.0,No complete tour; best partial path visited 18/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42510,10,False,False,1.4592526000005819,500,,500,15,15,16,64.0,No complete tour; best partial path visited 16/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42511,11,False,False,1.708670600000005,500,,500,16,16,17,68.0,No complete tour; best partial path visited 17/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42512,12,False,False,1.434351400000196,500,,500,15,15,16,64.0,No complete tour; best partial path visited 16/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42513,13,False,False,1.0216492999998081,500,,500,17,17,18,72.0,No complete tour; best partial path visited 18/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42514,14,False,False,0.8094264000001203,500,,500,15,15,16,64.0,No complete tour; best partial path visited 16/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42515,15,False,False,1.093615900000259,500,,500,17,17,18,72.0,No complete tour; best partial path visited 18/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42516,16,False,False,1.2401252999998178,500,,500,18,18,19,76.0,No complete tour; best partial path visited 19/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42517,17,False,False,1.4281230999995387,500,,500,18,18,19,76.0,No complete tour; best partial path visited 19/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42518,18,False,False,1.1002920000000813,500,,500,15,15,16,64.0,No complete tour; best partial path visited 16/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42519,19,False,False,0.7356406999997489,500,,500,16,16,17,68.0,No complete tour; best partial path visited 17/25 squares.
+Genetic Algorithm (GA),5,"(0,0)",42520,20,False,False,1.0237747000001036,500,,500,16,16,17,68.0,No complete tour; best partial path visited 17/25 squares.
+Memetic Algorithm (MA),5,"(0,0)",42501,1,True,True,0.003587899999729416,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42502,2,True,True,0.0035722000002351706,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42503,3,True,True,0.004278599999452126,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42504,4,True,True,0.0039237999999386375,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42505,5,True,True,0.0060296999999991385,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42506,6,True,True,0.010096999999404943,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42507,7,True,True,0.0051223999998910585,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42508,8,True,True,0.004863000000113971,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42509,9,True,True,0.008904100000108883,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42510,10,True,True,0.005122999999912281,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42511,11,True,True,0.0051253000001452165,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42512,12,True,True,0.00430410000080883,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42513,13,True,True,0.0060669999993479,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42514,14,True,True,0.005788399999801186,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42515,15,True,True,0.006033199999365024,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42516,16,True,True,0.005498000000443426,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42517,17,True,True,0.003461300000708434,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42518,18,True,True,0.001640899999983958,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42519,19,True,True,0.002186900000197056,1,,1,24,24,25,100.0,Complete tour found.
+Memetic Algorithm (MA),5,"(0,0)",42520,20,True,True,0.004746999999952095,1,,1,24,24,25,100.0,Complete tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42601,1,True,True,0.00041430000055697747,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42602,2,True,True,0.00041289999990112847,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42603,3,True,True,0.00045250000039231963,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42604,4,True,True,0.0007358000002568588,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42605,5,True,True,0.00048659999993105885,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42606,6,True,True,0.0005802999994557467,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42607,7,True,True,0.0006229000000530505,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42608,8,True,True,0.00041419999979552813,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42609,9,True,True,0.00041539999983797316,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42610,10,True,True,0.0004967999993823469,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42611,11,True,True,0.0004554999995889375,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42612,12,True,True,0.0008755999997447361,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42613,13,True,True,0.00047170000016194535,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42614,14,True,True,0.0012774000006174902,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42615,15,True,True,0.0009969000002456596,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42616,16,True,True,0.00040950000038719736,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42617,17,True,True,0.000442000000475673,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42618,18,True,True,0.0005670999998983461,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42619,19,True,True,0.0006450999999287887,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Warnsdorff),6,"(0,0)",42620,20,True,True,0.0004809000001841923,36,36,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42601,1,True,True,0.3096433999999135,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42602,2,True,True,0.23877020000054472,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42603,3,True,True,0.2619863999998415,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42604,4,True,True,0.34080119999998715,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42605,5,True,True,0.3265081999998074,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42606,6,True,True,0.24097710000023653,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42607,7,True,True,0.2949925000002622,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42608,8,True,True,0.42787049999969895,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42609,9,True,True,0.2841921999997794,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42610,10,True,True,0.26502830000026734,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42611,11,True,True,0.4769279000001916,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42612,12,True,True,0.35552499999994325,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42613,13,True,True,0.2959594999992987,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42614,14,True,True,0.2647244999998293,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42615,15,True,True,0.2926966999993965,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42616,16,True,True,0.3526328999996622,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42617,17,True,True,0.41280339999957505,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42618,18,True,True,0.2616677999994863,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42619,19,True,True,0.24416610000025685,183635,183635,,35,35,36,100.0,Complete open tour found.
+Backtracking (Plain),6,"(0,0)",42620,20,True,True,0.26657689999956347,183635,183635,,35,35,36,100.0,Complete open tour found.
+Genetic Algorithm (GA),6,"(0,0)",42601,1,False,False,0.7341452999999092,500,,500,23,23,24,66.6667,No complete tour; best partial path visited 24/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42602,2,False,False,0.8233024999999543,500,,500,22,22,23,63.8889,No complete tour; best partial path visited 23/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42603,3,False,False,0.810993199999757,500,,500,22,22,23,63.8889,No complete tour; best partial path visited 23/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42604,4,False,False,0.9164405999999872,500,,500,24,24,25,69.4444,No complete tour; best partial path visited 25/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42605,5,False,False,1.2545241999996506,500,,500,24,24,25,69.4444,No complete tour; best partial path visited 25/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42606,6,False,False,0.9659718000002613,500,,500,23,23,24,66.6667,No complete tour; best partial path visited 24/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42607,7,False,False,0.8699022999999215,500,,500,24,24,25,69.4444,No complete tour; best partial path visited 25/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42608,8,False,False,0.8687657000000399,500,,500,22,22,23,63.8889,No complete tour; best partial path visited 23/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42609,9,False,False,0.9055736000000252,500,,500,23,23,24,66.6667,No complete tour; best partial path visited 24/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42610,10,False,False,1.1397472999997262,500,,500,23,23,24,66.6667,No complete tour; best partial path visited 24/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42611,11,False,False,1.586475199999768,500,,500,24,24,25,69.4444,No complete tour; best partial path visited 25/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42612,12,False,False,1.3479901999999129,500,,500,24,24,25,69.4444,No complete tour; best partial path visited 25/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42613,13,False,False,1.4428428999999596,500,,500,28,28,29,80.5556,No complete tour; best partial path visited 29/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42614,14,False,False,1.2737859999997454,500,,500,26,26,27,75.0,No complete tour; best partial path visited 27/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42615,15,False,False,0.9886907000000065,500,,500,21,21,22,61.1111,No complete tour; best partial path visited 22/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42616,16,False,False,1.402650199999698,500,,500,25,25,26,72.2222,No complete tour; best partial path visited 26/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42617,17,False,False,1.218607200000406,500,,500,23,23,24,66.6667,No complete tour; best partial path visited 24/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42618,18,False,False,1.2591710999995485,500,,500,23,23,24,66.6667,No complete tour; best partial path visited 24/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42619,19,False,False,1.5241024999995716,500,,500,24,24,25,69.4444,No complete tour; best partial path visited 25/36 squares.
+Genetic Algorithm (GA),6,"(0,0)",42620,20,False,False,1.4001695999995718,500,,500,22,22,23,63.8889,No complete tour; best partial path visited 23/36 squares.
+Memetic Algorithm (MA),6,"(0,0)",42601,1,True,True,0.019434499999988475,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42602,2,True,True,0.004300900000089314,1,,1,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42603,3,True,True,0.01426770000034594,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42604,4,True,True,0.021281399999679707,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42605,5,True,True,0.03048800000033225,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42606,6,True,True,0.026284300000043004,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42607,7,True,True,0.03172369999992952,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42608,8,True,True,0.03671130000020639,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42609,9,True,True,0.036979499999688414,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42610,10,True,True,0.03228159999980562,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42611,11,True,True,0.025262400000428897,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42612,12,True,True,0.02923789999931614,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42613,13,True,True,0.019392100000004575,1,,1,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42614,14,True,True,0.024403400000664988,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42615,15,True,True,0.028908399999636458,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42616,16,True,True,0.03698220000023866,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42617,17,True,True,0.030796200000622775,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42618,18,True,True,0.028740700000525976,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42619,19,True,True,0.014500799999950686,2,,2,35,35,36,100.0,Complete tour found.
+Memetic Algorithm (MA),6,"(0,0)",42620,20,True,True,0.01929980000022624,1,,1,35,35,36,100.0,Complete tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42801,1,True,True,0.001268500000151107,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42802,2,True,True,0.00043420000019978033,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42803,3,True,True,0.00043650000043271575,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42804,4,True,True,0.00041289999990112847,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42805,5,True,True,0.00045229999977891566,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42806,6,True,True,0.00041979999969044,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42807,7,True,True,0.0006071999996493105,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42808,8,True,True,0.0005357000000003609,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42809,9,True,True,0.0004168999994362821,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42810,10,True,True,0.00041650000002846355,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42811,11,True,True,0.000565199999982724,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42812,12,True,True,0.0004974000003130641,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42813,13,True,True,0.0006617999997615698,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42814,14,True,True,0.0005394999998316052,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42815,15,True,True,0.0005578000000241445,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42816,16,True,True,0.0005959000000075321,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42817,17,True,True,0.0004656000000977656,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42818,18,True,True,0.0004833000002690824,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42819,19,True,True,0.0004351999996288214,64,64,,63,63,64,100.0,Complete open tour found.
+Backtracking (Warnsdorff),8,"(0,0)",42820,20,True,True,0.0004669999998441199,64,64,,63,63,64,100.0,Complete open tour found.
+Genetic Algorithm (GA),8,"(0,0)",42801,1,False,False,1.100254599999971,500,,500,41,41,42,65.625,No complete tour; best partial path visited 42/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42802,2,False,False,1.8797890000005282,500,,500,42,42,43,67.1875,No complete tour; best partial path visited 43/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42803,3,False,False,1.8008636000004117,500,,500,41,41,42,65.625,No complete tour; best partial path visited 42/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42804,4,False,False,1.5946442000004026,500,,500,38,38,39,60.9375,No complete tour; best partial path visited 39/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42805,5,False,False,1.7732282999995732,500,,500,42,42,43,67.1875,No complete tour; best partial path visited 43/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42806,6,False,False,1.6332553000002008,500,,500,40,40,41,64.0625,No complete tour; best partial path visited 41/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42807,7,False,False,1.4344924000006358,500,,500,41,41,42,65.625,No complete tour; best partial path visited 42/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42808,8,False,False,1.5091204999998808,500,,500,45,45,46,71.875,No complete tour; best partial path visited 46/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42809,9,False,False,1.6062984000000142,500,,500,44,44,45,70.3125,No complete tour; best partial path visited 45/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42810,10,False,False,1.728474799999276,500,,500,43,43,44,68.75,No complete tour; best partial path visited 44/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42811,11,False,False,1.474042400000144,500,,500,43,43,44,68.75,No complete tour; best partial path visited 44/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42812,12,False,False,1.5913030000001527,500,,500,45,45,46,71.875,No complete tour; best partial path visited 46/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42813,13,False,False,1.6888062999996691,500,,500,43,43,44,68.75,No complete tour; best partial path visited 44/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42814,14,False,False,1.304378399999223,500,,500,44,44,45,70.3125,No complete tour; best partial path visited 45/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42815,15,False,False,1.2856649000004836,500,,500,42,42,43,67.1875,No complete tour; best partial path visited 43/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42816,16,False,False,1.614861099999871,500,,500,42,42,43,67.1875,No complete tour; best partial path visited 43/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42817,17,False,False,1.7230896999999459,500,,500,40,40,41,64.0625,No complete tour; best partial path visited 41/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42818,18,False,False,1.572092899999916,500,,500,38,38,39,60.9375,No complete tour; best partial path visited 39/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42819,19,False,False,1.6738877999996475,500,,500,42,42,43,67.1875,No complete tour; best partial path visited 43/64 squares.
+Genetic Algorithm (GA),8,"(0,0)",42820,20,False,False,1.7963661000003412,500,,500,39,39,40,62.5,No complete tour; best partial path visited 40/64 squares.
+Memetic Algorithm (MA),8,"(0,0)",42801,1,True,True,0.0667647999998735,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42802,2,True,True,0.07138940000004368,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42803,3,True,True,0.07936900000004243,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42804,4,True,True,0.054959799999778625,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42805,5,True,True,0.050031400000079884,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42806,6,True,True,0.047407099999873026,2,,2,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42807,7,True,True,0.05160150000028807,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42808,8,True,True,0.07834149999962392,4,,4,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42809,9,True,True,0.07873990000007325,4,,4,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42810,10,True,True,0.048453800000061165,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42811,11,True,True,0.044827900000200316,2,,2,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42812,12,True,True,0.062240899999778776,2,,2,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42813,13,True,True,0.08079820000057225,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42814,14,True,True,0.14312920000065787,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42815,15,True,True,0.1072585000001709,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42816,16,True,True,0.09225440000045637,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42817,17,True,True,0.12859889999981533,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42818,18,True,True,0.07485910000013973,3,,3,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42819,19,True,True,0.06460539999989123,2,,2,63,63,64,100.0,Complete tour found.
+Memetic Algorithm (MA),8,"(0,0)",42820,20,True,True,0.11151750000044558,3,,3,63,63,64,100.0,Complete tour found.

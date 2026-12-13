@@ -82,6 +82,7 @@ class BacktrackingSolver:
         finally:
             visited[mr][mc] = False
 
+    
     def _dist_from_center(self, r: int, c: int, n: int) -> float:
         """Calculate squared Euclidean distance from the board center."""
         center = (n - 1) / 2.0
@@ -322,6 +323,7 @@ class BacktrackingSolver:
         start_square: Tuple[int, int],
         step_callback: Optional[Callable[[int, int, int], None]],
     ) -> bool:
+        """Recursive DFS implementation with backtracking."""
         if self._track_best and len(path) > len(self.best_path):
             self.best_path = list(path)
 

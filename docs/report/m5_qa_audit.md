@@ -1,7 +1,7 @@
 # M5 QA Audit and Remaining Limitations
 
 ## Verified in the supplied project snapshot
-- `python -m pytest -q`: 86 passed, 18 subtests passed.
+- `python -m pytest -q`: 84 passed, 18 subtests passed.
 - The benchmark CSV contains 60 records.
 - Each algorithm/board-size group in the CSV contains 3 records.
 - The dataset uses start square (0,0); board sizes are 5, 6, 8, 10, 12, and 16.

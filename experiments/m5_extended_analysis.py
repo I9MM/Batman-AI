@@ -44,11 +44,17 @@ def main():
     labels=[]; data=[]
     for key,items in sorted(groups.items(),key=lambda x:(x[0][1],x[0][0])):
         labels.append(f'{key[0]}\nn={key[1]}');data.append([float(x['execution_time']) for x in items])
-    fig,ax=plt.subplots(figsize=(max(12,len(labels)*0.8),6));ax.boxplot(data,showmeans=True)
+        fig, ax = plt.subplots(
+            figsize=(max(10, min(len(labels) * 0.6, 14)), 5),
+            dpi=100
+        )
+        ax.boxplot(data, showmeans=True)
     ax.set_xticks(range(1,len(labels)+1),labels,rotation=55,ha='right',fontsize=8)
     ax.set_ylabel('Execution time (seconds)');ax.set_title('M5 Runtime Distribution by Algorithm and Board Size');ax.grid(axis='y',alpha=.3)
-    fig.tight_layout();fig.savefig(OUT/'m5_runtime_boxplot.png',dpi=180);plt.close(fig)
-    fig,ax=plt.subplots(figsize=(10,6))
+    fig.tight_layout()
+    fig.savefig(OUT / 'm5_runtime_boxplot.png', dpi=100)
+    plt.close(fig)
+    fig, ax = plt.subplots(figsize=(10, 6), dpi=100)
     algs=sorted({x['algorithm'] for x in summary})
     for alg in algs:
         pts=[x for x in summary if x['algorithm']==alg]
@@ -57,6 +63,8 @@ def main():
         high=[x['success_wilson95_high']-y for y,x in zip(ys,pts)]
         ax.errorbar(xs,ys,yerr=[low,high],marker='o',capsize=3,label=alg)
     ax.set_ylim(-.05,1.05);ax.set_xlabel('Board size (n × n)');ax.set_ylabel('Success rate');ax.set_title('Success Rate with 95% Wilson Intervals');ax.grid(True,alpha=.3);ax.legend(fontsize=8)
-    fig.tight_layout();fig.savefig(OUT/'m5_success_wilson_intervals.png',dpi=180);plt.close(fig)
+    fig.tight_layout()
+    fig.savefig(OUT / 'm5_success_wilson_intervals.png', dpi=100)
+    plt.close(fig)
     print(f'Wrote {dest}, runtime boxplot, and success interval plot')
 if __name__=='__main__':main()
