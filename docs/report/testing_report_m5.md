@@ -6,10 +6,11 @@ M5 quality checks cover:
 
 - Board utilities and tour validation.
 - Backtracking algorithm testing.
-- GA and MA integration contracts.
+- Genetic Algorithm (GA) and Memetic Algorithm (MA) integration contracts.
 - Benchmark data validation.
 - Notebook structure and execution.
 - Generated experiment results and analysis files.
+- Extended statistical analysis and visualization.
 
 ## 2. Execution Environment
 
@@ -30,7 +31,7 @@ py -3.11 -m pytest -q
 
 ### Test Results
 
-**40 tests passed, with 18 subtests passed.**
+**84 tests passed, with 18 subtests passed.**
 
 No test failures were reported.
 
@@ -46,19 +47,39 @@ py -3.11 experiments/run_m5_benchmarks.py --board-sizes 5 --trials 1 --populatio
 
 The smoke test was executed successfully to verify that the benchmark pipeline could run and export results.
 
+### Full Benchmark Configuration
+
+The standardized benchmark configuration was:
+
+- Board sizes: 5, 6, and 8.
+- Trials per algorithm and board size: 20.
+- GA population size: 100.
+- GA generations: 500.
+- Starting position: (0, 0).
+- Algorithms: Plain Backtracking, Warnsdorff Backtracking, GA, and MA.
+
+Plain Backtracking was evaluated only on board sizes 5 and 6, while Warnsdorff Backtracking, GA, and MA were evaluated on all three board sizes.
+
 ### Full Benchmark Command
 
 ```bash
-py -3.11 experiments/run_m5_benchmarks.py --board-sizes 5 6 8 10 12 16 --trials 3 --population-size 50 --generations 200
+py -3.11 experiments/run_m5_benchmarks.py
 ```
 
-The full benchmark generated **60 experiment records** covering the three algorithms (Backtracking in its plain and Warnsdorff variants, GA and MA) and the tested board sizes.
+The full benchmark generated **220 experiment records**, distributed as follows:
+
+- Plain Backtracking: 40 records.
+- Warnsdorff Backtracking: 60 records.
+- Genetic Algorithm (GA): 60 records.
+- Memetic Algorithm (MA): 60 records.
 
 The results were exported to:
 
 `experiments/results/m5_algorithm_benchmark.csv`
 
-The analysis script was also executed successfully:
+### Standard Analysis
+
+The analysis script was executed successfully:
 
 ```bash
 py -3.11 experiments/analyze_m5_results.py
@@ -67,6 +88,28 @@ py -3.11 experiments/analyze_m5_results.py
 It generated:
 
 `experiments/results/m5_summary.csv`
+
+The script also generated the following visualizations:
+
+- `m5_success_rate.png`
+- `m5_execution_time.png`
+- `m5_mean_coverage.png`
+
+### Extended Statistical Analysis
+
+The extended analysis script was executed successfully:
+
+```bash
+py -3.11 experiments/m5_extended_analysis.py
+```
+
+It generated:
+
+- `m5_extended_summary.csv`
+- `m5_runtime_boxplot.png`
+- `m5_success_wilson_intervals.png`
+
+The extended summary includes descriptive statistics such as mean, median, standard deviation, minimum and maximum execution time, mean iterations or generations, mean coverage, and 95% Wilson confidence intervals for success rates.
 
 ## 5. Notebook Validation
 
@@ -80,15 +123,29 @@ The notebooks generated summary data and visualization files, including executio
 
 ## 6. Generated Artifacts
 
-The following outputs were verified in `experiments/results/`:
+The following outputs were verified or generated in `experiments/results/`:
+
+### Benchmark and Summary Data
 
 - `m1_backtracking_raw.csv`
 - `m5_algorithm_benchmark.csv`
 - `m5_summary.csv`
+- `m5_extended_summary.csv`
 - `m5_notebook_summary.csv`
+
+### Standard Analysis Charts
+
 - `m5_execution_time.png`
 - `m5_success_rate.png`
 - `m5_mean_coverage.png`
+
+### Extended Analysis Charts
+
+- `m5_runtime_boxplot.png`
+- `m5_success_wilson_intervals.png`
+
+### Notebook Charts
+
 - `notebook_execution_time.png`
 - `notebook_success_rate.png`
 - `notebook_coverage.png`
@@ -99,12 +156,16 @@ The following outputs were verified in `experiments/results/`:
 - Placeholder implementations are not accepted as valid benchmark results.
 - GA and MA iterations represent generations, not search-node counts.
 - Backtracking iterations represent node expansions according to the current implementation.
-- Benchmark results are based on three trials per algorithm and board size.
+- The standardized benchmark uses 20 trials per algorithm and board size.
+- Plain Backtracking is evaluated only on board sizes 5 and 6 in the standardized benchmark.
+- The extended analysis calculates 95% Wilson confidence intervals for success rates.
 
 ## 8. Conclusion
 
 M5 testing and benchmarking tasks were executed successfully.
 
-All 40 automated tests passed, along with 18 subtests. The full benchmark generated 60 records, the analysis script produced the summary CSV, and all three notebooks executed successfully.
+All 84 automated tests passed, along with 18 subtests. The standardized benchmark generated 220 experiment records using a consistent configuration of 20 trials, a population size of 100, and 500 generations for the evolutionary algorithms.
 
-The generated reports, CSV files, and visualizations provide the experimental evidence needed for the project's performance evaluation.
+The standard and extended analysis scripts executed successfully and generated their corresponding summary CSV files and visualizations. All three notebooks were also executed successfully.
+
+These results provide experimental data, statistical summaries, and visual evidence for evaluating the performance of the implemented algorithms.

@@ -29,6 +29,7 @@ From the repository root:
 ```bash
 python experiments/run_m5_benchmarks.py
 python experiments/analyze_m5_results.py
+python experiments/m5_extended_analysis.py
 ```
 
 For a short smoke run:
@@ -40,5 +41,12 @@ python experiments/run_m5_benchmarks.py --board-sizes 5 --trials 1 --population-
 The runner writes `experiments/results/m5_algorithm_benchmark.csv`; the analyzer writes `m5_summary.csv` and comparison charts in the same results folder.
 
 
-## Additional experimental controls
-The notebook design includes three start positions for each selected board size. The benchmark runner's current CLI accepts one start square per invocation; run it separately for each start position and preserve distinct output files or aggregate the resulting CSVs after collection. Do not combine runs with different configurations without retaining `start_position` and `random_seed`.
+## Additional Experimental Controls
+
+The notebook experiment design may explore three starting positions for each selected board size.
+
+However, the final standardized benchmark uses a single starting position, (0, 0), for all runs to ensure consistent comparisons across algorithms.
+
+The benchmark runner accepts one start square per invocation. Additional experiments using different starting positions should be stored separately or aggregated while preserving the `start_position` and `random_seed` fields.
+
+Results from different configurations must not be combined without recording their experimental settings.

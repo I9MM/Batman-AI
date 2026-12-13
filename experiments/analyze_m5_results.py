@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse
 import csv
-import math
+import statistics
 from collections import defaultdict
 from pathlib import Path
 
@@ -26,7 +26,7 @@ def analyze(source: Path = SOURCE) -> dict:
         coverage = [float(x["coverage_percentage"]) for x in items]
         iterations = [int(x["iterations"]) for x in items]
         mean_time = sum(times) / len(times)
-        std_time = math.sqrt(sum((v - mean_time) ** 2 for v in times) / len(times))
+        std_time = statistics.stdev(times) if len(times) > 1 else 0.0
         summary.append({
             "algorithm": algorithm, "board_size": n, "runs": len(items),
             "success_rate": sum(successes) / len(successes),
