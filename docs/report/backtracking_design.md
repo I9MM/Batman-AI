@@ -1,6 +1,6 @@
 # Backtracking and Warnsdorff Heuristic: Design & Specification
 
-**Author:** Member 1 (Backtracking Lead)  
+**Author:** Member 1 (Team Leader & Backtracking Lead)  
 **Module:** `src/backtracking.py`, `src/board.py`, `src/result.py`
 
 ---
@@ -35,7 +35,7 @@ Sort candidates in ascending order of $\deg(nr, nc)$.
 When multiple candidates have equal minimum degree:
 1. **Distance from Center:** We prefer squares furthest from the board center $((n-1)/2, (n-1)/2)$. Outer squares have naturally fewer connections and will become isolated if neglected.
    $$\text{dist}^2(r, c) = (r - (n-1)/2)^2 + (c - (n-1)/2)^2$$
-2. **Secondary Degree (Pohl's Heuristic):** Sum of the degrees of the candidate's onward neighbors.
+2. **Secondary Degree (Pohl's Heuristic):** Sum of the degrees of the candidate's onward neighbors. This refinement is based on the seminal work of Ira Pohl [5], who introduced this multi-level approach to solve the limitations of simple greedy heuristic search.
 
 ---
 
