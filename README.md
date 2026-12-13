@@ -1,4 +1,4 @@
-# Batman AI — Knight's Tour Solver
+# Batman AI - Knight's Tour Solver
 
 AI course project (AI310 / CS361) for solving and visualizing the **Knight's Tour** problem on an `n x n` chessboard using three different approaches: Backtracking, a Genetic Algorithm, and a Memetic Algorithm.
 
@@ -7,7 +7,7 @@ You can run everything from the terminal or through the desktop GUI (built with 
 ## What's Implemented
 
 1. **Backtracking (`src/backtracking.py`)**
-   - Plain DFS (mostly here as a baseline—gets slow fast past 6x6).
+   - Plain DFS (mostly here as a baseline-gets slow fast past 6x6).
    - Warnsdorff's heuristic with three tie-breaking options: `distance_from_center` (default), `secondary_degree`, or `none`.
    - Supports both open and closed tours, plus an iterative stack-based option (`--iterative`) so larger boards don't hit Python's recursion limit.
 
