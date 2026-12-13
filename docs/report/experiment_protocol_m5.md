@@ -6,16 +6,19 @@
 - Genetic Algorithm (GA)
 - Memetic Algorithm (MA)
 
-## Default configuration
-- Board sizes: 5, 6, and 8
-- Start square: (0, 0)
-- Runs per algorithm and board size: 20
-- Random seed for run `k` on board `n`: `42000 + 100*n + k`
-- GA/MA population size: 100
-- GA/MA generation limit: 500
-- Backtracking timeout: 10 seconds; node limit: 1,000,000. Plain Backtracking is included only for n <= 6.
+## Default configuration (CLI) vs. Executed Report Benchmark
+- **Script CLI defaults (`run_m5_benchmarks.py`):**
+  - Board sizes: 5, 6, and 8 | Runs: 20 | GA/MA population: 100, generations: 500.
+- **Executed Report Benchmark (`m5_algorithm_benchmark.csv` / Table 6 in Final Report):**
+  - Board sizes: 5, 6, 8, 10, 12, and 16 (Plain Backtracking limited to n <= 6)
+  - Start square: (0, 0)
+  - Runs per algorithm and board size: 3 (pilot comparison; parameter studies use 5 seeds)
+  - Random seed for run `k` on board `n`: `42000 + 100*n + k`
+  - GA/MA population size: 50 | GA/MA generation limit: 200
+  - Backtracking timeout: 10 seconds; node limit: 1,000,000.
 
-The default stochastic experiment is intentionally limited to board sizes 5, 6, and 8 so that the full run is practical with the current GA/MA implementation. Additional sizes can be passed explicitly after a pilot run.
+The CLI defaults target intensive runs on small boards (5, 6, 8), whereas the 60-run report dataset uses `pop=50, gen=200, trials=3` so that board sizes up to 16x16 can be evaluated practically under equal conditions.
+
 
 ## Recorded metrics
 Algorithm, board size, start square, seed, run ID, success, independent tour validity, execution time, iterations, nodes expanded (Backtracking only), generations (GA/MA), final fitness, best fitness, visited count, coverage percentage, and solver message.
