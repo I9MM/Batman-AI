@@ -39,7 +39,7 @@ def check_tour_feasibility(n: int, start: Optional[Tuple[int, int]] = None, clos
     1. n = 1: Trivial tour for open; impossible for closed.
     2. n in {2, 3, 4}: No knight's tour exists (Euler / Schwenk).
     3. Closed tour on odd n: Impossible (bipartite graph with odd vertex count has no Hamiltonian cycle).
-    4. n = 5: Open tour exists only if start square has the same parity as corners ((r + c) % 2 == 0).
+    4. Odd n >= 5: Open tour exists only if start square has the same parity as corners ((r + c) % 2 == 0).
     5. Even n >= 6: Closed and open tours exist for all starting squares.
     """
     if n <= 0:
@@ -63,10 +63,10 @@ def check_tour_feasibility(n: int, start: Optional[Tuple[int, int]] = None, clos
             return False, f"Closed knight's tour is impossible for odd board size n={n} (bipartite parity constraint)."
         return True, f"Closed tour is feasible for even size n={n}."
 
-    if n == 5 and start is not None:
+    if n % 2 != 0 and start is not None:
         r, c = start
         if (r + c) % 2 != 0:
-            return False, f"For 5x5 board, open tour is impossible from square ({r}, {c}) due to color parity."
+            return False, f"For odd {n}x{n} board, open tour is impossible from square ({r}, {c}) due to color parity."
 
     return True, f"Tour is feasible for board size n={n}."
 

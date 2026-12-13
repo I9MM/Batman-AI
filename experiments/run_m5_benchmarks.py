@@ -124,7 +124,7 @@ def run_benchmarks(board_sizes: list[int], trials: int, start: tuple[int, int],
     return records
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board-sizes", nargs="+", type=int, default=[5, 6, 8])
     parser.add_argument("--trials", type=int, default=20)
@@ -132,7 +132,7 @@ def main() -> None:
     parser.add_argument("--population-size", type=int, default=100)
     parser.add_argument("--generations", type=int, default=500)
     parser.add_argument("--output", type=Path, default=OUTPUT)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.trials < 1 or args.population_size < 2 or args.generations < 1:
         parser.error("trials/generations must be positive and population-size must be at least 2")
     run_benchmarks(args.board_sizes, args.trials, tuple(args.start), args.population_size, args.generations, args.output)

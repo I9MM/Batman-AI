@@ -348,7 +348,7 @@ class KnightsTourApp(ctk.CTk):
                     "tournament",
                 )
 
-            # Bug 7 Fix: Using 'one_point' instead of 'single_point'
+            
             self._add_param_menu(
                 "crossover_type",
                 "Crossover:",

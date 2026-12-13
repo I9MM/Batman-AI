@@ -35,8 +35,10 @@ class MemeticAlgorithmSolver:
         self.generations = generations
         self.crossover_rate = crossover_rate
         self.mutation_rate = mutation_rate
-        self.tournament_size = min(tournament_size, population_size)
-        self.elitism_count = min(elitism_count, population_size)
+        if population_size < 2:
+            raise ValueError(f"population_size must be at least 2, got {population_size}")
+        self.tournament_size = max(1, min(tournament_size, population_size))
+        self.elitism_count = max(0, min(elitism_count, population_size))
         self.local_search_budget = local_search_budget
         self.skip_invalid = skip_invalid
         self.selection = selection.lower()
@@ -141,6 +143,7 @@ class MemeticAlgorithmSolver:
                 (ch[:], fit) for ch, fit in scored_pop[: self.elitism_count]
             ]
 
+            found_solution = False
             while len(new_scored_pop) < self.population_size:
                 p1 = self._select_parent(scored_pop, ranked_chroms)
                 p2 = self._select_parent(scored_pop, ranked_chroms)
@@ -172,9 +175,14 @@ class MemeticAlgorithmSolver:
                 else:
                     new_scored_pop.append((child, learned_fit))
 
-            scored_pop = new_scored_pop
+                if learned_fit == target:
+                    found_solution = True
+                    break
 
-        # Bug 9 Fix: Update the final generation's best fitness
+            scored_pop = new_scored_pop
+            if found_solution:
+                break
+
         if best_fit_overall > (fitness_history[-1] if fitness_history else -1):
             if fitness_history:
                 fitness_history[-1] = best_fit_overall
