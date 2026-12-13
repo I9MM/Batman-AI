@@ -1,146 +1,121 @@
-# Knight's Tour Problem Solver (Batman AI)
+# Batman AI — Knight's Tour Solver
 
-An interactive, high-performance Python application designed to solve and visualize the **Knight's Tour Problem** on arbitrary $n \times n$ chessboards. The system implements and empirically evaluates three core artificial intelligence approaches:
-1. **Backtracking Search** (Plain DFS and Heuristic-guided DFS via **Warnsdorff's Algorithm** with distance-from-center tie-breaking).
-2. **Genetic Algorithm (GA)** (Evolutionary permutation/move-sequence search with tournament selection, single-point crossover, and elitism).
-3. **Memetic Algorithm (MA)** (Hybrid evolutionary optimization combining GA exploration with Warnsdorff-guided local repair).
+AI course project (AI310 / CS361) for solving and visualizing the **Knight's Tour** problem on an `n x n` chessboard using three different approaches: Backtracking, a Genetic Algorithm, and a Memetic Algorithm.
 
----
+You can run everything from the terminal or through the desktop GUI (built with CustomTkinter and Matplotlib).
 
-## 1. Mathematical Background & Existence Conditions
+## What's Implemented
 
-The Knight's Tour is equivalent to finding a Hamiltonian path (or Hamiltonian cycle for closed tours) on the knight's move graph:
-- **$n = 1$:** Trivial open and closed tour of length 1.
-- **$n \in \{2, 3, 4\}$:** Mathematically proven to have **no** knight's tour (Euler; Schwenk 1991).
-- **Odd $n$ (Closed Tours):** A closed tour requires a bipartite graph to have an even number of vertices. Since $n^2$ is odd, no closed tour exists on any odd $n \times n$ chessboard.
-- **$n = 5$ (Open Tours):** An open tour exists if and only if the starting square shares the color parity of the board corners ($(r + c) \pmod 2 = 0$).
-- **Even $n \ge 6$:** Both open and closed tours exist for all starting squares (Schwenk's Theorem).
+1. **Backtracking (`src/backtracking.py`)**
+   - Plain DFS (mostly here as a baseline—gets slow fast past 6x6).
+   - Warnsdorff's heuristic with three tie-breaking options: `distance_from_center` (default), `secondary_degree`, or `none`.
+   - Supports both open and closed tours, plus an iterative stack-based option (`--iterative`) so larger boards don't hit Python's recursion limit.
 
-The system validates all inputs against these mathematical invariants before initiating any search.
+2. **Genetic Algorithm (`src/ga.py`)**
+   - Each chromosome is a list of `n^2 - 1` move indices (`0..7`), decoded step by step from the start square.
+   - Uses two-point crossover by default (one-point is also supported), tournament or top-pool selection, single-gene mutation, and elitism.
 
----
+3. **Memetic Algorithm (`src/ma.py`, `src/local_search.py`)**
+   - Built on top of the same GA encoding so we can directly compare the effect of local search.
+   - Applies local improvement to each child using either Warnsdorff-guided `repair` (default), `hill_climbing`, or `both`, with `lamarckian` or `baldwinian` learning.
+   - Also supports roulette selection so we could reproduce the Al-Gharaibeh et al. (2007) baseline settings.
 
-## 2. Team Structure & Module Ownership
+4. **GUI (`src/gui/`)**
+   - Pick board size (up to 20x20 in the GUI), click any square to set the start position, tweak solver parameters, and animate the tour with Play/Pause, Step, Reset, and a speed slider.
+   - Includes a live **Convergence Plot** tab for GA/MA and a **Compare All** tab to run Backtracking, GA, and MA side by side.
 
-| Member | Role | Ownership & Deliverables |
-| :--- | :--- | :--- |
-| **Member 1** | **Team Leader & Backtracking Lead** | Core board utilities (`board.py`), Result container (`result.py`), Backtracking solver (`backtracking.py`), repo setup, integration. |
-| **Member 2** | **GA Lead** | Chromosome encoding, fitness evaluation, evolutionary operators, GA engine (`ga.py`). |
-| **Member 3** | **MA Lead** | Local search repair strategies (`local_search.py`), Memetic Algorithm engine (`ma.py`). |
-| **Member 4** | **GUI & Visualisation Lead** | Interactive Tkinter visualizer, asynchronous worker threading, canvas animation (`gui/app.py`). |
-| **Member 5** | **Experiments & QA Lead** | Unit test suite (`tests/`), benchmark script (`experiments/benchmark.py`), CSV/plot generation. |
-| **Member 6** | **Documentation & Research Lead** | Literature review assembly, technical reports (`docs/`), UML/flowchart specifications. |
+## Feasibility Rules
 
----
+Before starting any search, `src/board.py` filters out impossible setups:
+- `n = 1`: trivial open tour only (no closed tour).
+- `n = 2, 3, 4`: no knight's tour exists.
+- Odd `n`: closed tours are impossible. For odd `n >= 5`, an open tour only exists if the start square has `(row + col) % 2 == 0`.
+- Even `n >= 6`: open and closed tours exist from any starting square.
 
-## 3. Project Structure
+## Setup
 
-```text
-Batman-AI/
-├── .github/
-│   └── pull_request_template.md  # Standardized PR template for collaboration
-├── docs/
-│   ├── literature_review_m1..m6.md # One paper review per team member
-│   ├── report/                   # Final report (PDF/DOCX), design docs, QA and results
-│   └── diagrams/                 # UML diagrams and flowcharts (PDF)
-├── experiments/
-│   ├── benchmark.py              # Automated empirical evaluation suite
-│   └── results/                  # Generated CSVs and comparison figures
-├── src/
-│   ├── __init__.py
-│   ├── board.py                  # Moves, board bounds, mathematical validation
-│   ├── result.py                 # Common Result dataclass
-│   ├── backtracking.py           # Warnsdorff and plain backtracking solvers
-│   ├── ga.py                     # Genetic Algorithm implementation
-│   ├── local_search.py           # Warnsdorff repair and local search operators
-│   ├── ma.py                     # Memetic Algorithm implementation
-│   └── gui/
-│       ├── __init__.py
-│       └── app.py                # Tkinter graphical interface
-├── tests/
-│   ├── test_board.py             # Validation and board logic unit tests
-│   └── test_backtracking.py      # Backtracking and heuristic unit tests
-├── .gitignore
-├── main.py                       # Unified CLI and application runner
-├── README.md
-└── requirements.txt
-```
-
----
-
-## 4. Installation & Setup
-
-Ensure Python 3.10+ is installed on your system.
+Needs Python 3.10+.
 
 ```bash
-# Clone the repository
-git clone https://github.com/I9MM/Batman-AI.git
+git clone [https://github.com/I9MM/Batman-AI.git](https://github.com/I9MM/Batman-AI.git)
 cd Batman-AI
-
-# Install dependencies
 pip install -r requirements.txt
 ```
 
----
+## Running the Project
 
-## 5. Usage Guide
-
-### Command-Line Interface (CLI)
-Solve an $8 \times 8$ board starting from corner `(0, 0)` using Warnsdorff's heuristic:
-```bash
-python main.py -n 8 --algo warnsdorff
-```
-
-Specify a custom start square and tie-breaking strategy:
-```bash
-python main.py -n 10 --start 3,4 --algo warnsdorff --tie-breaker distance_from_center
-```
-
-Run stack-based iterative DFS (avoiding deep recursion limits on large boards):
-```bash
-python main.py -n 16 --algo warnsdorff --iterative
-```
-
-Run Genetic Algorithm or Memetic Algorithm:
-```bash
-python main.py -n 6 --algo ma
-```
-
-### Launch Interactive GUI
-Run the visualizer to select board size, choose algorithms, and watch step-by-step path animations in real time:
+Launch the GUI:
 ```bash
 python main.py --gui
 ```
 
-### Run Unit Tests
-Execute the automated test suite covering all validators, heuristics, and mathematical parity constraints:
+Run from the CLI:
 ```bash
-python main.py --test
-# Or directly via unittest:
-python -m unittest discover -s tests -v
+# Warnsdorff backtracking on 8x8 from (0, 0)
+python main.py -n 8 --algo warnsdorff
+
+# Closed tour on 10x10 starting from (3, 4)
+python main.py -n 10 --start 3,4 --algo warnsdorff --closed
+
+# Larger board using iterative DFS
+python main.py -n 16 --algo warnsdorff --iterative
+
+# Genetic / Memetic Algorithm
+python main.py -n 8 --algo ga
+python main.py -n 8 --algo ma
 ```
 
-### Run Benchmark Experiments
-Collect comparative performance metrics across board sizes and export CSV data and plots to `experiments/results/`:
+Run tests and benchmarks:
 ```bash
+python main.py --test
 python main.py --benchmark
 ```
 
----
+## Quick Benchmark Overview
 
-## 6. Empirical Performance Summary
+Sample open-tour results starting from `(0, 0)` (exact times depend on the machine; full CSVs and parameter studies are in `experiments/results/`):
 
-Sample benchmark results obtained across algorithms on standard hardware:
+| Algorithm | Board | Success | Avg. Time | Nodes / Generations |
+| :--- | :---: | :---: | :---: | :---: |
+| Warnsdorff Backtracking | 5x5 | 100% | ~0.0004 s | 25 nodes |
+| Plain Backtracking | 5x5 | 100% | ~0.018 s | 5,010 nodes |
+| Warnsdorff Backtracking | 6x6 | 100% | ~0.0005 s | 36 nodes |
+| Plain Backtracking | 6x6 | 100% | ~0.79 s | 183,635 nodes |
+| Warnsdorff Backtracking | 8x8 | 100% | ~0.001 s | 64 nodes |
+| Genetic Algorithm (GA) | 8x8 | 0% | ~0.59 s | 200 gen (~62% coverage) |
+| Memetic Algorithm (MA) | 8x8 | 100% | ~0.04 s | 2–5 gen |
+| Warnsdorff Backtracking | 16x16 | 100% | ~0.003 s | 256 nodes |
+| Warnsdorff Backtracking | 20x20 | 100% | ~0.004 s | 400 nodes |
 
-| Algorithm | Board Size ($n$) | Success | Avg. Execution Time | Nodes / Iterations |
-| :--- | :--- | :--- | :--- | :--- |
-| **Warnsdorff Backtracking** | $5 \times 5$ | **100%** | $0.00015\text{ s}$ | $24$ |
-| **Plain Backtracking** | $5 \times 5$ | **100%** | $0.00800\text{ s}$ | $5,009$ |
-| **Warnsdorff Backtracking** | $6 \times 6$ | **100%** | $0.00022\text{ s}$ | $35$ |
-| **Plain Backtracking** | $6 \times 6$ | **100%** | $0.29000\text{ s}$ | $183,634$ |
-| **Warnsdorff Backtracking** | $8 \times 8$ | **100%** | $0.00045\text{ s}$ | $63$ |
-| **Memetic Algorithm (MA)** | $8 \times 8$ | **100%** | $0.01300\text{ s}$ | $3\text{ gen}$ |
-| **Warnsdorff Backtracking** | $16 \times 16$ | **100%** | $0.00220\text{ s}$ | $255$ |
-| **Warnsdorff Backtracking** | $20 \times 20$ | **100%** | $0.00390\text{ s}$ | $399$ |
+In short: Warnsdorff backtracking solves every feasible board we tested in milliseconds without backtracking, pure GA plateaus on partial paths because random crossover breaks valid move prefixes, and adding Lamarckian Warnsdorff repair (MA) solves up to 8x8 consistently (and up to 12x12 with a larger repair budget).
 
-Warnsdorff's algorithm with distance-from-center tie-breaking exhibits near-linear $O(n^2)$ time with zero backtracks on standard board sizes, avoiding the exponential $O(8^{n^2})$ state explosion observed in plain search.
+## Repo Layout
+
+```text
+Batman-AI/
+├── main.py               # CLI entry point (--gui, --test, --benchmark)
+├── requirements.txt
+├── src/
+│   ├── board.py          # Move definitions, feasibility checks, tour validation
+│   ├── result.py         # Shared Result dataclass
+│   ├── backtracking.py   # Plain & Warnsdorff backtracking
+│   ├── ga.py             # Genetic Algorithm
+│   ├── local_search.py   # Warnsdorff repair & hill climbing
+│   ├── ma.py             # Memetic Algorithm
+│   └── gui/              # CustomTkinter app, board canvas, plots, compare tab, validator
+├── experiments/          # Benchmark, convergence, and parameter-study scripts + results/
+├── notebooks/            # Experiment design, data collection, and analysis notebooks
+├── tests/                # pytest & unittest test suite
+└── docs/                 # Literature reviews, UML/flowcharts, and final report
+```
+
+## Team
+
+| Member | Role | Main Work |
+| :--- | :--- | :--- |
+| Member 1 | Team Leader & Backtracking | `board.py`, `result.py`, `backtracking.py`, `main.py`, repo integration |
+| Member 2 | GA Lead | `ga.py`, GA operators & unit tests |
+| Member 3 | MA Lead | `local_search.py`, `ma.py`, MA design & baseline comparison |
+| Member 4 | GUI & Visualization | `src/gui/` (window, canvas animation, plots, Compare All, validator) |
+| Member 5 | Experiments & QA | `experiments/`, `notebooks/`, `tests/`, QA & result analysis |
+| Member 6 | Docs & Research | Literature review assembly, UML/flowcharts, final report, README |

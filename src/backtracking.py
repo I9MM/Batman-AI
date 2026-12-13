@@ -102,10 +102,13 @@ class BacktrackingSolver:
             if 0 <= nr < n and 0 <= nc < n and not visited[nr][nc]:
                 candidates.append((nr, nc))
 
+        if not candidates or self.mode == "plain": 
+            return candidates
+
         total_squares = n * n
         is_last_step = (step == total_squares - 1)
 
-        if self.closed and candidates:
+        if self.closed:  
             sr, sc = start_square
             if is_last_step:
                 candidates = [m for m in candidates if is_knight_move(m[0], m[1], sr, sc)]
@@ -125,7 +128,7 @@ class BacktrackingSolver:
                         if not self._strands_neighbor(curr_r, curr_c, m, n, visited)
                     ]
 
-        if not candidates or self.mode == "plain":
+        if not candidates:  
             return candidates
 
         scored_candidates = []
@@ -210,7 +213,7 @@ class BacktrackingSolver:
         if required_recursion_depth > prev_recursion_limit:
             sys.setrecursionlimit(required_recursion_depth)
 
-        if self.closed:
+        if self.closed and self.mode != "plain":
             anchors = [start] + sorted(
                 ((r, c) for r in range(n) for c in range(n) if (r, c) != start),
                 key=lambda sq: (min(sq[0], n - 1 - sq[0]) + min(sq[1], n - 1 - sq[1]) == 0, sq),

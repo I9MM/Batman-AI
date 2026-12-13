@@ -42,7 +42,7 @@ def parse_arguments() -> argparse.Namespace:
         choices=["distance_from_center", "secondary_degree", "none"],
         help="Tie-breaking heuristic for Warnsdorff algorithm",
     )
-    parser.add_argument("--timeout", type=float, default=10.0, help="Search timeout in seconds")
+    parser.add_argument("--timeout",type=float,default=10.0,help="Search timeout in seconds (Backtracking only)")
     parser.add_argument("--gui", action="store_true", help="Launch interactive graphical interface")
     parser.add_argument("--benchmark", action="store_true", help="Run comparative benchmark suite")
     parser.add_argument("--test", action="store_true", help="Run full project test suite")
@@ -65,14 +65,13 @@ def main() -> None:
     if args.benchmark:
         try:
             from experiments.run_m5_benchmarks import main as run_benchmarks
-            run_benchmarks()
+            run_benchmarks([])
         except ImportError:
             from experiments.benchmark import run_benchmark
             run_benchmark()
         return
 
     if args.test:
-        # Bug 8 Fix: Run the complete test suite including pytest-style tests
         try:
             import pytest
             sys.exit(pytest.main(["tests", "-v"]))
@@ -94,6 +93,9 @@ def main() -> None:
     if args.closed and args.algo in ("ga", "ma"):
         print("--closed is only supported by the backtracking algorithms (warnsdorff, plain).")
         sys.exit(1)
+        
+    if args.algo in ("ga", "ma") and args.timeout != 10.0:
+        print("Note: --timeout applies to Backtracking only; GA/MA stop at their generation limit.")
 
     print("=" * 60)
     print(f"Knight's Tour Solver | Board: {args.size}x{args.size} | Start: {start_coord}")
