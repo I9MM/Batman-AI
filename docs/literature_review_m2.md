@@ -1,6 +1,6 @@
 # Member 2 Literature Review: Genetic Algorithm Representations and Operators
 
-**Student:** Member 2, [Name] (GA Lead)  
+**Student:** Member 2, Sara Mohamed Abdelhakim Nour El-Din Ismail  (GA Lead)  
 **Assigned Topic:** Chromosome encoding, genetic operators and repair for permutation/path problems  
 **Paper Reviewed:**  
 P. Larrañaga, C. M. H. Kuijpers, R. H. Murga, I. Inza and S. Dizdarevic, "Genetic Algorithms for the Travelling Salesman Problem: A Review of Representations and Operators," *Artificial Intelligence Review*, vol. 13, pp. 129–170, 1999.

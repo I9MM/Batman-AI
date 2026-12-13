@@ -1,6 +1,6 @@
 # Member 3 Literature Review: Memetic Algorithms for the Knight's Tour Problem
 
-**Student:** Member 3, Duaa Amer (MA Lead)  
+**Student:** Member 3, Doaa Amer (MA Lead)  
 **Assigned Topic:** Memetic Algorithm (Hybrid GA + Local Search) for Knight's Tour  
 **Primary Paper Reviewed:**  
 J. Al-Gharaibeh, Z. Qawagneh, and H. Al-Zahawi, "Genetic Algorithms with Heuristic – Knight's Tour Problem," in *Proceedings of the International Conference on Genetic and Evolutionary Methods (GEM)*, 2007, pp. 177–181.

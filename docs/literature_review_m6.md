@@ -1,6 +1,6 @@
 # Member 6 Literature Review: A Divide-and-Conquer Algorithm for the Knight's Tour
 
-**Student:** Member 6, [Name] (Documentation & Research Lead)  
+**Student:** Member 6, Ziad Nasser Ali Mekky(Documentation & Research Lead)  
 **Assigned Topic:** Exact constructive algorithms and the theory of the Knight's Tour problem  
 **Paper Reviewed:**  
 I. Parberry, "An Efficient Algorithm for the Knight's Tour Problem," *Discrete Applied Mathematics*, vol. 73, no. 3, pp. 251–260, 1997.
