@@ -1,11 +1,8 @@
-"""Interactive chessboard canvas with step-by-step path animation."""
-
 import tkinter as tk
 from typing import Callable, List, Optional, Tuple
 
 
 class BoardCanvas(tk.Canvas):
-    """Canvas widget that renders an n x n chessboard and animates a knight's path."""
 
     LIGHT_SQUARE = "#EEEED2"
     DARK_SQUARE = "#769656"
@@ -49,13 +46,11 @@ class BoardCanvas(tk.Canvas):
         self.bind("<Button-1>", self._on_click)
 
     def _square_center(self, r: int, c: int) -> Tuple[float, float]:
-        """Return the pixel center (x, y) of square (r, c)."""
         cx = self._offset_x + (c + 0.5) * self._cell_size
         cy = self._offset_y + (r + 0.5) * self._cell_size
         return cx, cy
 
     def set_board_size(self, n: int) -> None:
-        """Update board dimensions, clear any active path, and redraw."""
         self.board_size = n
         self.path = []
         self.current_step = -1
@@ -66,7 +61,6 @@ class BoardCanvas(tk.Canvas):
         self.draw_board()
 
     def set_start_square(self, row: int, col: int) -> None:
-        """Update the highlighted start square, clear path, and redraw."""
         if 0 <= row < self.board_size and 0 <= col < self.board_size:
             self.start_square = (row, col)
             self.path = []
@@ -75,7 +69,6 @@ class BoardCanvas(tk.Canvas):
             self.draw_board()
 
     def set_path(self, path: List[Tuple[int, int]], closed: bool = False) -> None:
-        """Load a tour path and reset animation to the first square (index 0)."""
         self.path = list(path)
         self.current_step = 0 if self.path else -1
         self.is_closed = closed
@@ -84,14 +77,12 @@ class BoardCanvas(tk.Canvas):
         self.draw_board()
 
     def set_step(self, step_index: int) -> None:
-        """Display the path up to step_index (0-based)."""
         if not self.path:
             return
         self.current_step = max(0, min(step_index, len(self.path) - 1))
         self.draw_board()
 
     def clear_path(self) -> None:
-        """Remove the current path and keep only the start square."""
         self.path = []
         self.current_step = -1
         self.draw_board()
@@ -100,7 +91,6 @@ class BoardCanvas(tk.Canvas):
         self.draw_board()
 
     def _on_click(self, event: tk.Event) -> None:
-        """Convert pixel coordinates (x, y) into board coordinates (row, col)."""
         if not self.interaction_enabled or self._cell_size <= 0:
             return
 
@@ -116,7 +106,6 @@ class BoardCanvas(tk.Canvas):
                 self.on_square_select(row, col)
 
     def draw_board(self) -> None:
-        """Render grid, visited tints, path lines, move numbers, and the knight."""
         self.delete("all")
 
         width = self.winfo_width()

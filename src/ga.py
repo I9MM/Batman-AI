@@ -1,8 +1,3 @@
-"""Genetic Algorithm (GA) solver for the Knight's Tour problem.
-
-Assigned to: Member 2 (GA Lead)
-"""
-
 import random
 import time
 from typing import Callable, List, Optional, Tuple
@@ -14,7 +9,6 @@ Chromosome = List[int]
 
 
 class GeneticAlgorithmSolver:
-    """Evolutionary search solver for the Knight's Tour."""
 
     def __init__(
         self,
@@ -46,15 +40,9 @@ class GeneticAlgorithmSolver:
             raise ValueError(f"Unknown crossover_type: {crossover_type!r}")
 
     def _random_chromosome(self, n: int) -> Chromosome:
-        """One random individual: n*n - 1 random moves."""
         return [random.randrange(8) for _ in range(n * n - 1)]
 
     def _decode(self, chrom: Chromosome, n: int, start: Tuple[int, int]) -> List[Tuple[int, int]]:
-        """Follow the genes on the board.
-
-        Invalid moves (off-board or revisits) are skipped when skip_invalid=True,
-        otherwise decoding stops at the first invalid move.
-        """
         r, c = start
         path = [(r, c)]
         visited = {(r, c)}
@@ -75,7 +63,6 @@ class GeneticAlgorithmSolver:
         return len(self._decode(chrom, n, start)) - 1
 
     def _select_parent(self, ranked: List[Chromosome]) -> Chromosome:
-        """Pick one parent. `ranked` is sorted best -> worst."""
         if self.selection == "tournament":
             k = min(self.tournament_size, len(ranked))
             picks = random.sample(range(len(ranked)), k)
@@ -84,7 +71,6 @@ class GeneticAlgorithmSolver:
         return random.choice(ranked[:pool_size])
 
     def _crossover(self, p1: Chromosome, p2: Chromosome) -> Chromosome:
-        """Single-point or two-point crossover (set by crossover_type)."""
         if len(p1) < 3:
             return p1[:]
         if self.crossover_type == "two_point":
@@ -94,7 +80,6 @@ class GeneticAlgorithmSolver:
         return p1[:a] + p2[a:]
 
     def _mutate(self, chrom: Chromosome) -> Chromosome:
-        """Change one random gene to a different move (no no-op)."""
         child = chrom[:]
         if not child:
             return child

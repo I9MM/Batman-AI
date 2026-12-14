@@ -1,8 +1,3 @@
-"""Main Graphical User Interface for the Knight's Tour Solver.
-
-Assigned to: Member 4 (GUI & Visualisation Lead)
-"""
-
 import os
 import queue
 import sys
@@ -34,7 +29,6 @@ ALGORITHMS = [
 
 
 class KnightsTourApp(ctk.CTk):
-    """Main application window for visualising Knight's Tour algorithms."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -68,7 +62,6 @@ class KnightsTourApp(ctk.CTk):
         self._build_layout()
 
     def _build_layout(self) -> None:
-        """Construct the scrollable sidebar controls and tabbed main area."""
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
 

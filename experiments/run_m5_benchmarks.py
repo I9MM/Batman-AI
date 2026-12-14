@@ -1,4 +1,3 @@
-"""Run reproducible M5 benchmarks for Backtracking, GA, and MA."""
 from __future__ import annotations
 
 import argparse

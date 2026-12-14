@@ -1,5 +1,3 @@
-"""Unit tests for the Genetic Algorithm (GA) solver."""
-
 import os
 import sys
 import pytest

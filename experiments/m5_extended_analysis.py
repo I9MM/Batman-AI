@@ -1,4 +1,3 @@
-"""Descriptive M5 statistics and additional plots for the benchmark CSV."""
 from pathlib import Path
 import argparse, csv, math, statistics
 from collections import defaultdict

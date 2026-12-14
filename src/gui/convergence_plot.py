@@ -1,5 +1,3 @@
-"""Embedded Matplotlib convergence plot widget for GA and MA solvers."""
-
 import customtkinter as ctk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
@@ -8,7 +6,6 @@ from src.result import Result
 
 
 class ConvergencePlot(ctk.CTkFrame):
-    """Widget displaying Fitness vs. Generation curve inside the GUI."""
 
     BG_COLOR = "#242424"
     AXES_BG = "#1B1B1B"
@@ -29,7 +26,6 @@ class ConvergencePlot(ctk.CTkFrame):
         self.show_empty()
 
     def _style_axes(self) -> None:
-        """Apply dark theme styling to the Matplotlib axes."""
         self.ax.set_facecolor(self.AXES_BG)
         self.ax.tick_params(colors=self.TEXT_COLOR, labelsize=9)
         for spine in self.ax.spines.values():
@@ -38,7 +34,6 @@ class ConvergencePlot(ctk.CTkFrame):
     def show_empty(
         self, message: str = "Run GA or MA to view the Fitness vs. Generation plot."
     ) -> None:
-        """Display a placeholder message when no evolutionary data is available."""
         self.ax.clear()
         self._style_axes()
         self.ax.text(
@@ -58,7 +53,6 @@ class ConvergencePlot(ctk.CTkFrame):
         self.canvas.draw()
 
     def update_plot(self, result: Result) -> None:
-        """Render the convergence curve from a solver Result object."""
         history = result.fitness_history
         if not history:
             self.show_empty(

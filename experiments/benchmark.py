@@ -1,9 +1,3 @@
-"""Benchmark evaluation script for Backtracking search on the Knight's Tour.
-
-Owned by Member 1 (Task 9.3: Data Set 1 - Plain vs Warnsdorff).
-Benchmarking of GA and MA to be integrated by Member 5.
-"""
-
 import os
 import sys
 import csv

@@ -1,10 +1,3 @@
-"""Backtracking Search Algorithm for the Knight's Tour problem.
-
-Implements plain Depth-First Search (DFS) and heuristic-guided DFS using
-Warnsdorff's algorithm with configurable tie-breaking strategies. Includes
-iteration/recursion guards, execution timeout, and closed-tour enforcement.
-"""
-
 import sys
 import time
 from typing import List, Tuple, Optional, Callable
@@ -18,7 +11,6 @@ from src.board import (
 from src.result import Result
 
 class BacktrackingSolver:
-    """Solves the Knight's Tour problem using backtracking and Warnsdorff's heuristic."""
 
     ANCHOR_BUDGET_FACTOR = 5
 
@@ -49,7 +41,6 @@ class BacktrackingSolver:
         self._track_best = True
 
     def _degree(self, r: int, c: int, n: int, visited: List[List[bool]]) -> int:
-        """Count unvisited legal knight moves from square (r, c)."""
         count = 0
         for dr, dc in KNIGHT_MOVES:
             nr, nc = r + dr, c + dc
@@ -58,7 +49,6 @@ class BacktrackingSolver:
         return count
 
     def _secondary_degree(self, r: int, c: int, n: int, visited: List[List[bool]]) -> int:
-        """Sum of onward degrees of all unvisited neighbors (Pohl's second-level Warnsdorff tie-break)."""
         total = 0
         for dr, dc in KNIGHT_MOVES:
             nr, nc = r + dr, c + dc
@@ -69,7 +59,6 @@ class BacktrackingSolver:
     def _strands_neighbor(
         self, r: int, c: int, move: Tuple[int, int], n: int, visited: List[List[bool]]
     ) -> bool:
-        """True if moving to `move` leaves another unvisited neighbor of (r, c) with no way in or out."""
         mr, mc = move
         visited[mr][mc] = True
         try:
@@ -84,7 +73,6 @@ class BacktrackingSolver:
 
     
     def _dist_from_center(self, r: int, c: int, n: int) -> float:
-        """Calculate squared Euclidean distance from the board center."""
         center = (n - 1) / 2.0
         return (r - center) ** 2 + (c - center) ** 2
 
@@ -323,7 +311,6 @@ class BacktrackingSolver:
         start_square: Tuple[int, int],
         step_callback: Optional[Callable[[int, int, int], None]],
     ) -> bool:
-        """Recursive DFS implementation with backtracking."""
         if self._track_best and len(path) > len(self.best_path):
             self.best_path = list(path)
 

@@ -1,5 +1,3 @@
-"""Side-by-side comparison table and convergence overlay for all solvers."""
-
 from typing import Callable, List, Optional, Tuple
 import customtkinter as ctk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
@@ -9,7 +7,6 @@ from src.result import Result
 
 
 class ComparePanel(ctk.CTkFrame):
-    """Displays a side-by-side metrics table and GA vs MA convergence chart."""
 
     BG_COLOR = "#242424"
     AXES_BG = "#1B1B1B"
@@ -65,7 +62,6 @@ class ComparePanel(ctk.CTkFrame):
         self,
         message: str = "Click 'Compare All' in the sidebar to benchmark Backtracking, GA, and MA side by side.",
     ) -> None:
-        """Show placeholder state before any comparison is run."""
         self.header_lbl.configure(text="Compare All Algorithms")
         self._clear_table()
 
@@ -96,7 +92,6 @@ class ComparePanel(ctk.CTkFrame):
     def update_results(
         self, results: List[Result], n: int, start: Tuple[int, int]
     ) -> None:
-        """Populate the comparison table and overlay GA/MA convergence curves."""
         self.header_lbl.configure(
             text=f"Comparison Results - Board {n}x{n} | Start {start}"
         )
@@ -172,7 +167,6 @@ class ComparePanel(ctk.CTkFrame):
     def _draw_convergence_comparison(
         self, results: List[Result], n: int
     ) -> None:
-        """Plot fitness_history of evolutionary solvers (GA, MA) on shared axes."""
         self.ax.clear()
         self._style_axes()
 

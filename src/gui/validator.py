@@ -1,5 +1,3 @@
-"""Input validation and mathematical feasibility checks for Knight's Tour."""
-
 from typing import Optional, Tuple
 from src.board import check_tour_feasibility
 
@@ -11,12 +9,6 @@ def validate_inputs(
     closed: bool = False,
     max_board_size: int = 20,
 ) -> Tuple[bool, str, Optional[Tuple[int, int, int]]]:
-    """Validate user inputs against bounds and Knight's Tour math rules.
-
-    Returns:
-        (is_valid, message, parsed_values)
-        where parsed_values is (n, row, col) if valid, else None.
-    """
     try:
         n = int(size_str.strip())
         r = int(row_str.strip())

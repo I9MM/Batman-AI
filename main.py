@@ -1,9 +1,3 @@
-"""Main entry point for the Knight's Tour Problem Solver.
-
-Supports command-line execution, automated benchmarking, running tests,
-and launching the interactive visualizer.
-"""
-
 import argparse
 import sys
 from src.board import format_board, is_valid_tour

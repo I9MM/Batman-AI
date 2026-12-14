@@ -1,9 +1,3 @@
-"""Parameter and heuristic study: how tie-breakers, GA parameters and MA settings change the results.
-
-Usage: python experiments/run_parameter_study.py [--quick]
-Writes experiments/results/param_*.csv. Every run uses a fixed seed and every returned
-tour is checked with is_valid_tour, so the study is reproducible.
-"""
 from __future__ import annotations
 
 import argparse
@@ -41,7 +35,6 @@ def record(rows, study, config, n, start, seed, result):
 
 
 def tie_breaker_study(rows, sizes):
-    """Warnsdorff backtracking with each tie-breaking rule, several boards and start squares."""
     for n in sizes:
         starts = [(0, 0), (0, 1), (1, 2), (n // 2, n // 2), (n - 1, n - 2)]
         for tb in ["none", "distance_from_center", "secondary_degree"]:
@@ -52,7 +45,6 @@ def tie_breaker_study(rows, sizes):
 
 
 def ga_study(rows, seeds, n=8):
-    """One-factor-at-a-time study of GA parameters around a base configuration."""
     base = dict(population_size=100, generations=200, mutation_rate=0.05, crossover_rate=0.8,
                 selection="tournament", crossover_type="two_point")
     variants = [("base (pop 100, mut 0.05)", {})]
@@ -68,7 +60,6 @@ def ga_study(rows, seeds, n=8):
 
 
 def ma_strategy_study(rows, seeds, sizes):
-    """Local search strategy x learning mode for the Memetic Algorithm."""
     for n in sizes:
         for strategy in ["repair", "hill_climbing", "both"]:
             for mode in ["lamarckian", "baldwinian"]:
@@ -81,7 +72,6 @@ def ma_strategy_study(rows, seeds, sizes):
 
 
 def ma_budget_study(rows, seeds, sizes):
-    """Effect of the local search budget (repair, Lamarckian)."""
     for n in sizes:
         for budget in (5, 20, 64):
             for seed in seeds:
@@ -92,7 +82,6 @@ def ma_budget_study(rows, seeds, sizes):
 
 
 def elitism_study(rows, seeds):
-    """Effect of survivors (elitism_count) on the GA (8x8) and the MA (10x10)."""
     for elite in (0, 2, 10):
         for seed in seeds:
             random.seed(seed)
@@ -118,7 +107,6 @@ GA_KEYS = {"selection", "crossover_type", "mutation_rate", "population_size", "e
 
 
 def factor_study(rows, seeds):
-    """Six evolutionary factors, one changed at a time. GA on 8x8 (200 gen.), MA on 10x10 (100 gen.); base population 50."""
     for factor, values in FACTORS:
         for label, kw in values:
             for alg in ("GA", "MA"):
@@ -138,7 +126,6 @@ def factor_study(rows, seeds):
 
 
 def ma_paper_study(rows, seeds, n=8):
-    """Our default MA against the Al-Gharaibeh et al. (2007) baseline settings."""
     configs = {
         "our default (tournament, budget 20)": dict(population_size=100, generations=500),
         "paper baseline (roulette, budget 64)": dict(

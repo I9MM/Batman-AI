@@ -1,5 +1,3 @@
-"""Knight's Tour Solver package."""
-
 from src.board import (
     Board,
     KNIGHT_MOVES,

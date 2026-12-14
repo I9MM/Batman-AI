@@ -1,4 +1,3 @@
-"""Collect GA/MA per-generation best-fitness histories for genuine convergence plots."""
 from __future__ import annotations
 
 import argparse
@@ -16,11 +15,6 @@ from src.ma import solve as solve_ma
 
 
 def _mean_curve(rows, n, algorithm):
-    """Calculate the mean best-fitness curve, carrying final values forward.
-
-    Runs that finish early remain represented in later generations by their
-    last recorded fitness, avoiding survivorship bias in the average.
-    """
     by_run = {}
     for row in rows:
         if int(row["board_size"]) == n and row["algorithm"] == algorithm:
@@ -43,7 +37,6 @@ def _mean_curve(rows, n, algorithm):
 
 
 def plot_histories(rows, output_dir):
-    """Plot GA and MA convergence using comparable generation axes."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

@@ -1,4 +1,3 @@
-"""Summarize M5 algorithm benchmark CSV and create comparison plots."""
 from __future__ import annotations
 import argparse
 import csv

@@ -1,9 +1,3 @@
-"""Board utilities and tour validation for the Knight's Tour problem.
-
-Provides move definitions, bounds checking, mathematical feasibility checks,
-and full validation of open and closed knight's tours.
-"""
-
 from typing import List, Tuple, Optional
 
 KNIGHT_MOVES: List[Tuple[int, int]] = [
@@ -14,17 +8,14 @@ KNIGHT_MOVES: List[Tuple[int, int]] = [
 ]
 
 def is_valid_position(row: int, col: int, n: int) -> bool:
-    """Check if (row, col) is within the bounds of an n x n board."""
     return 0 <= row < n and 0 <= col < n
 
 def is_knight_move(r1: int, c1: int, r2: int, c2: int) -> bool:
-    """Check if the transition from (r1, c1) to (r2, c2) is a valid L-shaped knight move."""
     dr = abs(r1 - r2)
     dc = abs(c1 - c2)
     return (dr == 1 and dc == 2) or (dr == 2 and dc == 1)
 
 def get_legal_moves(row: int, col: int, n: int) -> List[Tuple[int, int]]:
-    """Return all valid on-board knight moves from (row, col)."""
     moves = []
     for dr, dc in KNIGHT_MOVES:
         nr, nc = row + dr, col + dc
@@ -33,15 +24,6 @@ def get_legal_moves(row: int, col: int, n: int) -> List[Tuple[int, int]]:
     return moves
 
 def check_tour_feasibility(n: int, start: Optional[Tuple[int, int]] = None, closed: bool = False) -> Tuple[bool, str]:
-    """Verify mathematical feasibility of a knight's tour on an n x n board.
-
-    Applies established combinatorial graph theory theorems (Schwenk 1991, Cull & De Curtins 1978):
-    1. n = 1: Trivial tour for open; impossible for closed.
-    2. n in {2, 3, 4}: No knight's tour exists (Euler / Schwenk).
-    3. Closed tour on odd n: Impossible (bipartite graph with odd vertex count has no Hamiltonian cycle).
-    4. Odd n >= 5: Open tour exists only if start square has the same parity as corners ((r + c) % 2 == 0).
-    5. Even n >= 6: Closed and open tours exist for all starting squares.
-    """
     if n <= 0:
         return False, f"Invalid board size n={n}. Size must be a positive integer."
 
@@ -71,11 +53,6 @@ def check_tour_feasibility(n: int, start: Optional[Tuple[int, int]] = None, clos
     return True, f"Tour is feasible for board size n={n}."
 
 def validate_tour(path: List[Tuple[int, int]], n: int, closed: bool = False) -> Tuple[bool, str]:
-    """Perform comprehensive validation of a knight's tour path.
-
-    Returns:
-        (is_valid, reason): Tuple containing boolean status and description.
-    """
     if n <= 0:
         return False, f"Invalid board size: {n}."
 
@@ -123,12 +100,10 @@ def validate_tour(path: List[Tuple[int, int]], n: int, closed: bool = False) -> 
     return True, "Valid complete tour."
 
 def is_valid_tour(path: List[Tuple[int, int]], n: int, closed: bool = False) -> bool:
-    """Boolean wrapper for tour validation."""
     valid, _ = validate_tour(path, n, closed=closed)
     return valid
 
 def format_board(n: int, path: List[Tuple[int, int]]) -> str:
-    """Return an ASCII grid representation showing the order of visited squares."""
     grid = [[0] * n for _ in range(n)]
     for step, (r, c) in enumerate(path, start=1):
         if is_valid_position(r, c, n):
@@ -153,7 +128,6 @@ def format_board(n: int, path: List[Tuple[int, int]]) -> str:
     return "\n".join(lines)
 
 class Board:
-    """Stateful board representation for tracking knight movements."""
 
     def __init__(self, n: int) -> None:
         if n <= 0:
@@ -164,12 +138,10 @@ class Board:
         self.path: List[Tuple[int, int]] = []
 
     def reset(self) -> None:
-        """Clear board state."""
         self.grid = [[0] * self.n for _ in range(self.n)]
         self.path.clear()
 
     def place_knight(self, row: int, col: int) -> bool:
-        """Place knight at (row, col) as the next move if valid."""
         if not is_valid_position(row, col, self.n):
             return False
         if self.grid[row][col] != 0:
@@ -186,7 +158,6 @@ class Board:
         return True
 
     def remove_last(self) -> Optional[Tuple[int, int]]:
-        """Undo the last move (backtrack)."""
         if not self.path:
             return None
         r, c = self.path.pop()
@@ -194,11 +165,9 @@ class Board:
         return (r, c)
 
     def is_complete(self) -> bool:
-        """Check if all squares are visited."""
         return len(self.path) == self.total_squares
 
     def unvisited_neighbors(self, row: int, col: int) -> List[Tuple[int, int]]:
-        """Return legal adjacent unvisited squares."""
         neighbors = []
         for dr, dc in KNIGHT_MOVES:
             nr, nc = row + dr, col + dc
@@ -207,7 +176,6 @@ class Board:
         return neighbors
 
     def degree(self, row: int, col: int) -> int:
-        """Return number of onward unvisited legal moves from (row, col)."""
         count = 0
         for dr, dc in KNIGHT_MOVES:
             nr, nc = row + dr, col + dc
@@ -216,5 +184,4 @@ class Board:
         return count
 
     def render(self) -> str:
-        """Render ASCII board string."""
         return format_board(self.n, self.path)
