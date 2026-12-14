@@ -76,8 +76,6 @@ def plot_histories(rows, output_dir):
                     label=f"run {run_id}",
                 )
 
-            # Use the same x-axis scale for GA and MA; do not visually
-            # exaggerate the MA curve by zooming it to only a few generations.
             axis.set_xlim(0, max(200, len(means)))
             axis.set_title(f"{algorithm} alone - {n}×{n}")
 
