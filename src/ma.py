@@ -1,8 +1,3 @@
-"""Memetic Algorithm (MA) solver for the Knight's Tour problem.
-
-Assigned to: Member 3 (MA Lead)
-"""
-
 import random
 import time
 from typing import Callable, List, Optional, Tuple
@@ -13,7 +8,7 @@ from src.result import Result
 
 
 class MemeticAlgorithmSolver:
-    """Hybrid evolutionary algorithm combining GA with local heuristic search."""
+    
 
     def __init__(
         self,
@@ -68,7 +63,7 @@ class MemeticAlgorithmSolver:
         scored_pop: List[Tuple[List[int], int]],
         ranked_chroms: List[List[int]],
     ) -> List[int]:
-        """Select one parent using roulette wheel or delegate to GA's selector."""
+        
         if self.selection == "roulette":
             weights = [max(0, fit) + 1 for _, fit in scored_pop]
             return random.choices(ranked_chroms, weights=weights, k=1)[0]

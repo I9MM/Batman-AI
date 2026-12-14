@@ -1,8 +1,3 @@
-"""Local Search strategies for Memetic Algorithm.
-
-Assigned to: Member 3 (MA Lead)
-"""
-
 import random
 from typing import List, Tuple
 from src.ga import KNIGHT_MOVES
@@ -14,7 +9,7 @@ def _decode_path(
     start: Tuple[int, int],
     skip_invalid: bool = True,
 ) -> Tuple[List[Tuple[int, int]], int]:
-    """Decode a chromosome into a path and return (path, first_invalid_index)."""
+    
     r, c = start
     path = [(r, c)]
     visited = {(r, c)}
@@ -45,13 +40,13 @@ def _evaluate_fitness(
     start: Tuple[int, int],
     skip_invalid: bool = True,
 ) -> int:
-    """Return number of valid moves (same fitness definition as GA)."""
+   
     path, _ = _decode_path(chromosome, n, start, skip_invalid=skip_invalid)
     return len(path) - 1
 
 
 def _warnsdorff_degree(r: int, c: int, n: int, visited: set) -> int:
-    """Count onward unvisited legal knight moves from square (r, c)."""
+   
     count = 0
     for dr, dc in KNIGHT_MOVES:
         nr, nc = r + dr, c + dc
@@ -67,7 +62,7 @@ def repair_chromosome(
     budget: int = 15,
     skip_invalid: bool = True,
 ) -> List[int]:
-    """Repair invalid moves in a chromosome using Warnsdorff's heuristic."""
+    
     if n <= 1 or budget <= 0 or not chromosome:
         return chromosome[:]
 
@@ -121,7 +116,7 @@ def hill_climb(
     budget: int = 15,
     skip_invalid: bool = True,
 ) -> List[int]:
-    """Stochastic hill climbing: try small gene tweaks and keep strict improvements."""
+    
     if n <= 1 or budget <= 0 or not chromosome:
         return chromosome[:]
 
@@ -168,7 +163,7 @@ def apply_local_search(
     budget: int = 15,
     skip_invalid: bool = True,
 ) -> List[int]:
-    """Dispatch the chosen local search strategy ('repair', 'hill_climbing', or 'both')."""
+    
     strat = strategy.lower()
     if strat == "repair":
         return repair_chromosome(chromosome, n, start, budget=budget, skip_invalid=skip_invalid)
