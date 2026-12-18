@@ -608,6 +608,16 @@ class KnightsTourApp(ctk.CTk):
 
     def _cancel_solve(self) -> None:
         if not self._is_solving:
+            if self._current_path and self._anim_index < len(self._current_path) - 1:
+                self._is_playing = False
+                self._cancel_scheduled_frame()
+                self.pause_btn.configure(state="disabled", text="Pause")
+                self.step_btn.configure(state="disabled")
+                self.cancel_btn.configure(state="disabled")
+                self._set_status(
+                    f"Animation cancelled at step {self._anim_index + 1} / {len(self._current_path)}.",
+                    "warning",
+                )
             return
         self._active_job_id += 1
         self._set_solving_ui(False)
@@ -748,6 +758,7 @@ class KnightsTourApp(ctk.CTk):
         self.board_canvas.set_path(self._current_path, closed=closed)
         self.pause_btn.configure(state="normal", text="Pause")
         self.step_btn.configure(state="normal")
+        self.cancel_btn.configure(state="normal")
         self._set_status(
             f"Animating: step 1 / {len(self._current_path)}", "info"
         )
@@ -782,6 +793,8 @@ class KnightsTourApp(ctk.CTk):
     def _finish_animation(self) -> None:
         self._is_playing = False
         self._cancel_scheduled_frame()
+        if not self._is_solving:
+            self.cancel_btn.configure(state="disabled")
         self.pause_btn.configure(state="disabled", text="Pause")
         self.step_btn.configure(state="disabled")
 
@@ -841,6 +854,8 @@ class KnightsTourApp(ctk.CTk):
         self._cancel_scheduled_frame()
         self._current_path = []
         self._anim_index = 0
+        if not self._is_solving:
+            self.cancel_btn.configure(state="disabled")
         self.pause_btn.configure(state="disabled", text="Pause")
         self.step_btn.configure(state="disabled")
 
